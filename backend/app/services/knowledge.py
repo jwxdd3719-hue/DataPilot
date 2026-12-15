@@ -62,7 +62,10 @@ def builtin_chunks():
         rows.append(dict(id="builtin-"+key,source_id="builtin-teaching",title="DataPilot 内置教学笔记",section=section,version="1.3",domains=domains,kind="concept",body=body,keywords=keywords))
     return rows
 
-def seed_knowledge(db):return publish(db,builtin_chunks(),builtin=True)
+def seed_knowledge(db):
+    path = Path(__file__).resolve().parents[2] / "knowledge" / "textbooks" / "chunks.json"
+    notes = json.loads(path.read_text(encoding="utf-8"))
+    return publish(db, builtin_chunks(), builtin=True) + publish(db, notes)
 
 def tokens(text):
     lowered=text.lower()

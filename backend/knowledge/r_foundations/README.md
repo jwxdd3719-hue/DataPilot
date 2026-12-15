@@ -23,4 +23,4 @@
 .venv/Scripts/python -m app.services.knowledge knowledge/r_foundations/chunks.json
 ```
 
-文件包含carpentries-r-novice和datapilot-r4-notes两个来源的完整当前版本。复用既有事务发布、幂等更新、旧片段软失效及历史引用快照。新部署需显式执行，启动自动种入仍仅14条内置笔记；无学生教材上传入口。
+文件包含carpentries-r-novice和datapilot-r4-notes两个来源的完整当前版本。复用既有事务发布、幂等更新、旧片段软失效及历史引用快照。新部署需显式执行；无学生教材上传入口。

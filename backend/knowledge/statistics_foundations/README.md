@@ -23,4 +23,4 @@
 .venv/Scripts/python -m app.services.knowledge knowledge/statistics_foundations/chunks.json
 ```
 
-包括openintro-statistics4-curated与datapilot-statistics-notes两个来源的完整版本。使用既有后台发布事务；重复发布幂等，旧片段软失效，历史引用快照保持。新部署需显式执行；启动仍只自动种入内置笔记。
+包括openintro-statistics4-curated与datapilot-statistics-notes两个来源的完整版本。使用既有后台发布事务；重复发布幂等，旧片段软失效，历史引用快照保持。新部署需显式执行。

@@ -1,0 +1,644 @@
+[
+  {
+    "id": "mysql-cookbook4-null",
+    "source_id": "mysql-cookbook4",
+    "title": "MySQL Cookbook · DataPilot 中文学习笔记",
+    "section": "§5.5 · 空值安全比较",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "两列都缺失也算相等时，MySQL 可以用 SELECT a <=> b AS same_value FROM pairs;。普通等号遇到 NULL 返回未知，WHERE 会丢弃该行。若缺失表示身份未知，不宜用这种比较把两条记录认作同一人。\n\n[配套阅读 · MySQL Cookbook 第5章](https://www.oreilly.com/library/view/mysql-cookbook-4th/9781492093152/ch05.html)",
+    "keywords": [
+      "null-safe",
+      "<=>",
+      "空值比较"
+    ]
+  },
+  {
+    "id": "mysql-cookbook4-page",
+    "source_id": "mysql-cookbook4",
+    "title": "MySQL Cookbook · DataPilot 中文学习笔记",
+    "section": "§5.9 · 稳定分页",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "按时间倒序翻页时，用唯一主键打破同一秒的并列。SELECT id, ts FROM events WHERE (ts,id) < (?,?) ORDER BY ts DESC,id DESC LIMIT 20; 两个参数取上页末行，假设时间非空且不变。仅按时间比较会漏掉同秒记录。\n\n[配套阅读 · MySQL Cookbook 第5章](https://www.oreilly.com/library/view/mysql-cookbook-4th/9781492093152/ch05.html)",
+    "keywords": [
+      "分页",
+      "limit",
+      "offset",
+      "游标分页"
+    ]
+  },
+  {
+    "id": "mysql-cookbook4-union",
+    "source_id": "mysql-cookbook4",
+    "title": "MySQL Cookbook · DataPilot 中文学习笔记",
+    "section": "§5.12 · 拼接结果",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "SELECT user_id FROM web_log UNION ALL SELECT user_id FROM app_log; 保留每次出现。若要跨端名单，用 UNION 消除重复行。去重比较所有输出列，加上来源列后同一用户可能仍占两行。\n\n[配套阅读 · MySQL Cookbook 第5章](https://www.oreilly.com/library/view/mysql-cookbook-4th/9781492093152/ch05.html)",
+    "keywords": [
+      "union",
+      "union_all",
+      "合并结果",
+      "去重拼接"
+    ]
+  },
+  {
+    "id": "mysql-cookbook4-date",
+    "source_id": "mysql-cookbook4",
+    "title": "MySQL Cookbook · DataPilot 中文学习笔记",
+    "section": "第8章 · 按自然月筛选",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "统计三月的订单可用 WHERE paid_at >= '2026-03-01' AND paid_at < '2026-04-01'。用下月月初作为右边界能覆盖最后一秒的小数部分。业务时区与存储时区不同时先换算两个边界。\n\n[配套阅读 · MySQL Cookbook 第8章](https://www.oreilly.com/library/view/mysql-cookbook-4th/9781492093152/ch08.html)",
+    "keywords": [
+      "日期范围",
+      "月末",
+      "跨月",
+      "半开区间"
+    ]
+  },
+  {
+    "id": "mysql-cookbook4-sort",
+    "source_id": "mysql-cookbook4",
+    "title": "MySQL Cookbook · DataPilot 中文学习笔记",
+    "section": "第9章 · 缺失值排在最后",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "升序展示报价，同时让未报价的商品排最后，可写 ORDER BY price IS NULL, price ASC, id ASC。第一项对有报价的行取 0，缺失行取 1。末项用唯一键固定并列顺序，避免用虚构高价填空。\n\n[配套阅读 · MySQL Cookbook 第9章](https://www.oreilly.com/library/view/mysql-cookbook-4th/9781492093152/ch09.html)",
+    "keywords": [
+      "null排序",
+      "空值最后",
+      "order_by",
+      "排序规则"
+    ]
+  },
+  {
+    "id": "mysql-cookbook4-rate",
+    "source_id": "mysql-cookbook4",
+    "title": "MySQL Cookbook · DataPilot 中文学习笔记",
+    "section": "第10章 · 条件聚合计算比例",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "每行一次访问且 converted 取 0、1 或 NULL 时，SELECT channel, SUM(converted=1)/NULLIF(COUNT(converted),0) AS rate FROM visits GROUP BY channel; 只计算已知状态的转化率。若业务要求包括未知访问，需重新定义分母并报告缺失比例。\n\n[配套阅读 · MySQL Cookbook 第10章](https://www.oreilly.com/library/view/mysql-cookbook-4th/9781492093152/ch10.html)",
+    "keywords": [
+      "条件聚合",
+      "转化率",
+      "nullif",
+      "分母"
+    ]
+  },
+  {
+    "id": "mysql-cookbook4-having",
+    "source_id": "mysql-cookbook4",
+    "title": "MySQL Cookbook · DataPilot 中文学习笔记",
+    "section": "第10章 · 先筛行再筛组",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "找出至少有三笔已付订单的客户，可写 SELECT buyer_id, COUNT(*) AS n FROM orders WHERE status='paid' GROUP BY buyer_id HAVING COUNT(*)>=3;。若输入已展开为商品明细，先按订单去重，否则一笔多件的订单会被多计。\n\n[配套阅读 · MySQL Cookbook 第10章](https://www.oreilly.com/library/view/mysql-cookbook-4th/9781492093152/ch10.html)",
+    "keywords": [
+      "having",
+      "分组筛选",
+      "聚合条件"
+    ]
+  },
+  {
+    "id": "mysql-cookbook4-anti",
+    "source_id": "mysql-cookbook4",
+    "title": "MySQL Cookbook · DataPilot 中文学习笔记",
+    "section": "§16.2 · 找出没有订单的客户",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "SELECT c.id FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.id); 对每个客户检查是否存在匹配。子查询列有 NULL 时，NOT IN 可能让本应保留的行也被过滤。\n\n[配套阅读 · MySQL Cookbook 第16章](https://www.oreilly.com/library/view/mysql-cookbook-4th/9781492093152/ch16.html)",
+    "keywords": [
+      "not",
+      "exists",
+      "反连接",
+      "没有订单",
+      "not",
+      "in"
+    ]
+  },
+  {
+    "id": "mysql-cookbook4-self",
+    "source_id": "mysql-cookbook4",
+    "title": "MySQL Cookbook · DataPilot 中文学习笔记",
+    "section": "§16.4 · 同表配对",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "列出同组成员对可写 SELECT a.id,b.id FROM members a JOIN members b ON a.team=b.team AND a.id<b.id;。假设成员编号唯一，严格小于同时排除自己和反向重复。三人小组应得到三对。\n\n[配套阅读 · MySQL Cookbook 第16章](https://www.oreilly.com/library/view/mysql-cookbook-4th/9781492093152/ch16.html)",
+    "keywords": [
+      "自连接",
+      "self_join",
+      "两两组合"
+    ]
+  },
+  {
+    "id": "mysql-cookbook4-tx",
+    "source_id": "mysql-cookbook4",
+    "title": "MySQL Cookbook · DataPilot 中文学习笔记",
+    "section": "§20.2 · 事务与回滚",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "把库存扣减与写入预订放进同一 InnoDB 事务。START TRANSACTION 后执行带 stock>0 条件的扣减，应用确认恰好更新一行才写预订并 COMMIT。更新零行或写入失败时显式 ROLLBACK，避免只完成一半。\n\n[配套阅读 · MySQL Cookbook 第20章](https://www.oreilly.com/library/view/mysql-cookbook-4th/9781492093152/ch20.html)",
+    "keywords": [
+      "事务",
+      "rollback",
+      "commit",
+      "原子性"
+    ]
+  },
+  {
+    "id": "mysql-cookbook4-index",
+    "source_id": "mysql-cookbook4",
+    "title": "MySQL Cookbook · DataPilot 中文学习笔记",
+    "section": "§21.5 · 联合索引列顺序",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "常按店铺等值过滤、时间范围查询，可先评估索引 (shop_id, paid_at)。同一店铺内时间相邻，便于定位区间。单独按时间查缺少最左列，不能假设同样高效。用真实分布的查询计划验证。\n\n[配套阅读 · MySQL Cookbook 第21章](https://www.oreilly.com/library/view/mysql-cookbook-4th/9781492093152/ch21.html)",
+    "keywords": [
+      "最左前缀",
+      "联合索引",
+      "复合索引"
+    ]
+  },
+  {
+    "id": "mysql-cookbook4-plan",
+    "source_id": "mysql-cookbook4",
+    "title": "MySQL Cookbook · DataPilot 中文学习笔记",
+    "section": "第21章 · 查看执行计划",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "EXPLAIN SELECT id FROM orders WHERE shop_id=7; 先看 key 是否选中预期索引，再结合 rows 和 filtered 判断预计保留的行数。估算值不能代替耗时，小表或条件覆盖大部分行时全表扫描可能合理。\n\n[配套阅读 · MySQL Cookbook 第21章](https://www.oreilly.com/library/view/mysql-cookbook-4th/9781492093152/ch21.html)",
+    "keywords": [
+      "explain",
+      "执行计划",
+      "全表扫描"
+    ]
+  },
+  {
+    "id": "r4ds2-plot",
+    "source_id": "r4ds2",
+    "title": "R 数据科学（R for Data Science） · DataPilot 中文学习笔记",
+    "section": "第1章 · 映射颜色与固定颜色",
+    "version": "第2版 · 2026-12-15",
+    "domains": [
+      "r"
+    ],
+    "kind": "example",
+    "body": "ggplot2 中 ggplot(d, aes(hours, score)) + geom_point(aes(colour=class_id)) 按班级变量着色。若编号是数字但只表示类别，用 factor(class_id)。统一指定蓝色则在 aes 外写 geom_point(colour=\"blue\")。\n\n[配套阅读 · R 数据科学（R for Data Science） 第1章](https://r4ds.hadley.nz/data-visualize.html)",
+    "keywords": [
+      "aes",
+      "ggplot",
+      "geom_point",
+      "颜色映射"
+    ]
+  },
+  {
+    "id": "r4ds2-group",
+    "source_id": "r4ds2",
+    "title": "R 数据科学（R for Data Science） · DataPilot 中文学习笔记",
+    "section": "第3章 · 分组汇总与保留原行",
+    "version": "第2版 · 2026-12-15",
+    "domains": [
+      "r"
+    ],
+    "kind": "example",
+    "body": "在 dplyr 1.1+ 中，d \n\n[配套阅读 · R 数据科学（R for Data Science） 第3章](https://r4ds.hadley.nz/data-transform.html)",
+    "keywords": [
+      "summarise",
+      "mutate",
+      ".by",
+      "组内均值"
+    ]
+  },
+  {
+    "id": "r4ds2-long",
+    "source_id": "r4ds2",
+    "title": "R 数据科学（R for Data Science） · DataPilot 中文学习笔记",
+    "section": "第5章 · 宽表转长表",
+    "version": "第2版 · 2026-12-15",
+    "domains": [
+      "r"
+    ],
+    "kind": "example",
+    "body": "每行一台设备、列 m1 到 m3 为三个月的读数时，用 tidyr::pivot_longer(d, m1:m3, names_to=\"month\", values_to=\"reading\")。假设三列连续且保留缺失值，结果应是原行数的三倍，设备编号会随行重复。\n\n[配套阅读 · R 数据科学（R for Data Science） 第5章](https://r4ds.hadley.nz/data-tidy.html)",
+    "keywords": [
+      "pivot_longer",
+      "names_to",
+      "values_to",
+      "宽转长"
+    ]
+  },
+  {
+    "id": "r4ds2-wide",
+    "source_id": "r4ds2",
+    "title": "R 数据科学（R for Data Science） · DataPilot 中文学习笔记",
+    "section": "第5章 · 长表转宽表出现列表列",
+    "version": "第2版 · 2026-12-15",
+    "domains": [
+      "r"
+    ],
+    "kind": "example",
+    "body": "tidyr::pivot_wider(d, id_cols=id, names_from=week, values_from=value) 需要每个 id 和 week 唯一定位一个值。若出现列表列，用 dplyr::count(d,id,week) 检查重复。重复测量可加入测次编号，只有明确要取均值时才设置 values_fn=mean。\n\n[配套阅读 · R 数据科学（R for Data Science） 第5章](https://r4ds.hadley.nz/data-tidy.html)",
+    "keywords": [
+      "pivot_wider",
+      "values_fn",
+      "列表列",
+      "长转宽"
+    ]
+  },
+  {
+    "id": "r4ds2-csv",
+    "source_id": "r4ds2",
+    "title": "R 数据科学（R for Data Science） · DataPilot 中文学习笔记",
+    "section": "第7章 · 导入时保留编号前导零",
+    "version": "第2版 · 2026-12-15",
+    "domains": [
+      "r"
+    ],
+    "kind": "example",
+    "body": "用 readr::read_csv(\"shops.csv\", col_types=readr::cols(code=readr::col_character())) 保留 0012。若先读成数字再转字符，原始位数已丢失。用 readr::problems() 检查解析异常，并核对原文件样本。\n\n[配套阅读 · R 数据科学（R for Data Science） 第7章](https://r4ds.hadley.nz/data-import.html)",
+    "keywords": [
+      "read_csv",
+      "col_types",
+      "前导零",
+      "导入csv"
+    ]
+  },
+  {
+    "id": "r4ds2-text",
+    "source_id": "r4ds2",
+    "title": "R 数据科学（R for Data Science） · DataPilot 中文学习笔记",
+    "section": "第14章 · 统一文本中的空白",
+    "version": "第2版 · 2026-12-15",
+    "domains": [
+      "r"
+    ],
+    "kind": "example",
+    "body": "stringr::str_squish(\"  East   Hall \") 返回 \"East Hall\"，同时清理首尾和内部连续空白。若内部空格属于编号格式，改用 str_trim()。用清洗后的名字关联前检查是否把不同原名合并。\n\n[配套阅读 · R 数据科学（R for Data Science） 第14章](https://r4ds.hadley.nz/strings.html)",
+    "keywords": [
+      "str_squish",
+      "str_trim",
+      "空格",
+      "stringr"
+    ]
+  },
+  {
+    "id": "r4ds2-factor",
+    "source_id": "r4ds2",
+    "title": "R 数据科学（R for Data Science） · DataPilot 中文学习笔记",
+    "section": "第16章 · 按数值重排分类轴",
+    "version": "第2版 · 2026-12-15",
+    "domains": [
+      "r"
+    ],
+    "kind": "example",
+    "body": "forcats::fct_reorder(d$shop, d$wait, .fun=median) 返回按等待时间中位数排列的因子。把它赋回绘图变量可改变离散轴顺序。仅对数据框 arrange() 排行，已有因子水平顺序仍会保留。\n\n[配套阅读 · R 数据科学（R for Data Science） 第16章](https://r4ds.hadley.nz/factors.html)",
+    "keywords": [
+      "fct_reorder",
+      "forcats",
+      "因子排序"
+    ]
+  },
+  {
+    "id": "r4ds2-time",
+    "source_id": "r4ds2",
+    "title": "R 数据科学（R for Data Science） · DataPilot 中文学习笔记",
+    "section": "第17章 · 同一时刻与本地钟点",
+    "version": "第2版 · 2026-12-15",
+    "domains": [
+      "r"
+    ],
+    "kind": "example",
+    "body": "日志已正确标为 UTC 时，lubridate::with_tz(t, \"Asia/Shanghai\") 保持时刻不变，转换显示时间。若原数据是上海钟点却误标 UTC，用 force_tz() 重新解释钟点。按日计数前先核实是哪一种情况。\n\n[配套阅读 · R 数据科学（R for Data Science） 第17章](https://r4ds.hadley.nz/datetimes.html)",
+    "keywords": [
+      "with_tz",
+      "force_tz",
+      "lubridate",
+      "时区"
+    ]
+  },
+  {
+    "id": "r4ds2-missing",
+    "source_id": "r4ds2",
+    "title": "R 数据科学（R for Data Science） · DataPilot 中文学习笔记",
+    "section": "第18章 · 补出缺失的日期行",
+    "version": "第2版 · 2026-12-15",
+    "domains": [
+      "r"
+    ],
+    "kind": "example",
+    "body": "若 day 是 Date，tidyr::complete(d, day=seq(min(day), max(day), by=\"day\")) 会补出区间内没有记录的日期。新增行的销量未知。只有确认未出现代表零销售，才能把相应缺失补为零。\n\n[配套阅读 · R 数据科学（R for Data Science） 第18章](https://r4ds.hadley.nz/missing-values.html)",
+    "keywords": [
+      "complete",
+      "隐式缺失",
+      "显式缺失",
+      "补齐日期"
+    ]
+  },
+  {
+    "id": "r4ds2-joins",
+    "source_id": "r4ds2",
+    "title": "R 数据科学（R for Data Science） · DataPilot 中文学习笔记",
+    "section": "第19章 · 连接后行数膨胀",
+    "version": "第2版 · 2026-12-15",
+    "domains": [
+      "r"
+    ],
+    "kind": "example",
+    "body": "订单关联客户表时，用 dplyr::left_join(orders, customers, by=\"id\", relationship=\"many-to-one\") 检查每笔订单至多匹配一个客户（dplyr 1.1.1+，假设 id 为客户键）。若报错，检查客户键是否重复。未匹配的订单可另用 anti_join() 找出。\n\n[配套阅读 · R 数据科学（R for Data Science） 第19章](https://r4ds.hadley.nz/joins.html)",
+    "keywords": [
+      "left_join",
+      "relationship",
+      "多对多",
+      "行数变多"
+    ]
+  },
+  {
+    "id": "r4ds2-fun",
+    "source_id": "r4ds2",
+    "title": "R 数据科学（R for Data Science） · DataPilot 中文学习笔记",
+    "section": "第25章 · 函数中传入裸列名",
+    "version": "第2版 · 2026-12-15",
+    "domains": [
+      "r"
+    ],
+    "kind": "example",
+    "body": "封装 dplyr 操作时可写 avg_by <- function(d, g, x) dplyr::summarise(d, avg=mean({{ x }}), .by={{ g }})。在 dplyr 1.1+ 中用 avg_by(mtcars, cyl, mpg) 调用。若传入字符串列名，取值可改用 .data[[x]]。\n\n[配套阅读 · R 数据科学（R for Data Science） 第25章](https://r4ds.hadley.nz/functions.html)",
+    "keywords": [
+      "函数封装",
+      "双花括号",
+      "embracing"
+    ]
+  },
+  {
+    "id": "r4ds2-iter",
+    "source_id": "r4ds2",
+    "title": "R 数据科学（R for Data Science） · DataPilot 中文学习笔记",
+    "section": "第26章 · 多列使用相同计算",
+    "version": "第2版 · 2026-12-15",
+    "domains": [
+      "r"
+    ],
+    "kind": "example",
+    "body": "加载 dplyr 后，d \n\n[配套阅读 · R 数据科学（R for Data Science） 第26章](https://r4ds.hadley.nz/iteration.html)",
+    "keywords": [
+      "across",
+      "where",
+      "批量计算",
+      "多列汇总"
+    ]
+  },
+  {
+    "id": "mass4-interact",
+    "source_id": "mass4",
+    "title": "Modern Applied Statistics with S · DataPilot 中文学习笔记",
+    "section": "第6章 · 交互项与条件效应",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "statistics"
+    ],
+    "kind": "method",
+    "body": "模型 E(Y)=β₀+β₁x+β₂z+β₃xz 中，固定 z 后 x 的斜率为 β₁+β₃z。例如 z 是培训组指示变量，β₃ 表示两组斜率之差。报告培训组斜率的区间时需计入两个系数估计的协方差。\n\n[配套阅读 · Modern Applied Statistics with S 第6章（目录）](https://www.stats.ox.ac.uk/pub/MASS4/)",
+    "keywords": [
+      "交互项",
+      "交互作用",
+      "简单斜率"
+    ]
+  },
+  {
+    "id": "mass4-poisson",
+    "source_id": "mass4",
+    "title": "Modern Applied Statistics with S · DataPilot 中文学习笔记",
+    "section": "第7章 · 暴露时间不同的计数回归",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "statistics"
+    ],
+    "kind": "method",
+    "body": "比较设备故障率时，把正的运行时长 T 作为偏置项，令 log E(N\n\n[配套阅读 · Modern Applied Statistics with S 第7章（目录）](https://www.stats.ox.ac.uk/pub/MASS4/)",
+    "keywords": [
+      "泊松回归",
+      "offset",
+      "发生率",
+      "过度离散"
+    ]
+  },
+  {
+    "id": "mass4-gam",
+    "source_id": "mass4",
+    "title": "Modern Applied Statistics with S · DataPilot 中文学习笔记",
+    "section": "第8章 · 平滑回归的复杂度",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "statistics"
+    ],
+    "kind": "method",
+    "body": "气温和用电量呈弯曲关系时，可在加性模型中为气温设置平滑项，并控制工作日。平滑惩罚越强，曲线通常越平缓。结合有效自由度、残差图和按时间划分的验证误差判断是否过拟合，边界外推需谨慎。\n\n[配套阅读 · Modern Applied Statistics with S 第8章（目录）](https://www.stats.ox.ac.uk/pub/MASS4/)",
+    "keywords": [
+      "gam",
+      "广义加性模型",
+      "平滑样条",
+      "非线性"
+    ]
+  },
+  {
+    "id": "mass4-tree",
+    "source_id": "mass4",
+    "title": "Modern Applied Statistics with S · DataPilot 中文学习笔记",
+    "section": "第9章 · 回归树剪枝",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "statistics"
+    ],
+    "kind": "method",
+    "body": "预测维修费用时，深树可能把个别高额记录单独分到叶节点。代价复杂度剪枝在拟合损失上加与叶子数成正比的惩罚。用训练集内部交叉验证选择惩罚强度，留出测试集只用于最后评估。\n\n[配套阅读 · Modern Applied Statistics with S 第9章（目录）](https://www.stats.ox.ac.uk/pub/MASS4/)",
+    "keywords": [
+      "剪枝",
+      "回归树",
+      "复杂度参数"
+    ]
+  },
+  {
+    "id": "mass4-icc",
+    "source_id": "mass4",
+    "title": "Modern Applied Statistics with S · DataPilot 中文学习笔记",
+    "section": "第10章 · 随机截距与组内相关",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "statistics"
+    ],
+    "kind": "method",
+    "body": "同校学生成绩可写成固定效应加学校随机截距和个体误差。若两项独立、误差独立同方差，条件于协变量的同校相关为学校方差除以两项方差之和。学校方差为 4、个体方差为 12 时，ICC 为 0.25。随机斜率模型中相关可能随协变量改变。\n\n[配套阅读 · Modern Applied Statistics with S 第10章（目录）](https://www.stats.ox.ac.uk/pub/MASS4/)",
+    "keywords": [
+      "混合效应",
+      "随机截距",
+      "icc",
+      "组内相关系数"
+    ]
+  },
+  {
+    "id": "mass4-slope",
+    "source_id": "mass4",
+    "title": "Modern Applied Statistics with S · DataPilot 中文学习笔记",
+    "section": "第10章 · 重复测量与随机斜率",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "statistics"
+    ],
+    "kind": "method",
+    "body": "每台机器多次测量磨损时，随机截距允许初始水平不同，时间随机斜率允许磨损速度不同。把时间零点放在首次测量便于解释截距。每台只有一次测量通常无法区分这两种差异，拟合后还要检查残差自相关。\n\n[配套阅读 · Modern Applied Statistics with S 第10章（目录）](https://www.stats.ox.ac.uk/pub/MASS4/)",
+    "keywords": [
+      "随机斜率",
+      "重复测量",
+      "纵向数据"
+    ]
+  },
+  {
+    "id": "mass4-pca",
+    "source_id": "mass4",
+    "title": "Modern Applied Statistics with S · DataPilot 中文学习笔记",
+    "section": "第11章 · 主成分与量纲",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "statistics"
+    ],
+    "kind": "method",
+    "body": "身高从米改为厘米会放大方差，基于协方差的主成分方向可能随之改变。希望各指标以相同方差参与时先标准化，再看载荷和累计解释方差。预测任务中仅用训练集拟合中心、尺度和旋转矩阵。\n\n[配套阅读 · Modern Applied Statistics with S 第11章（目录）](https://www.stats.ox.ac.uk/pub/MASS4/)",
+    "keywords": [
+      "主成分分析",
+      "pca",
+      "载荷",
+      "标准化"
+    ]
+  },
+  {
+    "id": "mass4-lda",
+    "source_id": "mass4",
+    "title": "Modern Applied Statistics with S · DataPilot 中文学习笔记",
+    "section": "第12章 · 线性与二次判别",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "statistics"
+    ],
+    "kind": "method",
+    "body": "在类内多元正态模型下，LDA 共享协方差矩阵并得到线性边界，QDA 分类别估计协方差，允许曲线边界。小类别样本少于特征数时样本协方差不可逆，应考虑降维或正则化，并用分层验证比较误判代价。\n\n[配套阅读 · Modern Applied Statistics with S 第12章（目录）](https://www.stats.ox.ac.uk/pub/MASS4/)",
+    "keywords": [
+      "判别分析",
+      "lda",
+      "qda",
+      "协方差矩阵"
+    ]
+  },
+  {
+    "id": "mass4-km",
+    "source_id": "mass4",
+    "title": "Modern Applied Statistics with S · DataPilot 中文学习笔记",
+    "section": "第13章 · 右删失与生存曲线",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "statistics"
+    ],
+    "kind": "method",
+    "body": "随访结束仍未故障的设备提供了截至该时刻的无故障信息。在独立删失假设下，KM 估计在事件时刻乘以 1−d/n，其中 n 为此前风险集人数、d 为当时事件数。单纯删失只缩小后续风险集，不让曲线立即下降。\n\n[配套阅读 · Modern Applied Statistics with S 第13章（目录）](https://www.stats.ox.ac.uk/pub/MASS4/)",
+    "keywords": [
+      "kaplan-meier",
+      "右删失",
+      "生存曲线",
+      "风险集"
+    ]
+  },
+  {
+    "id": "mass4-cox",
+    "source_id": "mass4",
+    "title": "Modern Applied Statistics with S · DataPilot 中文学习笔记",
+    "section": "第13章 · 比例风险假设与风险比",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "statistics"
+    ],
+    "kind": "method",
+    "body": "Cox 模型 h(t\n\n[配套阅读 · Modern Applied Statistics with S 第13章（目录）](https://www.stats.ox.ac.uk/pub/MASS4/)",
+    "keywords": [
+      "cox",
+      "比例风险",
+      "生存分析",
+      "风险比",
+      "schoenfeld"
+    ]
+  },
+  {
+    "id": "mass4-arima",
+    "source_id": "mass4",
+    "title": "Modern Applied Statistics with S · DataPilot 中文学习笔记",
+    "section": "第14章 · 差分与残差自相关",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "statistics"
+    ],
+    "kind": "method",
+    "body": "月度需求持续增长时，可先考察一阶差分 y[t]−y[t−1]，年度季节性则另看滞后 12 期的相关。过度差分可能引入负相关。拟合后检查残差自相关，并按时间滚动验证预测误差，避免随机切分泄露未来。\n\n[配套阅读 · Modern Applied Statistics with S 第14章（目录）](https://www.stats.ox.ac.uk/pub/MASS4/)",
+    "keywords": [
+      "arima",
+      "时间序列",
+      "acf",
+      "差分",
+      "白噪声"
+    ]
+  },
+  {
+    "id": "mass4-spatial",
+    "source_id": "mass4",
+    "title": "Modern Applied Statistics with S · DataPilot 中文学习笔记",
+    "section": "第15章 · 空间相关与半变异函数",
+    "version": "第4版 · 2026-12-15",
+    "domains": [
+      "statistics"
+    ],
+    "kind": "method",
+    "body": "在去除大尺度趋势后，把观测点按距离分组，计算每组点对差值平方的均值再除以二。半变异函数随距离上升后趋稳时，可据此评估相关范围。预测新区域时，用空间分块验证检查邻近样点造成的乐观偏差。\n\n[配套阅读 · Modern Applied Statistics with S 第15章（目录）](https://www.stats.ox.ac.uk/pub/MASS4/)",
+    "keywords": [
+      "空间统计",
+      "半变异函数",
+      "变程",
+      "克里金"
+    ]
+  }
+]

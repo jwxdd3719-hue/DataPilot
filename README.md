@@ -1,6 +1,6 @@
 # DataPilot · 数据分析教学 Agent
 
-DataPilot 采用基于 LangGraph 的**单 Agent 架构**。同一个教学 Agent 根据问题选用 SQL、R 和应用统计模块，结合对话历史、教学笔记和学习偏好给出讲解。
+DataPilot 采用**单 Agent 架构**。同一个教学 Agent 根据问题选用 SQL、R 和应用统计模块，结合对话历史、教学笔记和学习偏好给出讲解。
 
 你可以从「该用什么统计方法」一路追问到「这段 R 代码为什么这样写」。如果中途发现数据条件有误，直接在对话里更正，Agent 会据此重新判断方法和代码。
 
@@ -26,11 +26,11 @@ t.test(d$after, d$before, paired = TRUE)
 
 - **[在线 Demo](https://jwxdd3719-hue.github.io/DataPilot/)** 可直接输入问题、贴代码、切换会话。默认由浏览器匹配场景规则并检索 [项目内置教学笔记](backend/app/services/knowledge.py) 的静态副本，覆盖有限。点击「本轮依据」查看匹配情况。刷新后清空对话。
 - **自由问答** 可在右上角选择浏览器本地模型。首次需下载约 1 GB 的模型文件，依赖 WebGPU 和可访问的模型源。通过 [WebLLM](https://github.com/mlc-ai/web-llm) 在本机生成回答，无需 API Key。
-- **完整 Agent** 需要[本地启动](#本地运行)并配置 `LLM_MODE=real`。GitHub Pages 上的演示没有连接生产后端。下文的 LangGraph 编排、图片理解、持久记忆和学习画像由完整应用提供。
+- **完整 Agent** 需要[本地启动](#本地运行)并配置 `LLM_MODE=real`。GitHub Pages 上的演示没有连接生产后端。完整应用支持图片理解、持久记忆和学习画像。
 
 ## Agent 如何回答问题
 
-[教学工作流](backend/app/agents/single.py) 在 LangGraph 中有两个节点，分别负责准备和讲解。两个阶段由同一个 Agent 完成，共享当前题目的条件和教学进度。SQL、R 和应用统计模块提供各自的教学规则和检索范围。
+[教学工作流](backend/app/agents/single.py)分为准备和讲解两个阶段。同一个 Agent 在两个阶段沿用当前题目的条件和教学进度。SQL、R 和应用统计模块提供各自的教学规则和检索范围。
 
 ```mermaid
 flowchart TD

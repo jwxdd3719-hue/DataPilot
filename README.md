@@ -1,18 +1,61 @@
-# DataPilot · 数据分析学习助手
+# DataPilot · 数据分析教学 Agent
 
-用中文学 **SQL、R 和应用统计**。把报错截图或自己的解法发给 DataPilot，跟着讲解走一步，做一道变式题，再根据作答记录复习容易出错的知识点。
+**在同一个对话里，从「该用什么方法」追问到「这段 R 代码为什么这样写」。** DataPilot 面向正在学习 SQL、R 和应用统计的人。你可以直接贴代码、报错截图或研究问题，随时补充条件、纠正前提，也可以回到之前没讲完的一步。
 
-**[三分钟互动演示](https://jwxdd3719-hue.github.io/DataPilot/)** · [本地运行](#本地运行) · [使用指南](docs/guide.md) · [知识库](backend/knowledge/README.md) · [MIT](LICENSE)
+**[打开对话 Demo](https://jwxdd3719-hue.github.io/DataPilot/)** · [Agent 如何回答问题](#agent-如何回答问题) · [本地运行](#本地运行) · [使用指南](docs/guide.md) · [MIT](LICENSE)
 
-## 试一题
+## 试着改变一个条件
 
-> 一座城市有两笔订单，各 600 元。要找出总成交额超过 1000 元的城市，为什么用 `WHERE amount > 1000` 会漏掉它？
+> **你**　同一批门店改版前后，怎么比较销售额？<br>
+> **DataPilot**　先按门店 ID 对齐，计算每家店的前后差。如果各店差值独立且近似正态，可以考虑配对 t 检验。<br>
+> **你**　那用 R 怎么写？<br>
+> **DataPilot**　沿用刚才的配对设计，把改版后的销售额放在前面。这样正差值表示增长。
 
-`WHERE` 会先过滤每笔订单，两笔都过不了。先按城市分组，再用 `HAVING SUM(amount) > 1000` 筛选，就能保留总额 1200 元的这组。
+```r
+d <- df[complete.cases(df$before, df$after), ]
+t.test(d$after, d$before, paired = TRUE)
+```
 
-在线演示还可以试做 R 缺失值处理和配对检验。选错时会解释原因，也可以逐级查看提示。演示使用预设反馈，无需登录或 API Key，刷新后进度清空。下载源码后双击 [demo/index.html](demo/index.html) 也能离线体验。
+再追问 **「如果是两批不同的门店呢？」**。配对前提变了，原来的代码就不适用。接下来需要确认两组是否独立、比较均值是否合适，再考虑 Welch 两样本 t 检验。
 
-[![互动演示截图，点击开始练习](demo/preview.png)](https://jwxdd3719-hue.github.io/DataPilot/)
+[![对话演示：从配对设计追问到 R 实现](demo/preview.png)](https://jwxdd3719-hue.github.io/DataPilot/)
+
+### 在线体验与完整应用
+
+- **[在线 Demo](https://jwxdd3719-hue.github.io/DataPilot/)** 可直接输入问题、贴代码、切换会话。默认由浏览器匹配场景规则并检索 [项目内置教学笔记](backend/app/services/knowledge.py) 的静态副本，覆盖有限。点击「本轮依据」查看匹配情况。刷新后清空对话。
+- **自由问答** 可在右上角选择浏览器本地模型。首次需下载约 1 GB 的模型文件，依赖 WebGPU 和可访问的模型源。通过 [WebLLM](https://github.com/mlc-ai/web-llm) 在本机生成回答，无需 API Key。
+- **完整 Agent** 需要[本地启动](#本地运行)并配置 `LLM_MODE=real`。GitHub Pages 上的演示没有连接生产后端。下文的 LangGraph 编排、图片理解、持久记忆和学习画像由完整应用提供。
+
+## Agent 如何回答问题
+
+DataPilot 用 LangGraph 组织教学对话。每轮先判断用户是在提新问题、补充条件，还是追问前面的步骤。计划里记录已知条件、待确认信息、当前步骤和需要调用的专业模块。
+
+```mermaid
+flowchart TD
+    U["问题、截图或追问"] --> C["恢复当前题目、相关历史与学习偏好"]
+    C --> P["理解意图，规划本轮教学步骤"]
+    P --> S["single · 统一老师选择专业模块"]
+    P --> M["multi · 主 Agent 按顺序调度专业 Agent"]
+    K[("SQL / R / 应用统计教学笔记")] -. 按领域检索 .-> S
+    K -. 按领域检索 .-> M
+    S --> T["统一生成讲解"]
+    M --> A["单个结果直接返回，多个结果合并讲解"]
+    T --> V["校验结构、引用与教学材料"]
+    A --> V
+    V --> D["保存轮次，更新题目进度"]
+    D --> U
+```
+
+| 编排方式 | 同一句「怎么选检验，再用 R 实现？」会怎样处理 |
+| --- | --- |
+| [统一老师 single](backend/app/agents/single.py) · 默认 | 先制定计划，分别检索统计与 R 资料，再由同一位老师把检验前提和代码串起来。 |
+| [多 Agent 协作 multi](backend/app/agents/orchestrator.py) | 主 Agent 可先安排统计 Agent 判断设计，再让 R Agent 读取前一步的公开讲解并写出实现。主 Agent 汇总为一条回复，学生始终在同一个窗口追问。 |
+
+在 `backend/.env` 中修改 `AGENT_ARCHITECTURE=single` 或 `multi` 并重启后端。两种方式共享会话、教学规则与学习画像。
+
+- **如何接住一句「那用 R 呢」？** [会话记忆](backend/app/services/turn_memory.py) 从已完成轮次找回相关原话、题目条件和进度。[学习画像](backend/app/services/learner_profile.py) 提供跨会话偏好和知识点表现。旧题召回使用关键词，换一种表述可能漏掉记录。
+- **如何核对回答？** [知识检索](backend/app/services/knowledge.py) 按专业筛选本地资料，后端校验引用 ID。可以区分本次检索命中的资料与一般知识讲解。
+- **如何定位失败？** [教学服务](backend/app/services/learning.py) 保存调用任务、状态、耗时与尝试次数。重试时可复用已完成的步骤。[EvalHub](docs/评测中台.md) 用于复查路由、教学材料和用量。
 
 ## 完整应用能做什么
 
@@ -72,7 +115,7 @@ npm ci
 npm run dev
 ```
 
-打开 [localhost:3000](http://localhost:3000)，使用 `demo@datapilot.local` 和 `demo123456` 登录。试着输入“用两笔订单解释 WHERE 和 HAVING 的区别，然后让我自己写一道题”。
+打开 [localhost:3000](http://localhost:3000)，使用 `demo@datapilot.local` 和 `demo123456` 登录。试着输入“同一批门店改版前后各有一条销售额记录，该怎么比较？请先解释假设，再给出 R 代码”。
 
 > 示例凭据仅供本机开发。请勿将带有默认账号的服务直接暴露到公网。保持 `TEACHING_MODE=true`，使用单个后端进程。运行时模型设置由同一进程内所有用户共享。
 

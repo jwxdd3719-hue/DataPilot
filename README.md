@@ -1,6 +1,8 @@
 # DataPilot · 数据分析教学 Agent
 
-**在同一个对话里，从「该用什么方法」追问到「这段 R 代码为什么这样写」。** DataPilot 面向正在学习 SQL、R 和应用统计的人。你可以直接贴代码、报错截图或研究问题，随时补充条件、纠正前提，也可以回到之前没讲完的一步。
+DataPilot 采用基于 LangGraph 的**单 Agent 架构**。同一个教学 Agent 根据问题选用 SQL、R 和应用统计模块，结合对话历史、教学笔记和学习偏好给出讲解。
+
+你可以从「该用什么统计方法」一路追问到「这段 R 代码为什么这样写」。如果中途发现数据条件有误，直接在对话里更正，Agent 会据此重新判断方法和代码。
 
 **[打开对话 Demo](https://jwxdd3719-hue.github.io/DataPilot/)** · [Agent 如何回答问题](#agent-如何回答问题) · [本地运行](#本地运行) · [使用指南](docs/guide.md) · [MIT](LICENSE)
 
@@ -28,30 +30,31 @@ t.test(d$after, d$before, paired = TRUE)
 
 ## Agent 如何回答问题
 
-DataPilot 用 LangGraph 组织教学对话。每轮先判断用户是在提新问题、补充条件，还是追问前面的步骤。计划里记录已知条件、待确认信息、当前步骤和需要调用的专业模块。
+[教学工作流](backend/app/agents/single.py) 在 LangGraph 中有两个节点，分别负责准备和讲解。两个阶段由同一个 Agent 完成，共享当前题目的条件和教学进度。SQL、R 和应用统计模块提供各自的教学规则和检索范围。
 
 ```mermaid
 flowchart TD
-    U["问题、截图或追问"] --> C["恢复当前题目、相关历史与学习偏好"]
-    C --> P["理解意图，规划本轮教学步骤"]
-    P --> S["single · 统一老师选择专业模块"]
-    P --> M["multi · 主 Agent 按顺序调度专业 Agent"]
-    K[("SQL / R / 应用统计教学笔记")] -. 按领域检索 .-> S
-    K -. 按领域检索 .-> M
-    S --> T["统一生成讲解"]
-    M --> A["单个结果直接返回，多个结果合并讲解"]
+    U["问题、截图或追问"] --> C["恢复相关对话、题目条件和学习偏好"]
+    C --> P["prepare · 理解意图，选择专业模块"]
+    P --> Q{"需要澄清问题吗？"}
+    Q -->|是| A["teach · 询问关键条件"]
+    Q -->|否| K["按所选模块检索教学笔记"]
+    K --> T["teach · 结合上下文生成讲解与代码"]
+    A --> D["保存本轮对话"]
     T --> V["校验结构、引用与教学材料"]
-    A --> V
-    V --> D["保存轮次，更新题目进度"]
-    D --> U
+    V --> D
 ```
 
-| 编排方式 | 同一句「怎么选检验，再用 R 实现？」会怎样处理 |
-| --- | --- |
-| [统一老师 single](backend/app/agents/single.py) · 默认 | 先制定计划，分别检索统计与 R 资料，再由同一位老师把检验前提和代码串起来。 |
-| [多 Agent 协作 multi](backend/app/agents/orchestrator.py) | 主 Agent 可先安排统计 Agent 判断设计，再让 R Agent 读取前一步的公开讲解并写出实现。主 Agent 汇总为一条回复，学生始终在同一个窗口追问。 |
+以门店销售额为例，看看同一个 Agent 如何处理连续追问。
 
-在 `backend/.env` 中修改 `AGENT_ARCHITECTURE=single` 或 `multi` 并重启后端。两种方式共享会话、教学规则与学习画像。
+| 你说的话 | Agent 如何处理 |
+| --- | --- |
+| 「我想比较两组门店的销售额。」 | 缺少研究设计信息，先问两组门店能否一一对应。 |
+| 「是同一批门店，改版前后各测一次。」 | 选用应用统计模块，解释为什么要按门店配对，以及需要检查哪些假设。 |
+| 「那用 R 怎么写？」 | 沿用已确认的配对条件，加载 R 模块，解释 `paired = TRUE` 和参数顺序。 |
+| 「我看错了，其实是两批不同的门店。」 | 重新判断配对条件，确认两组是否独立，再调整检验方法和代码。 |
+
+### 会话记忆、知识检索与重试
 
 - **如何接住一句「那用 R 呢」？** [会话记忆](backend/app/services/turn_memory.py) 从已完成轮次找回相关原话、题目条件和进度。[学习画像](backend/app/services/learner_profile.py) 提供跨会话偏好和知识点表现。旧题召回使用关键词，换一种表述可能漏掉记录。
 - **如何核对回答？** [知识检索](backend/app/services/knowledge.py) 按专业筛选本地资料，后端校验引用 ID。可以区分本次检索命中的资料与一般知识讲解。
@@ -122,7 +125,7 @@ npm run dev
 ## 开发与验证
 
 - [前端](frontend/src/components/learning) 使用 Next.js、React、TypeScript 和 Tailwind CSS。在 `frontend` 中运行 `npx tsc --noEmit` 或 `npm run build`。
-- [后端](backend/app) 使用 FastAPI、SQLAlchemy 和 PostgreSQL。[教学编排](backend/app/agents/orchestrator.py) 支持统一老师和多 Agent 两种模式，示例默认 `AGENT_ARCHITECTURE=single`。
+- [后端](backend/app) 使用 FastAPI、SQLAlchemy 和 PostgreSQL。默认配置为 `AGENT_ARCHITECTURE=single`，工作流入口见 [single_graph()](backend/app/agents/single.py)。
 - [教学测试](backend/tests) 可在独立测试环境的 `backend` 下运行 `python -m pytest tests/test_conversation.py -q`。**测试夹具会删除并重建本机 datapilot_test 数据库**，依赖本机 postgres 管理员连接。完整历史回归还需要 R 环境。
 - [EvalHub](docs/评测中台.md) 提供教学评测和结果复算。旧批次证据默认从仓库根目录的 `outputs/` 读取，也可通过系统环境变量 `DATAPILOT_EVIDENCE_ROOT` 指定路径。
 

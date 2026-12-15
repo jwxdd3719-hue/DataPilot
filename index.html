@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DataPilot · 三分钟数据分析练习</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#182e30;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main,header{width:min(960px,92%);margin:auto}header,nav,footer,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid #d6ded8}a{color:inherit}header a{margin-left:auto}strong{font-size:21px;letter-spacing:-.6px}
+svg{width:36px}small,footer{font-size:14px;color:#526764}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1px;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:215px 1fr;gap:28px;margin:24px 0}nav{flex-direction:column;align-items:stretch}
+button{cursor:pointer;font:inherit;text-align:left;color:inherit;border:1px solid #cedad6;background:white;border-radius:12px;padding:11px 16px}
+button:hover:not(:disabled),button:focus-visible{border-color:#087766;background:#edf8f4}button:disabled{cursor:default}
+nav button{background:transparent;border-color:transparent}nav button[aria-current=true],#next:not(:hover){background:#095b50;color:white}
+article{min-width:0;background:white;padding:clamp(16px,4vw,36px);border:1px solid #dce3dd;border-radius:20px;box-shadow:0 6px 25px #153e3006}
+h2{margin:8px 0 12px;font-size:22px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#142f32;color:#c3f7df;padding:18px;border-radius:12px;font:15px/1.65 Consolas,monospace}
+#answers{display:grid;gap:9px;margin:16px 0}.yes,#feedback.good{background:#dff5e9;color:#065e49}.no{background:#fff1e2;color:#8b4104}
+#feedback:not(:empty){padding:12px 16px;border-radius:10px;margin-bottom:16px}#next{margin-left:auto}footer{justify-content:space-between;padding:0 0 25px}footer button{background:transparent;border:none;text-decoration:underline}progress{accent-color:#087766;width:100%}
+@media(max-width:700px){.grid{grid-template-columns:1fr;gap:14px}nav{flex-direction:row;gap:4px}nav button{padding:8px;font-size:14px}header small{display:none}h1{margin-top:14px}}
+</style>
+<header><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#095b50"/><path d="M8 20 32 8 20 32 17 23Z" fill="#adf6c8"/><path d="M17 23 32 8 20 32Z" fill="white"/></svg><strong>DataPilot</strong><small>互动演示</small><a href="https://github.com/jwxdd3719-hue/DataPilot">GitHub ↗</a></header>
+<main>
+<h1>从一句报错，到读懂数据</h1>
+<small>三个独立小练习 · 先试一遍，卡住了可以看提示。</small>
+<div class="grid"><aside><nav aria-label="选择练习"></nav><p><small id="score"></small><br><progress max="3" value="0" aria-label="已完成"></progress></p></aside>
+<article><small id="topic"></small><h2 id="question"></h2><pre></pre><div id="answers"></div>
+<div role="status" id="feedback"></div>
+<div class="line"><button id="hint">给我提示</button><button id="solution">参考答案</button><button id="next" hidden>下一题 →</button></div></article></div>
+<footer>预设题目与反馈 · 无模型调用 · 进度仅保留到刷新前<button id="reset">重新练习</button></footer>
+<script>
+const lessons=[
+{label:'SQL',topic:'分组筛选',q:'只保留成交额超过 1000 的城市，哪一行要改？',
+code:'SELECT city, SUM(amount) AS total\nFROM orders\nWHERE SUM(amount) > 1000\nGROUP BY city;',
+choices:['改为 WHERE amount > 1000','把筛选移到 GROUP BY 后，用 HAVING','把 SUM 改成 COUNT'],
+why:['这样会漏掉两笔各 600 元的订单。两笔合起来已有 1200 元。','WHERE 筛选原始行，HAVING 筛选分组结果。','COUNT 统计笔数，不能替代成交额。'],
+tips:['一个城市的总额要用到多少行订单？','先按城市分组，再对每组的 SUM 设条件。'],correct:1,answer:'GROUP BY city HAVING SUM(amount) > 1000;'},
+{label:'R',topic:'缺失值处理',q:'想求已记录金额的平均值，为什么得到 NA？',
+code:'amount <- c(80, NA, 120)\nmean(amount)\n# [1] NA',
+choices:['用 mean(amount, na.rm = TRUE)','先把 NA 全部改为 0','用 sum(amount, na.rm = TRUE) / 3'],
+why:['mean 默认会传播缺失值。移除 NA 后，只剩两个有效观测。','没记录的金额未必是零，补零会改变平均值。','分子只用了两个观测，分母也要对应这两个观测。'],
+tips:['未记录和金额为零有什么区别？','mean 有一个参数可以在计算时忽略 NA。'],correct:0,answer:'mean(amount, na.rm = TRUE) 返回 100。'},
+{label:'应用统计',topic:'配对设计',q:'同一批门店改版前后各测一次，怎样比较平均变化？',
+code:'门店      改版前    改版后\n A          84        93\n B         109       107\n C          71        80\n …        共 30 家门店',
+choices:['做独立样本 t 检验','对销售额做卡方检验','计算每家店的差值，再做配对 t 检验'],
+why:['同一家店的两次记录有关联，独立样本设计丢掉了配对关系。','这里的销售额是连续数值，问题关注均值变化。','对每家门店计算后减前，再检验平均差是否为零。前后差异本身不能证明改版造成了变化。'],
+tips:['两列中的第一个数是否来自同一家店？','假设各店的差值独立且近似正态，考虑对差值做单样本检验。'],correct:2,answer:'在各店差值独立且近似正态的假设下，用 t.test(after, before, paired = TRUE)。'}
+]
+const $=s=>document.querySelector(s)
+let i=0,states
+function reset(){states=lessons.map(()=>({tries:0,hints:0,msg:''}));show(0)}
+function button(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b}
+function show(n){
+ i=n
+ const l=lessons[i],s=states[i],done=states.filter(t=>t.done).length
+ $('nav').replaceChildren(...lessons.map((t,k)=>{const b=button((states[k].done?'✓ ':'0'+(k+1)+'  ')+t.label,()=>show(k));b.setAttribute('aria-current',String(k===i));return b}))
+ $('#score').textContent='已完成 '+done+' / 3 · 首次独立答对 '+states.filter(t=>t.solo).length
+ $('progress').value=done
+ $('#topic').textContent=l.label+'  /  '+l.topic
+ $('#question').textContent=l.q
+ $('pre').textContent=l.code
+ $('#answers').replaceChildren(...l.choices.map((c,k)=>{
+ const b=button('ABC'[k]+'　'+c,()=>{
+ s.tries++;s.pick=k;s.done=k===l.correct;s.solo=s.done&&s.tries===1&&!s.hints
+ s.msg=(s.done?'答对了！':'再想想。')+l.why[k];show(i)
+ })
+ b.disabled=!!s.done;b.className=s.done&&k===l.correct?'yes':s.pick===k?'no':'';return b
+ }))
+ $('#feedback').textContent=s.msg;$('#feedback').className=s.done?'good':'no'
+ $('#hint').hidden=!!s.done||s.hints===2
+ $('#hint').textContent=s.hints?'再给一个提示':'给我提示'
+ $('#hint').onclick=()=>{s.msg=l.tips[s.hints++];show(i)}
+ $('#solution').onclick=()=>{s.done=true;s.msg=l.answer+' '+l.why[l.correct];show(i)}
+ $('#next').hidden=!s.done||done===3
+ $('#next').onclick=()=>show(states.findIndex(t=>!t.done))
+}
+$('#reset').onclick=reset
+reset()
+</script>
+</main>
+</html>

@@ -1,0 +1,45 @@
+{
+  "response": {
+    "mode": "code_tutor",
+    "topic": "SQL 聚合",
+    "reply": "GROUP BY 会把每组记录合并为一行。先想想你希望保留每条订单，还是只看地区合计？",
+    "example": "订单表 orders(region, amount)，比较地区合计与保留明细两种需求。",
+    "exercise": null,
+    "study_card": null,
+    "summary": null
+  },
+  "actions": {
+    "example": {
+      "example": "订单表 orders(region, amount)：GROUP BY region 得到每个地区一行；窗口求和保留原订单行。"
+    },
+    "practice": {
+      "reply": "试着判断需要按哪个变量分组。先做题，需要时再查看提示。",
+      "exercise": {
+        "title": "班级平均分",
+        "knowledge": "GROUP BY 聚合",
+        "question": "scores(class, score)，求每班平均分。先说明每行结果代表什么。",
+        "hints": [
+          "先找到分组变量 class。",
+          "对 score 使用 AVG，按 class 分组。"
+        ],
+        "answer": "SELECT class, AVG(score) AS mean_score FROM scores GROUP BY class;"
+      }
+    },
+    "card": {
+      "mode": "analysis_coach",
+      "reply": "先区分研究目标与变量类型，下面是可修改的初步思路。",
+      "study_card": {
+        "question": "待确认具体研究问题",
+        "unit": "待确认每行代表的研究对象",
+        "variables": "明确连续或分类结果，以及主要解释变量",
+        "cleaning": "核查缺失与异常原因，不默认填0或删行",
+        "methods": "连续结果可考虑线性回归，二分类可考虑逻辑回归",
+        "checks": "研究设计、线性、残差、共线性与验证方式",
+        "limits": "只讨论方法，不编造数据结论"
+      }
+    },
+    "summary": {
+      "summary": "本轮重点：区分数据粒度、聚合与窗口函数；先明确问题再选择方法。"
+    }
+  }
+}

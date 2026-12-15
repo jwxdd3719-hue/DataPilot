@@ -1,0 +1,6 @@
+{
+  "response": {
+    "code": "SELECT region, customer_id, SUM(amount) AS total_sales FROM sales_data GROUP BY region, customer_id",
+    "explanation": "按地区与客户聚合订单金额，得到客户级分析粒度"
+  }
+}

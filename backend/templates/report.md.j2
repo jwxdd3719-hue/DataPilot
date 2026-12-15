@@ -1,0 +1,76 @@
+# 数据分析报告
+
+> 生成时间：{{ generated_at }} · 计划版本 V{{ plan_version }} · SQL v{{ sql_version }} · R v{{ r_version }}
+
+## 1. 研究问题
+
+{{ plan['research_question'] if plan else '（未记录）' }}
+
+**任务理解**：{{ plan['task_understanding'] if plan else '' }}
+
+## 2. 数据概况
+
+{{ data_overview }}
+
+- {{ inputs_md }}
+- 数据处理过程：{{ plan['data_processing'] if plan else '' }}
+
+## 3. 统计方法与适用条件
+
+**方法**：{{ method }}
+
+- 选择理由：{{ plan['statistical_method']['why'] if plan else '' }}
+- 适用条件：{{ plan['statistical_method']['applicability'] | join('、') if plan else '' }}
+- 替代方案（前提不满足时）：{{ plan['statistical_method']['fallback'] if plan else '' }}
+
+### 前提诊断
+
+| 诊断项 | 统计量 | p 值 | 判定 |
+|---|---|---|---|
+{{ diag_rows }}
+
+## 4. 结果
+
+{% for line in stat_lines %}{{ line }}
+{% endfor %}
+
+{{ table_md }}
+
+{% if posthoc_rows %}
+### 事后检验（Tukey 校正）
+
+| 组间对比 | 差值估计 | 校正 p 值 |
+|---|---|---|
+{{ posthoc_rows }}
+{% endif %}
+
+### 图表
+
+{{ charts_md }}
+
+## 5. 结论
+
+{{ narrative }}
+
+## 6. 局限性
+
+- 本分析基于用户上传的数据集，结论仅适用于该数据范围。
+- 统计前提以诊断结果为准；未满足前提时结论应谨慎解读。
+- 因果推断需要研究设计支撑，本报告仅反映关联性证据。
+
+## 7. 可复现代码
+
+### SQL（v{{ sql_version }}）
+
+```sql
+{{ sql_code }}
+```
+
+### R（v{{ r_version }}）
+
+```r
+{{ r_code }}
+```
+
+> 执行链：SQL 产物 → R 分析 → 验证 → 本报告；代码与数据版本可追溯。
+

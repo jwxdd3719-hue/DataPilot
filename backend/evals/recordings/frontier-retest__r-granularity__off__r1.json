@@ -1,0 +1,197 @@
+{
+  "kind": "evalhub-recording-v1",
+  "id": "frontier-retest__r-granularity__off__r1",
+  "suite": "frontier-retest",
+  "case": "r-granularity",
+  "variant": "off",
+  "round": 1,
+  "expects": "check",
+  "domain": "r",
+  "action": "message",
+  "student_text": "我在 R 里有一张成绩表 df，列 id 是学号、score 是成绩，一名学生可能有多门成绩。请先讲清楚怎么判断分析单位是“一名学生”还是“一行成绩”，讲完给我一个只考这一步的选择题检查点。",
+  "fidelity": "stored_call_result",
+  "provenance": {
+    "built_at": "2026-11-22T17:59:39+00:00",
+    "builder": "scripts/evalhub_recordings.py",
+    "evidence": "v150_frontier_retest_2026-11-22/results.json#0",
+    "turn_id": "6737eec7-4e9e-4453-b035-77c284fc4b2e",
+    "source": "learning_agent_calls.result：后端校验通过的模型输出，不是 provider 原始字节",
+    "raw_bytes_archived": false,
+    "stripped_keys": [
+      "_sources",
+      "_retrievals",
+      "_modules"
+    ],
+    "declared_gaps": [
+      "provider 原始字符串（围栏、空白、键序、finish_reason、用量）不入库，回放把 accepted 应答重新序列化成 JSON",
+      "回放不发请求，因此契约指纹、档位参数与用量三项判定只能记 na",
+      "problem_id 每轮回放重新生成（normalize_plan 用 uuid），不是归档值",
+      "检索钉在本批归档的 1 路命中集上（retrievals 字段）：重新检索会因教材库增补漂出不同片段集，引用闸会拒掉归档应答"
+    ],
+    "unreproducible": [
+      "被拒尝试的原文（只归档了拒绝理由）"
+    ]
+  },
+  "calls": [
+    {
+      "slot": "single_prepare",
+      "attempts": [
+        {
+          "outcome": "accepted",
+          "payload": {
+            "jobs": [
+              {
+                "task": "讲解如何根据研究问题与id重复情况判断分析单位是一名学生还是一行成绩，并给出一个只考这一步的选择题检查点",
+                "agent": "statistics"
+              }
+            ],
+            "known": [
+              "R中有成绩表df",
+              "列id为学号",
+              "列score为成绩",
+              "一名学生可能有多门成绩"
+            ],
+            "scope": "in_scope",
+            "stage": "明确研究问题问的是学生还是成绩",
+            "steps": [
+              "明确研究问题问的是学生还是成绩",
+              "查看id是否重复及每行代表什么",
+              "判断分析单位并说明理由"
+            ],
+            "topic": "R成绩表的分析单位判断",
+            "summary": "学生持R成绩表df（id学号、score成绩，一名学生可有多条成绩），要求先讲清分析单位判断，并附一个只考该步的选择题检查点。",
+            "unknown": [
+              "研究问题针对学生还是单条成绩",
+              "id重复程度",
+              "是否需要按学生汇总"
+            ],
+            "problem_id": "f038021b-a9b2-4a2d-b9a0-0bbfe88e3e10",
+            "step_index": 0,
+            "material_id": null,
+            "new_problem": true,
+            "context_summary": "",
+            "needs_clarification": false
+          },
+          "provenance": "stored_call_result"
+        }
+      ]
+    },
+    {
+      "slot": "single_teach",
+      "attempts": [
+        {
+          "outcome": "accepted",
+          "payload": {
+            "mode": "analysis_coach",
+            "check": {
+              "step": "明确研究问题问的是学生还是成绩",
+              "answer": 0,
+              "choices": [
+                "一名学生，因为结论要落在学生身上",
+                "一行成绩，因为表里每行都有 score",
+                "一行成绩，因为 id 是学号",
+                "无法判断，必须先做回归"
+              ],
+              "misreads": [
+                "把结论对象定为学生，符合问题主语与重复测量的处理要求。",
+                "把每行有 score 当成单位依据，忽略了同一学生多行不独立。",
+                "把 id 是学号误当成单位是一行成绩的理由，学号恰提示学生可重复出现。",
+                "把模型选择放在单位判断之前，顺序颠倒。"
+              ],
+              "question": "若研究问题是“学生的平均成绩是否与学习时长有关”，分析单位应优先定为什么？"
+            },
+            "reply": "先看**研究问题的主语**，而不是先看表。分析单位要跟“结论要落在谁身上”一致：\n\n- 若问题问“**学生**的平均成绩是否更高/学生成绩受什么影响”，结论对象是学生，分析单位应是**一名学生**；同一学生的多行成绩属于重复测量，不能当独立学生。\n- 若问题问“**某次考试/某条成绩记录**的高低”，结论对象是单条成绩，分析单位才是**一行成绩**。\n\n你已说明“一名学生可能有多门成绩”，所以 `df` 的行数不等于学生数；在确定问题前，先不要默认每行独立。下一步才去查 `id` 重复和每行含义。\n\n请先回答：你的研究问题想比较或解释的是**学生层面**，还是**单条成绩层面**？",
+            "topic": "R成绩表的分析单位判断",
+            "example": null,
+            "summary": null,
+            "exercise": null,
+            "source_ids": [
+              "builtin-stats-unit",
+              "stats-oi-unit"
+            ],
+            "study_card": null,
+            "primary_domain": "statistics"
+          },
+          "provenance": "stored_call_result"
+        }
+      ]
+    }
+  ],
+  "retrievals": [
+    {
+      "domain": "statistics",
+      "method": "lexical",
+      "status": "hit",
+      "documents": [
+        {
+          "id": "builtin-stats-unit",
+          "body": "先明确每行代表学生、订单还是一次测量，再区分结果变量、主要解释变量与协变量。同一人多次测量或学生嵌套班级可能带来相关性，不能直接默认观测独立。是否调整变量应结合研究目标与设计，不能按显著性机械筛选。",
+          "kind": "concept",
+          "title": "DataPilot 内置教学笔记",
+          "domains": [
+            "statistics"
+          ],
+          "section": "统计单位与变量角色",
+          "version": "1.3",
+          "source_id": "builtin-teaching",
+          "content_hash": "3787e15f305b7d3e812c05eac27641009bd4a5b55213faa59e47e067dceaaac4"
+        },
+        {
+          "id": "stats-oi-unit",
+          "body": "改编依据：David Diez、Mine Çetinkaya-Rundel、Christopher D Barr 的《OpenIntro Statistics》第4版（©2019）。\n[固定版正文](https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_intro_to_data/TeX/ch_intro_to_data.tex) · [原作与授权](https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/LICENSE.md) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。DataPilot 中文选编与自编情境，非官方译本，原作者未背书。\n\n先明确一行代表谁或什么事件，再定义每列的变量。若同一学生在前后测各有一行，记录数不等于独立学生数，不能直接把两次测量当两名独立学生。建议先写“总体是谁、对象是谁、每行是什么、同一对象是否多次出现”。教材的贷款情境仅是原例，当前用户的单位、样本量、变量单位以其明确事实为准。",
+          "kind": "concept",
+          "title": "DataPilot 统计学习导读",
+          "domains": [
+            "statistics"
+          ],
+          "section": "1.2 Observations, variables, and data matrices：统计单位",
+          "version": "原作第4版 fee25091fb24；中文校订 2026-11-14",
+          "source_id": "openintro-statistics4-curated",
+          "content_hash": "c78870eb22930ef669bf10465480582da7d7d934c50fde84cf9bc3a1d3aa8257"
+        },
+        {
+          "id": "builtin-regression",
+          "body": "研究学习时间与考试表现，应选择什么模型？\n先确认结果是连续成绩还是及格/不及格，再区分关联解释、预测与因果目标。连续结果可考虑线性回归，二分类可考虑逻辑回归。\n",
+          "kind": "example",
+          "title": "DataPilot 内置教学笔记",
+          "domains": [
+            "statistics"
+          ],
+          "section": "目标与回归模型",
+          "version": "1.3",
+          "source_id": "builtin-teaching",
+          "content_hash": "59bfe4ecb955108671a9f42ab278a2b8c2df1e439863730f1bcd2d670a9a5477"
+        }
+      ]
+    }
+  ],
+  "observed": {
+    "status": "completed",
+    "provider_calls": 2,
+    "checkpoint_dropped": false,
+    "steps": [
+      "明确研究问题问的是学生还是成绩",
+      "查看id是否重复及每行代表什么",
+      "判断分析单位并说明理由"
+    ],
+    "step_index_before": 0,
+    "cards": [
+      {
+        "step": "明确研究问题问的是学生还是成绩",
+        "step_in_steps": 0,
+        "frontier_before": 0,
+        "is_frontier": true,
+        "choices": 4,
+        "misreads": 4,
+        "verdict": "passed",
+        "step_index_after": 1
+      }
+    ],
+    "material_kinds": [
+      "check"
+    ],
+    "reply_chars": 294,
+    "rejections": [],
+    "llm_mode": "real"
+  }
+}

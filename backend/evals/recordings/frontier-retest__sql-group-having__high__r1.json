@@ -1,0 +1,205 @@
+{
+  "kind": "evalhub-recording-v1",
+  "id": "frontier-retest__sql-group-having__high__r1",
+  "suite": "frontier-retest",
+  "case": "sql-group-having",
+  "variant": "high",
+  "round": 1,
+  "expects": "check",
+  "domain": "sql",
+  "action": "message",
+  "student_text": "MySQL 5.7，订单表 orders(student_id, amount)。请讲清楚 GROUP BY 之后为什么用 HAVING 而不是 WHERE 筛聚合值，讲完给我一个只考这一步的选择题检查点。",
+  "fidelity": "stored_call_result",
+  "provenance": {
+    "built_at": "2026-11-22T17:59:41+00:00",
+    "builder": "scripts/evalhub_recordings.py",
+    "evidence": "v150_frontier_retest_2026-11-22/results.json#15",
+    "turn_id": "9d669d50-f28e-4ba1-a37a-a0446f690477",
+    "source": "learning_agent_calls.result：后端校验通过的模型输出，不是 provider 原始字节",
+    "raw_bytes_archived": false,
+    "stripped_keys": [
+      "_sources",
+      "_retrievals",
+      "_modules"
+    ],
+    "declared_gaps": [
+      "provider 原始字符串（围栏、空白、键序、finish_reason、用量）不入库，回放把 accepted 应答重新序列化成 JSON",
+      "回放不发请求，因此契约指纹、档位参数与用量三项判定只能记 na",
+      "problem_id 每轮回放重新生成（normalize_plan 用 uuid），不是归档值",
+      "检索钉在本批归档的 1 路命中集上（retrievals 字段）：重新检索会因教材库增补漂出不同片段集，引用闸会拒掉归档应答"
+    ],
+    "unreproducible": [
+      "被拒尝试的原文（只归档了拒绝理由）"
+    ]
+  },
+  "calls": [
+    {
+      "slot": "single_prepare",
+      "attempts": [
+        {
+          "outcome": "accepted",
+          "payload": {
+            "jobs": [
+              {
+                "task": "结合 MySQL 5.7 和 orders(student_id, amount)，用简短聚合查询说明：WHERE 在分组前筛选行，HAVING 在分组并计算聚合值后筛选组，因此不能直接用 WHERE 筛 SUM(amount) 等聚合值。只聚焦这一区分，不扩展窗口函数、索引或性能优化。讲完附一道四选一单选题，四个选项均只考聚合值筛选应放在 WHERE 还是 HAVING，并给出简短答案解析。",
+                "agent": "sql"
+              }
+            ],
+            "known": [
+              "使用 MySQL 5.7",
+              "orders 表字段为 student_id、amount",
+              "查询按 student_id 分组",
+              "学生要理解聚合筛选为何用 HAVING 而非 WHERE",
+              "讲完后需要一道只考该点的单选题"
+            ],
+            "scope": "in_scope",
+            "stage": "分清行筛选与组筛选",
+            "steps": [
+              "分清行筛选与组筛选",
+              "说明WHERE在分组前",
+              "说明HAVING在聚合后",
+              "对照同一个聚合查询",
+              "完成一道单选检查"
+            ],
+            "topic": "GROUP BY 后用 HAVING 筛选聚合值",
+            "summary": "新问题：MySQL 5.7 的 orders(student_id, amount) 表中，理解 GROUP BY 后为何用 HAVING 而不是 WHERE 筛选聚合值，并要求讲完后给一道只考此点的单选题。计划从行筛选与组筛选的区别及逻辑执行顺序解释，用一个聚合查询示例对照，最后提供单选检查点。",
+            "unknown": [
+              "例题采用 COUNT(*) 还是 SUM(amount) 作为聚合结果",
+              "具体的聚合筛选阈值"
+            ],
+            "problem_id": "e498adc9-6c16-4ae6-a5c1-40523768a1ef",
+            "step_index": 0,
+            "material_id": null,
+            "new_problem": true,
+            "context_summary": "",
+            "sql_environment": {
+              "engine": "MySQL",
+              "version": "5.7"
+            },
+            "needs_clarification": false
+          },
+          "provenance": "stored_call_result"
+        }
+      ]
+    },
+    {
+      "slot": "single_teach",
+      "attempts": [
+        {
+          "outcome": "accepted",
+          "payload": {
+            "mode": "code_tutor",
+            "check": {
+              "step": "说明HAVING在聚合后",
+              "answer": 1,
+              "choices": [
+                "`WHERE SUM(amount) > 100`，写在 `GROUP BY` 前",
+                "`HAVING SUM(amount) > 100`，写在 `GROUP BY` 后",
+                "`WHERE SUM(amount) > 100`，写在 `GROUP BY` 后",
+                "`HAVING SUM(amount) > 100`，写在 `GROUP BY` 前"
+              ],
+              "misreads": [
+                "把组条件误当行条件，分组前尚无组总额可供判断。",
+                "聚合值是组级结果，`HAVING` 在 `GROUP BY` 汇总后判断。",
+                "换到后面仍未改变 `WHERE` 只能处理明细行这一点。",
+                "`HAVING` 关键字虽对，但写在 `GROUP BY` 前时组尚未形成，无法判断组级总额。"
+              ],
+              "question": "要只保留每个 `student_id` 的订单总额超过 100 的组，条件 `SUM(amount) > 100` 应放在哪里？"
+            },
+            "reply": "先抓粒度：`WHERE` 面对明细行，`HAVING` 面对 `GROUP BY` 后的组。逻辑顺序是：用 `WHERE` 筛行 → `GROUP BY` 合并并计算 `SUM/COUNT` → 用 `HAVING` 筛组。例如按学生汇总：\n```sql\nSELECT student_id, SUM(amount) AS total\nFROM orders\nGROUP BY student_id\nHAVING SUM(amount) > 100;\n```\n这里的总额是组级结果。`WHERE` 在分组前执行，此时尚未形成组的 `SUM(amount)`，所以 MySQL 5.7 中把聚合条件放进 `WHERE` 会报错；若只筛明细（如 `amount > 100`），才用 `WHERE`。",
+            "topic": "GROUP BY 后用 HAVING 筛选聚合值",
+            "example": null,
+            "summary": null,
+            "exercise": null,
+            "source_ids": [
+              "mysql8-wb-group",
+              "mysql8-wb-having"
+            ],
+            "study_card": null,
+            "primary_domain": "sql"
+          },
+          "provenance": "stored_call_result"
+        }
+      ]
+    }
+  ],
+  "retrievals": [
+    {
+      "domain": "sql",
+      "method": "lexical",
+      "status": "hit",
+      "documents": [
+        {
+          "id": "mysql8-wb-group",
+          "body": "Wikibooks contributors，《MySQL》Queries。\n[教材原文](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&oldid=3678607#GROUP_BY) · [作者历史](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&action=history) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。DataPilot 中文改编与校订，非官方译文；适用 MySQL 8.0/8.4。\n\n原文摘录：\n> You can group all records by one or more fields.\n\n中文导读与校订示例：\nGROUP BY 将分组键相同的行归为一组；SUM、AVG、COUNT 等聚合函数回答组内问题。\n```sql\nSELECT customer_id, COUNT(*) AS order_count, SUM(amount) AS total_amount\nFROM orders\nGROUP BY customer_id;\n```\n假设每行一笔订单，输出每行变成一名客户，order_count 是订单数。原教材部分示例遗漏 FROM，本导读补齐；不要顺带选择未分组的 order_id。不保证结果排序，需要时另写 ORDER BY。",
+          "kind": "example",
+          "title": "Wikibooks《MySQL》中文校订导读",
+          "domains": [
+            "sql"
+          ],
+          "section": "GROUP BY：从明细到组级汇总",
+          "version": "Queries oldid=3678607；MySQL 8.0/8.4 校订 2026-11-14",
+          "source_id": "wikibooks-mysql-queries",
+          "content_hash": "20e6cc3d8c0e1f4928315cd6f0a7f95c03e0bc605ed5eb87c6407354091144ca"
+        },
+        {
+          "id": "builtin-sql-group",
+          "body": "订单表 orders(region, amount)，如何比较按地区聚合与保留明细的窗口求和？\nGROUP BY region 将每个地区合并为一行；SUM(amount) OVER(PARTITION BY region) 在保留订单行的同时附上地区合计。\nSELECT region, SUM(amount) AS total FROM orders GROUP BY region;\n-- 保留每条订单\nSELECT region, amount, SUM(amount) OVER(PARTITION BY region) AS total FROM orders;",
+          "kind": "example",
+          "title": "DataPilot 内置教学笔记",
+          "domains": [
+            "sql"
+          ],
+          "section": "聚合与行粒度",
+          "version": "1.3",
+          "source_id": "builtin-teaching",
+          "content_hash": "e07aa0b019ffd71d5f764f8afa8aa53c0f02fd9ff5886f2b8afbd74bc2ed2d04"
+        },
+        {
+          "id": "mysql8-wb-having",
+          "body": "Wikibooks contributors，《MySQL》Queries。\n[教材原文](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&oldid=3678607#HAVING) · [作者历史](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&action=history) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。DataPilot 中文改编与校订，非官方译文；适用 MySQL 8.0/8.4。\n\n原文摘录：\n> The new records that match to the HAVING conditions are returned\n\n中文导读与校订示例：\n可用逻辑顺序理解：WHERE 先过滤明细，GROUP BY 汇总这些行，HAVING 再筛选组；这是教学语义顺序，不是数据库物理执行计划。\n```sql\nSELECT customer_id, SUM(amount) AS total_amount\nFROM orders\nWHERE status = 'paid'\nGROUP BY customer_id\nHAVING SUM(amount) > 1000;\n```\n例题要找已付订单总额超过1000的客户。付款状态是行条件，总金额是组条件。原教材“HAVING不能使用索引”的笼统性能断言不纳入本导读；不能把 SUM(amount)>1000 直接放进同层 WHERE。\nMySQL 8.x 默认启用 ONLY_FULL_GROUP_BY，不能默认宽松模式会任取 status。此例仅按 customer_id 分组，若改用 HAVING status='paid'，通常不满足非聚合列约束；状态行筛选留在 WHERE。",
+          "kind": "example",
+          "title": "Wikibooks《MySQL》中文校订导读",
+          "domains": [
+            "sql"
+          ],
+          "section": "WHERE 与 HAVING：行条件和组条件",
+          "version": "Queries oldid=3678607；MySQL 8.0/8.4 校订 2026-11-14",
+          "source_id": "wikibooks-mysql-queries",
+          "content_hash": "34d7d54c3e57139f053a7ea11ea25c9ddc8388f8e5d408bd424141d89adae0d8"
+        }
+      ]
+    }
+  ],
+  "observed": {
+    "status": "completed",
+    "provider_calls": 2,
+    "checkpoint_dropped": false,
+    "steps": [
+      "分清行筛选与组筛选",
+      "说明WHERE在分组前",
+      "说明HAVING在聚合后",
+      "对照同一个聚合查询",
+      "完成一道单选检查"
+    ],
+    "step_index_before": 0,
+    "cards": [
+      {
+        "step": "说明HAVING在聚合后",
+        "step_in_steps": 2,
+        "frontier_before": 0,
+        "is_frontier": false,
+        "choices": 4,
+        "misreads": 4,
+        "verdict": "passed",
+        "step_index_after": 0
+      }
+    ],
+    "material_kinds": [
+      "check"
+    ],
+    "reply_chars": 348,
+    "rejections": [],
+    "llm_mode": "real"
+  }
+}

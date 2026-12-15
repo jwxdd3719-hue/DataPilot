@@ -1,0 +1,324 @@
+[
+  {
+    "id": "mysql8-wb-select",
+    "source_id": "wikibooks-mysql-queries",
+    "title": "Wikibooks《MySQL》中文校订导读",
+    "section": "SELECT 与 FROM：选列和数据来源",
+    "version": "Queries oldid=3678607；MySQL 8.0/8.4 校订 2026-11-14",
+    "domains": [
+      "sql"
+    ],
+    "kind": "concept",
+    "body": "Wikibooks contributors，《MySQL》Queries。\n[教材原文](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&oldid=3678607#List_of_fields) · [作者历史](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&action=history) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。DataPilot 中文改编与校订，非官方译文；适用 MySQL 8.0/8.4。\n\n原文摘录：\n> You must specify what data you're going to retrieve in the SELECT clause:\n\n中文导读与校订示例：\nSELECT 决定结果展示哪些列或表达式，FROM 说明数据来源。先问“结果每行代表什么、需要哪些列”，再写查询。\n```sql\nSELECT o.order_id, o.amount AS revenue\nFROM orders AS o;\n```\n此教学假设 orders 每行一笔订单。别名 revenue 只改变显示名称，不改变原列。SELECT * 会选出全部列；教学时列出需要的列更便于核对，不承诺任何写法必然更快。",
+    "keywords": [
+      "select",
+      "from",
+      "选列",
+      "选择列",
+      "投影",
+      "表别名"
+    ]
+  },
+  {
+    "id": "mysql8-wb-where",
+    "source_id": "wikibooks-mysql-queries",
+    "title": "Wikibooks《MySQL》中文校订导读",
+    "section": "WHERE：先筛明细行",
+    "version": "Queries oldid=3678607；MySQL 8.0/8.4 校订 2026-11-14",
+    "domains": [
+      "sql"
+    ],
+    "kind": "concept",
+    "body": "Wikibooks contributors，《MySQL》Queries。\n[教材原文](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&oldid=3678607#WHERE) · [作者历史](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&action=history) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。DataPilot 中文改编与校订，非官方译文；适用 MySQL 8.0/8.4。\n\n原文摘录：\n> You can set a filter to decide what records must be retrieved.\n\n中文导读与校订示例：\nWHERE 保留条件为真的明细行；AND 同时满足，OR 满足其一，混合条件用括号表达意图。\n```sql\nSELECT order_id, amount\nFROM orders\nWHERE status = 'paid' AND amount >= 100;\n```\n假设每行一笔订单，先过滤已付款且金额不少于100的订单，再考虑汇总。100是本例阈值，不是用户数据。空值筛选用 IS NULL / IS NOT NULL，不能用 = NULL。",
+    "keywords": [
+      "where",
+      "行筛选",
+      "筛选条件",
+      "过滤订单",
+      "条件筛选"
+    ]
+  },
+  {
+    "id": "mysql8-wb-group",
+    "source_id": "wikibooks-mysql-queries",
+    "title": "Wikibooks《MySQL》中文校订导读",
+    "section": "GROUP BY：从明细到组级汇总",
+    "version": "Queries oldid=3678607；MySQL 8.0/8.4 校订 2026-11-14",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "Wikibooks contributors，《MySQL》Queries。\n[教材原文](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&oldid=3678607#GROUP_BY) · [作者历史](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&action=history) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。DataPilot 中文改编与校订，非官方译文；适用 MySQL 8.0/8.4。\n\n原文摘录：\n> You can group all records by one or more fields.\n\n中文导读与校订示例：\nGROUP BY 将分组键相同的行归为一组；SUM、AVG、COUNT 等聚合函数回答组内问题。\n```sql\nSELECT customer_id, COUNT(*) AS order_count, SUM(amount) AS total_amount\nFROM orders\nGROUP BY customer_id;\n```\n假设每行一笔订单，输出每行变成一名客户，order_count 是订单数。原教材部分示例遗漏 FROM，本导读补齐；不要顺带选择未分组的 order_id。不保证结果排序，需要时另写 ORDER BY。",
+    "keywords": [
+      "group by",
+      "sum(",
+      "avg(",
+      "分组汇总",
+      "每组一行",
+      "聚合"
+    ]
+  },
+  {
+    "id": "mysql8-wb-having",
+    "source_id": "wikibooks-mysql-queries",
+    "title": "Wikibooks《MySQL》中文校订导读",
+    "section": "WHERE 与 HAVING：行条件和组条件",
+    "version": "Queries oldid=3678607；MySQL 8.0/8.4 校订 2026-11-14",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "Wikibooks contributors，《MySQL》Queries。\n[教材原文](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&oldid=3678607#HAVING) · [作者历史](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&action=history) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。DataPilot 中文改编与校订，非官方译文；适用 MySQL 8.0/8.4。\n\n原文摘录：\n> The new records that match to the HAVING conditions are returned\n\n中文导读与校订示例：\n可用逻辑顺序理解：WHERE 先过滤明细，GROUP BY 汇总这些行，HAVING 再筛选组；这是教学语义顺序，不是数据库物理执行计划。\n```sql\nSELECT customer_id, SUM(amount) AS total_amount\nFROM orders\nWHERE status = 'paid'\nGROUP BY customer_id\nHAVING SUM(amount) > 1000;\n```\n例题要找已付订单总额超过1000的客户。付款状态是行条件，总金额是组条件。原教材“HAVING不能使用索引”的笼统性能断言不纳入本导读；不能把 SUM(amount)>1000 直接放进同层 WHERE。\nMySQL 8.x 默认启用 ONLY_FULL_GROUP_BY，不能默认宽松模式会任取 status。此例仅按 customer_id 分组，若改用 HAVING status='paid'，通常不满足非聚合列约束；状态行筛选留在 WHERE。",
+    "keywords": [
+      "where",
+      "having",
+      "where 和 having",
+      "行条件",
+      "组条件",
+      "组筛选",
+      "聚合条件",
+      "分组后过滤"
+    ]
+  },
+  {
+    "id": "mysql8-wb-order",
+    "source_id": "wikibooks-mysql-queries",
+    "title": "Wikibooks《MySQL》中文校订导读",
+    "section": "ORDER BY：排序与并列值",
+    "version": "Queries oldid=3678607；MySQL 8.0/8.4 校订 2026-11-14",
+    "domains": [
+      "sql"
+    ],
+    "kind": "concept",
+    "body": "Wikibooks contributors，《MySQL》Queries。\n[教材原文](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&oldid=3678607#ORDER_BY) · [作者历史](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&action=history) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。DataPilot 中文改编与校订，非官方译文；适用 MySQL 8.0/8.4。\n\n原文摘录：\n> By default, the order is ASCENDING.\n\n中文导读与校订示例：\nASC 升序，DESC 降序。多个排序键按从左到右确定优先级。\n```sql\nSELECT order_id, amount\nFROM orders\nORDER BY amount DESC, order_id ASC;\n```\n假设 order_id 唯一，用它打破金额相同的并列，使固定数据下的分页更稳定。MySQL 8.x 不应依赖 GROUP BY 隐式排序，也不在 GROUP BY 后写 ASC/DESC；排序用 ORDER BY。数据在翻页期间变化仍可能让偏移分页重复或漏行。",
+    "keywords": [
+      "order by",
+      "排序",
+      "升序",
+      "降序",
+      "稳定排序",
+      "并列"
+    ]
+  },
+  {
+    "id": "mysql8-wb-limit",
+    "source_id": "wikibooks-mysql-queries",
+    "title": "Wikibooks《MySQL》中文校订导读",
+    "section": "LIMIT / OFFSET：分页参数顺序",
+    "version": "Queries oldid=3678607；MySQL 8.0/8.4 校订 2026-11-14",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "Wikibooks contributors，《MySQL》Queries。\n[教材原文](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&oldid=3678607#LIMIT) · [作者历史](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&action=history) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。DataPilot 中文改编与校订，非官方译文；适用 MySQL 8.0/8.4。\n\n原文摘录：\n> You can use the LIMIT clause to get the pagination of results:\n\n中文导读与校订示例：\nMySQL 的 LIMIT offset, row_count 先写跳过行数，再写最多返回行数；LIMIT row_count OFFSET offset 则先写条数。\n```sql\nSELECT order_id, amount\nFROM orders\nORDER BY order_id\nLIMIT 20, 10;\n-- 等价：LIMIT 10 OFFSET 20\n```\n例题每页10条，第三页跳过20条、最多取10条；第一条的偏移是0。排序键假设唯一。原教材顶部总语法把两个参数顺序写反，本导读采用 LIMIT 小节的正确语义；不要照抄顶部总语法。",
+    "keywords": [
+      "limit",
+      "offset",
+      "分页",
+      "翻页",
+      "第几页",
+      "跳过",
+      "前十条"
+    ]
+  },
+  {
+    "id": "mysql8-wb-distinct",
+    "source_id": "wikibooks-mysql-queries",
+    "title": "Wikibooks《MySQL》中文校订导读",
+    "section": "DISTINCT：针对选出列的组合去重",
+    "version": "Queries oldid=3678607；MySQL 8.0/8.4 校订 2026-11-14",
+    "domains": [
+      "sql"
+    ],
+    "kind": "concept",
+    "body": "Wikibooks contributors，《MySQL》Queries。\n[教材原文](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&oldid=3678607#DISTINCT) · [作者历史](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&action=history) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。DataPilot 中文改编与校订，非官方译文；适用 MySQL 8.0/8.4。\n\n原文摘录：\n> The DISTINCT keyword can be used to remove all duplicate rows from the resultset:\n\n中文导读与校订示例：\nDISTINCT 对整条选出结果去重，不是单独对第一列去重。\n```sql\nSELECT DISTINCT city, category\nFROM customers;\n```\n每行代表一个实际出现过的城市与类别组合。SELECT DISTINCT customer_id, order_id 若包含唯一订单号，通常不会消除多笔订单。先确认想去重的单位；不要用 DISTINCT 掩盖连接条件错误，也不采纳原教材“与GROUP BY一起必然无用”的绝对说法。",
+    "keywords": [
+      "distinct",
+      "去重",
+      "重复行",
+      "唯一组合",
+      "不重复"
+    ]
+  },
+  {
+    "id": "mysql8-wb-union",
+    "source_id": "wikibooks-mysql-queries",
+    "title": "Wikibooks《MySQL》中文校订导读",
+    "section": "UNION 与 UNION ALL：纵向合并",
+    "version": "Queries oldid=3678607；MySQL 8.0/8.4 校订 2026-11-14",
+    "domains": [
+      "sql"
+    ],
+    "kind": "concept",
+    "body": "Wikibooks contributors，《MySQL》Queries。\n[教材原文](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&oldid=3678607#UNION_and_UNION_All) · [作者历史](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&action=history) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。DataPilot 中文改编与校订，非官方译文；适用 MySQL 8.0/8.4。\n\n原文摘录：\n> `UNION` is the same as `UNION DISTINCT`.\n\n中文导读与校订示例：\nUNION 默认消除重复结果行，UNION ALL 保留重复；两边的列数和按位置对应的类型应兼容。\n```sql\nSELECT customer_id FROM online_orders\nUNION ALL\nSELECT customer_id FROM store_orders;\n```\n这是把两份结果上下拼接，不是按客户连接列。如果同一客户出现多笔订单，UNION ALL 会保留这些行；只有目标明确是客户去重集合时才考虑 UNION。",
+    "keywords": [
+      "union",
+      "union all",
+      "纵向合并",
+      "合并结果",
+      "保留重复"
+    ]
+  },
+  {
+    "id": "mysql8-wb-inner-join",
+    "source_id": "wikibooks-mysql-queries",
+    "title": "Wikibooks《MySQL》中文校订导读",
+    "section": "INNER JOIN：连接键和行数膨胀",
+    "version": "Queries oldid=3678607；MySQL 8.0/8.4 校订 2026-11-14",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "Wikibooks contributors，《MySQL》Queries。\n[教材原文](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&oldid=3678607#Inner_Join) · [作者历史](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&action=history) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。DataPilot 中文改编与校订，非官方译文；适用 MySQL 8.0/8.4。\n\n原文摘录：\n> SELECT hindi.Tag, english.Inenglish, hindi.Inhindi\nFROM english INNER JOIN hindi ON english.Tag = hindi.Tag\n\n中文导读与校订示例：\n内连接只保留满足 ON 条件的匹配组合。\n```sql\nSELECT o.order_id, c.customer_name, o.amount\nFROM orders AS o\nINNER JOIN customers AS c ON o.customer_id = c.customer_id;\n```\n示例假设 customers.customer_id 唯一。若右表同一个连接键有多行，一笔订单会匹配多行，汇总金额可能被放大。先核对连接键唯一性和两张表各自一行的含义。优先显式 JOIN ... ON，便于阅读和发现漏写条件。",
+    "keywords": [
+      "inner join",
+      "join on",
+      "内连接",
+      "连接键",
+      "多对多",
+      "行数变多"
+    ]
+  },
+  {
+    "id": "mysql8-wb-left-join",
+    "source_id": "wikibooks-mysql-queries",
+    "title": "Wikibooks《MySQL》中文校订导读",
+    "section": "LEFT JOIN：保留左表与未匹配行",
+    "version": "Queries oldid=3678607；MySQL 8.0/8.4 校订 2026-11-14",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "Wikibooks contributors，《MySQL》Queries。\n[教材原文](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&oldid=3678607#Left_Join_/_Left_Outer_Join) · [作者历史](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&action=history) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。DataPilot 中文改编与校订，非官方译文；适用 MySQL 8.0/8.4。\n\n原文摘录：\n> SELECT field1, field2 FROM table1 LEFT JOIN table2 ON field1=field2\n\n中文导读与校订示例：\nLEFT JOIN 保留左侧各行；无匹配时右侧列为 NULL。\n```sql\nSELECT c.customer_id\nFROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.customer_id\nWHERE o.order_id IS NULL;\n```\n假设 orders.order_id 是非空主键，此例找无订单客户；用可空普通列判断可能误伤已匹配行。若要保留无已付订单客户，应把 o.status='paid' 放在 ON 中限制匹配；写到 WHERE 往往会排除右侧为NULL的行。",
+    "keywords": [
+      "left join",
+      "左连接",
+      "未匹配",
+      "没有订单",
+      "on 和 where",
+      "右表条件"
+    ]
+  },
+  {
+    "id": "mysql8-wb-subquery",
+    "source_id": "wikibooks-mysql-queries",
+    "title": "Wikibooks《MySQL》中文校订导读",
+    "section": "子查询：拆解任务与返回形状",
+    "version": "Queries oldid=3678607；MySQL 8.0/8.4 校订 2026-11-14",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "Wikibooks contributors，《MySQL》Queries。\n[教材原文](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&oldid=3678607#Subqueries) · [作者历史](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&action=history) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。DataPilot 中文改编与校订，非官方译文；适用 MySQL 8.0/8.4。\n\n原文摘录：\n> SQL subqueries let you use the results of one query as part of another query.\n\n中文导读与校订示例：\n把复杂任务拆成“先算什么，再据此筛什么”。\n```sql\nSELECT order_id, amount\nFROM orders\nWHERE amount > (SELECT AVG(amount) FROM orders);\n```\n内层无分组 AVG 得到一个值，外层找高于整体平均金额的订单；这是标量子查询示例。子查询还可作为 FROM 中带别名的派生表等，不限于 WHERE/HAVING，也不总是只能选一列。原教材的这些过度限制不采用；标量、多行、表形子查询的适用位置要分清。",
+    "keywords": [
+      "子查询",
+      "subquery",
+      "标量子查询",
+      "平均金额",
+      "嵌套查询"
+    ]
+  },
+  {
+    "id": "mysql8-note-full-group",
+    "source_id": "datapilot-mysql8-notes",
+    "title": "DataPilot MySQL 8.x 学习补充笔记",
+    "section": "ONLY_FULL_GROUP_BY：分组查询纠错",
+    "version": "MySQL 8.0/8.4；自编校核 2026-11-14",
+    "domains": [
+      "sql"
+    ],
+    "kind": "pitfall",
+    "body": "DataPilot 自编教学笔记，2026-11-14；适用 MySQL 8.0/8.4。[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。\n事实核对：[MySQL 8.0 手册](https://dev.mysql.com/doc/refman/8.0/en/group-by-handling.html) · [MySQL 8.4 手册](https://dev.mysql.com/doc/refman/8.4/en/group-by-handling.html)。以下为自编解释与示例，非手册摘录或官方译文。\n\nMySQL 8.0/8.4 默认启用 ONLY_FULL_GROUP_BY。非聚合列一般需要在分组键中，或可由分组键函数依赖确定；还存在 WHERE 将列约束为单值等合法情形，不能一概说“每个列名都必须写GROUP BY”。\n```sql\nSELECT customer_id, SUM(amount) AS total_amount\nFROM orders\nGROUP BY customer_id;\n```\n按客户汇总时直接再选 order_id 通常没有唯一意义。先问目标是每客户一行还是每订单一行；需要明细加组统计时考虑窗口函数。不要把关闭严格模式或随意 ANY_VALUE 当成默认修复，也不要假定 GROUP BY 自动排序。",
+    "keywords": [
+      "only_full_group_by",
+      "1055",
+      "非聚合列",
+      "分组报错",
+      "关闭严格模式"
+    ]
+  },
+  {
+    "id": "mysql8-note-division",
+    "source_id": "datapilot-mysql8-notes",
+    "title": "DataPilot MySQL 8.x 学习补充笔记",
+    "section": "/ 与 DIV：比例和整数除法",
+    "version": "MySQL 8.0/8.4；自编校核 2026-11-14",
+    "domains": [
+      "sql"
+    ],
+    "kind": "pitfall",
+    "body": "DataPilot 自编教学笔记，2026-11-14；适用 MySQL 8.0/8.4。[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。\n事实核对：[MySQL 8.0 手册](https://dev.mysql.com/doc/refman/8.0/en/arithmetic-functions.html) · [MySQL 8.4 手册](https://dev.mysql.com/doc/refman/8.4/en/arithmetic-functions.html)。以下为自编解释与示例，非手册摘录或官方译文。\n\nMySQL 中 5 / 2 得到带小数的商，5 DIV 2 得到整数商2；不能照搬某些方言“整数除整数自动截断”的规则。\n```sql\nSELECT 5 / 2 AS ratio, 5 DIV 2 AS quotient;\n```\n精度和小数位还受操作数类型与 div_precision_increment 影响，教学示例不能据此承诺浮点精度。计算占比先明确分子分母及单位，可用 numerator / NULLIF(denominator, 0) 避免零分母；零分母在研究意义上怎样处理仍需确认，NULL 不等于0。",
+    "keywords": [
+      "div",
+      "整数除法",
+      "相除",
+      "除法",
+      "1/2",
+      "5/2",
+      "小数",
+      "比例"
+    ]
+  },
+  {
+    "id": "mysql8-note-null",
+    "source_id": "datapilot-mysql8-notes",
+    "title": "DataPilot MySQL 8.x 学习补充笔记",
+    "section": "NULL 与 COUNT：缺失值和计数口径",
+    "version": "MySQL 8.0/8.4；自编校核 2026-11-14",
+    "domains": [
+      "sql"
+    ],
+    "kind": "concept",
+    "body": "DataPilot 自编教学笔记，2026-11-14；适用 MySQL 8.0/8.4。[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。\n事实核对：[MySQL 8.0 手册](https://dev.mysql.com/doc/refman/8.0/en/working-with-null.html) · [MySQL 8.4 手册](https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html)。以下为自编解释与示例，非手册摘录或官方译文。\n\nNULL 表示未知或缺失，不等于0或空字符串。用 IS NULL / IS NOT NULL 判断；普通的 = NULL 不会得到真。\n```sql\nSELECT COUNT(*) AS row_count, COUNT(amount) AS known_amount_count\nFROM orders;\n```\nCOUNT(*) 数行，COUNT(amount) 仅数 amount 非NULL的行。若三行金额为10、NULL、0，两个计数分别是3和2。WHERE 只保留为真的条件，未知也不会保留；NOT IN 的候选集合含 NULL 时尤其要检查三值逻辑，找不存在的匹配可考虑关联 NOT EXISTS。\nSUM 忽略 NULL 不表示未知金额就是0；全组无非空金额时 SUM 返回 NULL，而不是0。",
+    "keywords": [
+      "null",
+      "count",
+      "空值",
+      "缺失值",
+      "计数",
+      "is null",
+      "三值逻辑"
+    ]
+  },
+  {
+    "id": "mysql8-note-cte",
+    "source_id": "datapilot-mysql8-notes",
+    "title": "DataPilot MySQL 8.x 学习补充笔记",
+    "section": "WITH / CTE：把查询拆成可命名步骤",
+    "version": "MySQL 8.0/8.4；自编校核 2026-11-14",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "DataPilot 自编教学笔记，2026-11-14；适用 MySQL 8.0/8.4。[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。\n事实核对：[MySQL 8.0 手册](https://dev.mysql.com/doc/refman/8.0/en/with.html) · [MySQL 8.4 手册](https://dev.mysql.com/doc/refman/8.4/en/with.html)。以下为自编解释与示例，非手册摘录或官方译文。\n\nMySQL 8.0/8.4 支持 CTE；MySQL 5.7 不支持 WITH 这种写法。CTE 在单条语句范围内给子查询结果命名，不是创建可跨语句使用的持久表，也不承诺一定更快。\n```sql\nWITH paid_orders AS (\n  SELECT customer_id, amount FROM orders WHERE status = 'paid'\n)\nSELECT customer_id, SUM(amount) AS total_amount\nFROM paid_orders\nGROUP BY customer_id;\n```\n先用一句话描述 paid_orders 每行代表什么，再描述外层每行代表什么。以上是自编教学场景；本工具展示思路与代码，不创建表或运行查询。",
+    "keywords": [
+      "cte",
+      "with",
+      "公共表表达式",
+      "分步查询",
+      "临时表"
+    ]
+  },
+  {
+    "id": "mysql8-note-window",
+    "source_id": "datapilot-mysql8-notes",
+    "title": "DataPilot MySQL 8.x 学习补充笔记",
+    "section": "窗口函数：保留明细与分组排名",
+    "version": "MySQL 8.0/8.4；自编校核 2026-11-14",
+    "domains": [
+      "sql"
+    ],
+    "kind": "example",
+    "body": "DataPilot 自编教学笔记，2026-11-14；适用 MySQL 8.0/8.4。[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。\n事实核对：[MySQL 8.0 手册](https://dev.mysql.com/doc/refman/8.0/en/window-functions-usage.html) · [MySQL 8.4 手册](https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html)。以下为自编解释与示例，非手册摘录或官方译文。\n\nMySQL 8.0/8.4 支持窗口函数；5.7 不支持。与 GROUP BY 汇总压缩为组级行不同，窗口函数在查询行上计算附加结果。\n```sql\nSELECT order_id, customer_id, amount,\n       SUM(amount) OVER (PARTITION BY customer_id) AS customer_total,\n       ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY amount DESC, order_id) AS rn\nFROM orders;\n```\n此例假设 order_id 唯一，仍保留每笔订单。ROW_NUMBER 给不同序号；若希望相同金额并列，可用 RANK 或 DENSE_RANK 且不要在并列比较键里加唯一订单号，两者区别是后续排名是否跳号。窗口结果筛选一般再套一层子查询或 CTE，不能在同层 WHERE 直接用窗口别名。",
+    "keywords": [
+      "窗口函数",
+      "over",
+      "partition by",
+      "row_number",
+      "rank",
+      "dense_rank",
+      "组内排名",
+      "保留明细"
+    ]
+  }
+]

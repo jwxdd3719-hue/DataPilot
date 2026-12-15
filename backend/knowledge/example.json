@@ -1,0 +1,13 @@
+[
+  {
+    "id": "course-r-na-intro",
+    "source_id": "course-r-missing",
+    "title": "示例教学笔记（发布前替换为真实资料名）",
+    "section": "缺失值：NA与平均值",
+    "version": "draft-example-1",
+    "domains": ["r"],
+    "kind": "concept",
+    "body": "NA表示缺失。is.na(x)逐元素判断缺失；mean(x, na.rm=TRUE)在本次计算中移除NA，不修改原向量。缺失不等于0，不能为了得到数值结果就默认填0。",
+    "keywords": ["is.na", "na.rm", "mean", "缺失值"]
+  }
+]

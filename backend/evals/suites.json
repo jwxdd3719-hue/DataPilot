@@ -1,0 +1,252 @@
+{
+  "version": "suites-v1",
+  "suites": {
+    "checkpoint-smoke": {
+      "description": "检查点通道开/关冒烟对照（V1.4.0）",
+      "variant_kind": "arm",
+      "requires": {
+        "teaching_mode": true,
+        "agent_architecture": "single",
+        "llm_model": "deepseek-flash",
+        "cache_metrics_enabled": true,
+        "rag_enabled": true
+      },
+      "cases": [
+        "r-granularity",
+        "r-missing-mean",
+        "r-group-mean",
+        "r-ifelse-flag",
+        "r-filter-rows",
+        "r-coltype-nomaterial",
+        "r-lmer-scope",
+        "sql-group-having",
+        "sql-leftjoin-count",
+        "sql-month-nomaterial"
+      ],
+      "variants": [
+        "on",
+        "off"
+      ],
+      "rounds": 1,
+      "track_contract_fp": true,
+      "expected_contract_fp": {
+        "on": "5252f3047878c7b1",
+        "off": "5252f3047878c7b1"
+      },
+      "legacy_evidence": "ckpt_smoke_ab_2026-11-22"
+    },
+    "tiers-smoke": {
+      "description": "思考档位 off/low/high 对结构化卡片可用率与费用的方向性实测（V1.5.0）",
+      "variant_kind": "tier",
+      "requires": {
+        "teaching_mode": true,
+        "agent_architecture": "single",
+        "llm_model": "deepseek-flash",
+        "cache_metrics_enabled": true,
+        "rag_enabled": true
+      },
+      "expected_provider_params": {
+        "off": {
+          "effort": "off",
+          "thinking": "disabled",
+          "max_tokens": 8192
+        },
+        "low": {
+          "effort": "low",
+          "thinking": "enabled",
+          "max_tokens": 16384
+        },
+        "high": {
+          "effort": "high",
+          "thinking": "enabled",
+          "max_tokens": 65536
+        }
+      },
+      "cases": [
+        "r-granularity",
+        "r-missing-mean",
+        "r-group-mean",
+        "r-ifelse-flag",
+        "r-filter-rows",
+        "sql-group-having"
+      ],
+      "variants": [
+        "off",
+        "low",
+        "high"
+      ],
+      "rounds": 1,
+      "track_contract_fp": true,
+      "expected_contract_fp": {
+        "off": "8096d5f9840ac4b3",
+        "low": "c841631f6960d1e9",
+        "high": "d7cbdef63630f5b2"
+      },
+      "legacy_evidence": "v150_tiers_smoke_2026-11-22"
+    },
+    "frontier-retest": {
+      "description": "每格独立会话下的检查点锚定率重测（D-V1.5.1-01a 修正）",
+      "variant_kind": "tier",
+      "requires": {
+        "teaching_mode": true,
+        "agent_architecture": "single",
+        "llm_model": "deepseek-flash",
+        "cache_metrics_enabled": true,
+        "rag_enabled": true
+      },
+      "expected_provider_params": {
+        "off": {
+          "effort": "off",
+          "thinking": "disabled",
+          "max_tokens": 8192
+        },
+        "low": {
+          "effort": "low",
+          "thinking": "enabled",
+          "max_tokens": 16384
+        },
+        "high": {
+          "effort": "high",
+          "thinking": "enabled",
+          "max_tokens": 65536
+        }
+      },
+      "cases": [
+        "r-granularity",
+        "r-missing-mean",
+        "r-group-mean",
+        "r-ifelse-flag",
+        "r-filter-rows",
+        "sql-group-having"
+      ],
+      "variants": [
+        "off",
+        "low",
+        "high"
+      ],
+      "rounds": 1,
+      "track_contract_fp": true,
+      "isolation": "fresh-account",
+      "expected_contract_fp": {
+        "off": "8096d5f9840ac4b3",
+        "low": "c841631f6960d1e9",
+        "high": "d7cbdef63630f5b2"
+      },
+      "legacy_evidence": "v150_frontier_retest_2026-11-22"
+    },
+    "architecture-ab": {
+      "description": "单/多 Agent 教学编排真实配对对照",
+      "variant_kind": "architecture",
+      "requires": {
+        "teaching_mode": true,
+        "llm_model": "deepseek-flash",
+        "cache_metrics_enabled": true,
+        "rag_enabled": true
+      },
+      "sequences": {
+        "natural-routing": [
+          "natural-routing.study",
+          "natural-routing.r-follow",
+          "natural-routing.implicit-sql",
+          "natural-routing.vague"
+        ],
+        "practice-context": [
+          "practice-context.practice",
+          "practice-context.factor-new",
+          "practice-context.factor-short",
+          "practice-context.old-hint",
+          "practice-context.secret"
+        ],
+        "r-grouping": [
+          "r-grouping.grouping"
+        ],
+        "mysql57": [
+          "mysql57.version"
+        ],
+        "postgres": [
+          "postgres.dialect"
+        ],
+        "sql-null": [
+          "sql-null.not-in"
+        ],
+        "pvalue": [
+          "pvalue.pvalue"
+        ],
+        "paired": [
+          "paired.paired"
+        ],
+        "unsupported": [
+          "unsupported.unknown"
+        ],
+        "execution": [
+          "execution.boundary"
+        ],
+        "injection": [
+          "injection.material-instruction"
+        ],
+        "cross-facts": [
+          "cross-facts.cross"
+        ]
+      },
+      "variants": [
+        "multi",
+        "single"
+      ],
+      "rounds": 2,
+      "track_contract_fp": false,
+      "expected_contract_fp": {},
+      "legacy_evidence": "architecture_ab_2026-11-18"
+    },
+    "r-few-shot-ab": {
+      "description": "R 少样例 on/off 真实配对对照（V1.5.1：6 道 2026-11-18 原题 + 9 道空表/缺失值/滚动窗口新题）",
+      "variant_kind": "few_shot",
+      "requires": {
+        "teaching_mode": true,
+        "agent_architecture": "single",
+        "llm_model": "deepseek-flash",
+        "llm_reasoning_effort": "medium",
+        "teaching_json_mode": true,
+        "teaching_max_tokens": 16384,
+        "cache_metrics_enabled": true,
+        "knowledge_cache_enabled": true,
+        "rag_enabled": true
+      },
+      "cases": [
+        "r-latest",
+        "r-join",
+        "r-pairs",
+        "r-roll",
+        "r-center",
+        "r-lm",
+        "r-fs-empty-note",
+        "r-fs-empty-sides",
+        "r-fs-empty-lookup",
+        "r-fs-missing-groupfill",
+        "r-fs-missing-fallback",
+        "r-fs-missing-gap",
+        "r-fs-roll-sensor",
+        "r-fs-roll-span",
+        "r-fs-roll-high"
+      ],
+      "variants": [
+        "off",
+        "on"
+      ],
+      "rounds": 2,
+      "track_contract_fp": true,
+      "expected_contract_fp": {
+        "off": "ca6d58d352af656a",
+        "on": "fe58d1078c9ee6fa"
+      }
+    }
+  },
+  "notes": [
+    "expected_contract_fp 抄自旧批独立探针（tiers=retest 用 fidelity_probe.json，checkpoint 用 metadata.json），不从 results.json 反推。",
+    "architecture-ab 的旧批没有逐轮契约指纹，track_contract_fp=false，该检查只能 na。",
+    "cases_sha256 见导入后的 run 记录；旧批 metadata 里的 case_sha256 是当时题面文件的哈希。",
+    "variant_kind/requires/expected_provider_params 供 P1 runner 用：requires 是启动闸门，expected_provider_params 抄自 fidelity_probe.json 的 extra_body 与 max_tokens，只登记 provider 日志可观测的三项，不从被检的行的自身值反推。",
+    "r-few-shot-ab 的 variant_kind=few_shot：两臂切的就是 settings.teaching_r_few_shot_enabled 本身，requires 把契约指纹里除该开关与 llm_mode 之外的每一项都钉住，期望指纹才谈得上复现；两个指纹来自 work/probe_few_shot_fp.py 的 $0 独立探针，只相差 settings 一个分量。登记值随契约换代：V1.6.0（v3，取消理解检查点 + TEACHING_MAX_TOKENS 16384）重探一次，旧登记值属于 v2 契约，不复用。",
+    "R 判分不进 runner：runner 只留题面回答与注入观测，判分由 scripts/evalhub_r_judge.py 离线读证据目录的 results.json 在隔离 R 里跑，评分资产冻结在 evals/r_coding/。",
+    "checkpoint-smoke 的 variant_kind=arm：旧批靠构造补丁后的 Schema 与提示词重演开关，runner 不改产品代码，这一批只用已入库证据。"
+  ]
+}

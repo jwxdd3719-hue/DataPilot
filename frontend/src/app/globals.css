@@ -1,0 +1,82 @@
+@import "tw-animate-css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #f5f6fa; --foreground: #1e293b; --card: #ffffff; --card-foreground: #1e293b;
+    --popover: #ffffff; --popover-foreground: #1e293b; --primary: #4f46e5; --primary-foreground: #ffffff;
+    --secondary: #eef2ff; --secondary-foreground: #4338ca; --muted: #f1f3f8; --muted-foreground: #64748b;
+    --accent: #eef2ff; --accent-foreground: #4338ca; --destructive: #dc2626; --border: #e4e8f0;
+    --input: #dce2ec; --ring: #818cf8; --radius: .75rem;
+  }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; font-family: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: #e0e7ff; color: #312e81; }
+  :focus-visible { outline: 2px solid #818cf8; outline-offset: 3px; }
+  * { scrollbar-width: thin; scrollbar-color: #d2d8e4 transparent; }
+}
+@layer components {
+  .app-root { @apply flex h-[100dvh] min-h-0 overflow-hidden; }
+  .nav-rail { @apply z-30 flex w-[72px] shrink-0 flex-col items-center gap-3 bg-[#11182b] px-3 py-6; }
+  .rail-link { @apply flex h-11 w-11 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-white/10 hover:text-white; }
+  .rail-link-active { @apply bg-indigo-500/20 text-indigo-300; box-shadow: inset 3px 0 0 #818cf8; }
+  .eyebrow { @apply text-[10px] font-semibold tracking-[.18em]; }
+  .surface { @apply rounded-2xl border bg-white; box-shadow: 0 3px 18px -14px #17255440; }
+  .panel-heading { @apply flex h-[58px] shrink-0 items-center justify-between gap-3 border-b px-5; }
+  .workspace-sidebar { @apply flex w-[220px] shrink-0 flex-col border-r bg-white; }
+  .workspace-grid { @apply grid min-h-0 min-w-0 flex-1 gap-5 p-5; grid-template-columns: minmax(300px, .72fr) minmax(0, 1.28fr); }
+  .data-panel { @apply flex min-h-0 w-full flex-1 flex-col gap-5 p-5; }
+  .data-panel [data-slot=badge][data-variant=default] { @apply border-0 bg-emerald-50 text-emerald-700; }
+  .chat-message { @apply rounded-2xl px-4 py-3 text-[13px] leading-7; overflow-wrap: anywhere; }
+  .chat-user { @apply rounded-br-sm bg-indigo-600 text-white; }
+  .chat-assistant { @apply rounded-tl-sm border border-slate-100 bg-slate-50 text-slate-700; }
+  .result-area [data-slot=tabs-list], .code-area > [data-slot=tabs] > [data-slot=tabs-list] { @apply mx-5 mt-4; }
+  .result-area [data-slot=tabs-content] { @apply px-5 pb-5; }
+  .result-area table { @apply text-xs; }
+  .result-area [data-slot=table-head] { @apply bg-slate-50 text-slate-500; }
+  .code-area .cm-editor { @apply h-full text-[13px]; }
+  .code-area .cm-scroller { overflow: auto !important; }
+  .code-area [data-slot=tabs-content] { @apply min-h-0 overflow-hidden px-4 pb-4; }
+  .report-prose { @apply rounded-xl border-0 bg-white text-[13px] leading-7 text-slate-600; overflow-wrap: anywhere; }
+  .report-prose h1 { @apply mb-5 border-b pb-5 text-2xl font-semibold text-slate-900; }
+  .report-prose h2 { @apply mb-3 mt-8 text-base font-semibold text-slate-900; }
+  .report-prose h3 { @apply mb-2 mt-5 text-sm font-semibold text-slate-800; }
+  .report-prose p { @apply my-3; }
+  .report-prose table { @apply my-4 w-full border-collapse; display:block; overflow-x:auto; }
+  .report-prose th, .report-prose td { @apply whitespace-nowrap border px-3 py-2 text-left text-xs; }
+  .report-prose th { @apply bg-slate-50 font-medium text-slate-700; }
+  .report-prose pre { @apply my-4 overflow-auto rounded-xl bg-[#11182b] p-5 text-xs leading-6 text-slate-200; }
+  .report-prose blockquote { @apply my-4 border-l-2 border-indigo-300 bg-indigo-50/60 px-4 py-1 text-slate-500; }
+  .report-prose ul { @apply my-3 list-disc space-y-1 pl-5; }
+  .auth-layout { @apply grid min-h-[100dvh] bg-white lg:grid-cols-2; }
+  .auth-story { @apply relative hidden flex-col overflow-hidden bg-[#11182b] p-12 text-white lg:flex xl:p-16; }
+  .auth-story::after { content:""; position:absolute; width:600px; height:600px; right:-350px; top:-150px; border-radius:50%; background:radial-gradient(circle,#4f46e54d,transparent 70%); }
+  .auth-flow { @apply flex flex-wrap gap-2 text-xs text-slate-300; }
+  .auth-layout [data-slot=card] { @apply border-0 bg-transparent shadow-none; }
+  .auth-layout [data-slot=card-header], .auth-layout [data-slot=card-content] { @apply px-0; }
+  .auth-layout input { @apply h-12 rounded-xl bg-slate-50; }
+  .auth-layout button[type=submit] { @apply h-12 rounded-xl; }
+}
+@media (max-width: 1279px) { .workspace-sidebar:not(.sidebar-open) { display:none; } .workspace-sidebar.sidebar-open { position:absolute; left:0; top:0; bottom:0; z-index:40; box-shadow:16px 0 50px #0f172a15; } }
+@media (max-width: 900px) { .workspace-grid { grid-template-columns:1fr; padding:12px; gap:12px; } .workspace-grid .chat-column { display:none; } .workspace-grid[data-mobile=chat] .chat-column { display:flex; } .workspace-grid[data-mobile=chat] .output-column { display:none; } }
+@media (max-width: 600px) { .nav-rail { width:56px; padding:16px 7px; } .nav-rail .rail-link { width:40px; height:40px; } .nav-rail>a:first-child>span>span { width:36px; height:36px; } .workspace-sidebar.sidebar-open { left:0; top:0; } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+
+@layer components {
+ .learning-grid { grid-template-columns: minmax(330px,1.15fr) minmax(0,.85fr); }
+ .learning-markdown { @apply text-[13px] leading-7 text-slate-600; overflow-wrap:anywhere; }
+ .learning-markdown p { @apply my-2; }
+ .learning-markdown h1,.learning-markdown h2,.learning-markdown h3 { @apply mb-3 mt-5 text-sm font-semibold text-slate-800; }
+ .learning-markdown pre { @apply my-4 overflow-x-auto rounded-xl bg-[#11182b] p-4 text-xs leading-6 text-slate-100; white-space:pre; }
+ .learning-markdown :not(pre)>code { @apply rounded bg-indigo-50 px-1 py-0.5 text-xs text-indigo-700; }
+ .learning-markdown ul { @apply my-3 list-disc space-y-1 pl-5; }
+ .learning-markdown ol { @apply my-3 list-decimal space-y-1 pl-5; }
+ .learning-markdown table { @apply my-3 block w-full overflow-auto border-collapse text-xs; }
+ .learning-markdown td,.learning-markdown th { @apply border px-3 py-2 text-left; }
+ .learning-markdown th { @apply bg-slate-50; }
+ .learning-markdown img { @apply max-h-64 max-w-full rounded-lg; }
+}
+@media(max-width:900px){ .learning-grid { grid-template-columns:minmax(0,1fr); } }

@@ -1,0 +1,331 @@
+[
+  {
+    "id": "r4-carp-assignment",
+    "source_id": "carpentries-r-novice",
+    "title": "DataPilot R 基础学习导读",
+    "section": "01 Variables and assignment：赋值与对象",
+    "version": "Carpentries 83d7f60d5205；R4.x 校订 2026-11-14",
+    "domains": [
+      "r"
+    ],
+    "kind": "concept",
+    "body": "源自 The Carpentries 作者的《R for Reproducible Scientific Analysis》。© [The Carpentries](https://carpentries.org/)。\n[固定版教材](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/episodes/01-rstudio-intro.Rmd) · [作者](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/AUTHORS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。DataPilot 中文选编与自编示例，非官方译本；不表示原作者背书。\n\nR 区分大小写，score 与 Score 是不同名字。<- 把右侧值绑定到左侧对象名；== 才是相等比较。\n```r\nscore <- c(60, 80, 90)\nadjusted <- score + 5\n```\n本例 adjusted 是新向量；score 不因第二行而被改写。若写 score <- score + 5 才重新绑定 score。先确认对象名、数据类型与预期长度，避免把赋值和比较混淆。示例为教学构造，未运行。",
+    "keywords": [
+      "赋值",
+      "对象",
+      "赋值箭头",
+      "<-",
+      "变量名",
+      "大小写"
+    ]
+  },
+  {
+    "id": "r4-carp-types",
+    "source_id": "carpentries-r-novice",
+    "title": "DataPilot R 基础学习导读",
+    "section": "04 Vectors and Type Coercion：类型转换",
+    "version": "Carpentries 83d7f60d5205；R4.x 校订 2026-11-14",
+    "domains": [
+      "r"
+    ],
+    "kind": "concept",
+    "body": "源自 The Carpentries 作者的《R for Reproducible Scientific Analysis》。© [The Carpentries](https://carpentries.org/)。\n[固定版教材](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/episodes/04-data-structures-part1.Rmd) · [作者](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/AUTHORS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。DataPilot 中文选编与自编示例，非官方译本；不表示原作者背书。\n\n普通原子向量的元素具有统一类型。\n```r\nx <- c(12, \"18\")\nstr(x)\nas.numeric(x)\n```\n本例混入字符后 x 是字符向量；直接用于均值或加法可能报错。as.numeric 的返回值需要显式赋值才保留；不能解析的文本会变成 NA 并可能警告。先检查原始字符串含单位、空格或特殊编码的原因，再决定转换；不要把所有转换产生的 NA 当作原本缺失。列表列是特殊情形，不能概括为所有数据框列都只含普通标量。",
+    "keywords": [
+      "类型转换",
+      "coercion",
+      "字符型",
+      "数值型",
+      "as.numeric",
+      "向量类型",
+      "str("
+    ]
+  },
+  {
+    "id": "r4-carp-frame",
+    "source_id": "carpentries-r-novice",
+    "title": "DataPilot R 基础学习导读",
+    "section": "04 Data frames：行列与索引形状",
+    "version": "Carpentries 83d7f60d5205；R4.x 校订 2026-11-14",
+    "domains": [
+      "r"
+    ],
+    "kind": "concept",
+    "body": "源自 The Carpentries 作者的《R for Reproducible Scientific Analysis》。© [The Carpentries](https://carpentries.org/)。\n[固定版教材](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/episodes/04-data-structures-part1.Rmd) · [作者](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/AUTHORS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。DataPilot 中文选编与自编示例，非官方译本；不表示原作者背书。\n\n数据框组织为行和列，列可有不同类型但长度应匹配。先明确每行的业务单位，再看列类型。\n```r\ndf[1:2, c(\"id\", \"score\"), drop = FALSE]\ndf[[\"score\"]]\n```\n逗号前是行、后是列。第一种写法要求保留数据框形状；第二种提取 score 列本身，普通列通常是向量。df[\"score\"] 保留一列数据框。索引形状变化会影响后续函数，不要仅凭打印结果相似认定类型相同。",
+    "keywords": [
+      "data.frame",
+      "数据框",
+      "行列",
+      "df[",
+      "双中括号",
+      "drop = false",
+      "取列"
+    ]
+  },
+  {
+    "id": "r4-carp-index",
+    "source_id": "carpentries-r-novice",
+    "title": "DataPilot R 基础学习导读",
+    "section": "06 Atomic vectors：从1开始的位置索引",
+    "version": "Carpentries 83d7f60d5205；R4.x 校订 2026-11-14",
+    "domains": [
+      "r"
+    ],
+    "kind": "concept",
+    "body": "源自 The Carpentries 作者的《R for Reproducible Scientific Analysis》。© [The Carpentries](https://carpentries.org/)。\n[固定版教材](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/episodes/06-data-subsetting.Rmd) · [作者](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/AUTHORS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。DataPilot 中文选编与自编示例，非官方译本；不表示原作者背书。\n\nR 的正位置索引从1开始；负位置表示排除。\n```r\nx <- c(8, 10, 12)\nx[c(1, 3)]\nx[-2]\n```\n两种写法在本例都选择第1与第3个元素。不要在同一位置索引中混合正数与负数（0除外）。向量索引越界可能得到 NA；数据框、矩阵和列表的具体越界行为有差异，需先核对对象结构，不把一种结构的规则照搬给全部对象。",
+    "keywords": [
+      "索引",
+      "下标",
+      "从1开始",
+      "负下标",
+      "位置索引",
+      "越界"
+    ]
+  },
+  {
+    "id": "r4-carp-logical",
+    "source_id": "carpentries-r-novice",
+    "title": "DataPilot R 基础学习导读",
+    "section": "06 Logical operations：逐元素筛选",
+    "version": "Carpentries 83d7f60d5205；R4.x 校订 2026-11-14",
+    "domains": [
+      "r"
+    ],
+    "kind": "concept",
+    "body": "源自 The Carpentries 作者的《R for Reproducible Scientific Analysis》。© [The Carpentries](https://carpentries.org/)。\n[固定版教材](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/episodes/06-data-subsetting.Rmd) · [作者](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/AUTHORS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。DataPilot 中文选编与自编示例，非官方译本；不表示原作者背书。\n\n条件可生成与向量对应的 TRUE/FALSE/NA，再用它筛选。\n```r\nx <- c(2, NA, 8)\nx[!is.na(x) & x > 5]\n```\n& 与 | 逐元素组合；&& 与 || 用于单个条件的短路判断，不用于整列筛选。直接用 x[x > 5] 时，未知条件可能在结果中保留 NA 位置。%in% 用于成员匹配；组合条件写括号更清楚。不得把 NA 当 FALSE 或0来推导所有函数的行为，base索引与dplyr::filter有区别。",
+    "keywords": [
+      "逻辑筛选",
+      "逐元素",
+      "&",
+      "&&",
+      "逻辑向量",
+      "%in%",
+      "条件组合"
+    ]
+  },
+  {
+    "id": "r4-carp-missing",
+    "source_id": "carpentries-r-novice",
+    "title": "DataPilot R 基础学习导读",
+    "section": "06 Handling special values：NA 与 na.rm",
+    "version": "Carpentries 83d7f60d5205；R4.x 校订 2026-11-14",
+    "domains": [
+      "r"
+    ],
+    "kind": "pitfall",
+    "body": "源自 The Carpentries 作者的《R for Reproducible Scientific Analysis》。© [The Carpentries](https://carpentries.org/)。\n[固定版教材](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/episodes/06-data-subsetting.Rmd) · [作者](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/AUTHORS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。DataPilot 中文选编与自编示例，非官方译本；不表示原作者背书。\n\nis.na(x) 逐位置返回逻辑判断，也识别 NaN；不是返回缺失位置的数字索引（需要时再用 which）。x == NA 不能判断缺失。\n```r\nx <- c(4, NA, 8)\nmean(x, na.rm = TRUE)\n```\nna.rm=TRUE 只在这次计算中移除缺失，不修改 x；本例有效均值可手算为6，未在工具内运行。全为NA时均值移除后是NaN，不能解释为0。原教材“返回所有位置”的描述在本导读明确为逻辑掩码，实际处理方式仍需结合研究问题。",
+    "keywords": [
+      "is.na",
+      "na.rm",
+      "mean(",
+      "缺失值",
+      "空值",
+      "== na",
+      "nan"
+    ]
+  },
+  {
+    "id": "r4-carp-vector",
+    "source_id": "carpentries-r-novice",
+    "title": "DataPilot R 基础学习导读",
+    "section": "09 Vectorization：向量化与循环回收",
+    "version": "Carpentries 83d7f60d5205；R4.x 校订 2026-11-14",
+    "domains": [
+      "r"
+    ],
+    "kind": "concept",
+    "body": "源自 The Carpentries 作者的《R for Reproducible Scientific Analysis》。© [The Carpentries](https://carpentries.org/)。\n[固定版教材](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/episodes/09-vectorization.Rmd) · [作者](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/AUTHORS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。DataPilot 中文选编与自编示例，非官方译本；不表示原作者背书。\n\n向量化运算可逐元素工作，无须为每个元素写循环。\n```r\nc(1, 2, 3, 4) + c(10, 20)\n```\n较短向量会循环回收，本例可手推为11、22、13、24。长度恰好整除时也可能悄悄回收，不代表业务上合理；某些长度不匹配会警告。比较前检查 length、元素顺序和对应单位，不能将两个不同排序的向量直接视作按ID配对。",
+    "keywords": [
+      "向量化",
+      "vectorization",
+      "回收规则",
+      "recycling",
+      "长度不一致",
+      "逐元素相加"
+    ]
+  },
+  {
+    "id": "r4-carp-select",
+    "source_id": "carpentries-r-novice",
+    "title": "DataPilot R 基础学习导读",
+    "section": "12 Using select：选列与重命名",
+    "version": "Carpentries 83d7f60d5205；R4.x 校订 2026-11-14",
+    "domains": [
+      "r"
+    ],
+    "kind": "concept",
+    "body": "源自 The Carpentries 作者的《R for Reproducible Scientific Analysis》。© [The Carpentries](https://carpentries.org/)。\n[固定版教材](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/episodes/12-dplyr.Rmd) · [作者](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/AUTHORS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。DataPilot 中文选编与自编示例，非官方译本；不表示原作者背书。\n\ndplyr::select 选择列，filter 选择行；二者不能混用。\n```r\nsmall <- dplyr::select(df, id, score)\nrenamed <- dplyr::rename(small, final_score = score)\n```\nrename 采用新名=旧名。结果赋给新对象，原df不会被以上代码重新绑定。遇到找不到列，先对照 names(df) 的拼写和大小写；显式使用 dplyr:: 可避免某些同名函数冲突。不需要本工具读取真实文件。",
+    "keywords": [
+      "select(",
+      "选列",
+      "列选择",
+      "rename(",
+      "重命名",
+      "列名"
+    ]
+  },
+  {
+    "id": "r4-carp-filter",
+    "source_id": "carpentries-r-novice",
+    "title": "DataPilot R 基础学习导读",
+    "section": "12 Using filter：保留条件为真的行",
+    "version": "Carpentries 83d7f60d5205；R4.x 校订 2026-11-14",
+    "domains": [
+      "r"
+    ],
+    "kind": "concept",
+    "body": "源自 The Carpentries 作者的《R for Reproducible Scientific Analysis》。© [The Carpentries](https://carpentries.org/)。\n[固定版教材](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/episodes/12-dplyr.Rmd) · [作者](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/AUTHORS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。DataPilot 中文选编与自编示例，非官方译本；不表示原作者背书。\n\ndplyr::filter 只保留条件为 TRUE 的行；FALSE 与 NA 都会被排除，多个逗号条件按AND组合。\n```r\nkept <- dplyr::filter(df, is.na(score) | score >= 60)\n```\n本例明确保留 score 缺失的行和不低于60的行；若只写 score>=60，缺失行会被排除。60是教学阈值，不能当作用户数据事实。原教材主要讲筛选，本导读补充官方文档核对的NA边界。",
+    "keywords": [
+      "filter(",
+      "筛行",
+      "过滤行",
+      "保留缺失",
+      "条件为真",
+      "is.na("
+    ]
+  },
+  {
+    "id": "r4-carp-mutate",
+    "source_id": "carpentries-r-novice",
+    "title": "DataPilot R 基础学习导读",
+    "section": "12 Using mutate：新列与行粒度",
+    "version": "Carpentries 83d7f60d5205；R4.x 校订 2026-11-14",
+    "domains": [
+      "r"
+    ],
+    "kind": "concept",
+    "body": "源自 The Carpentries 作者的《R for Reproducible Scientific Analysis》。© [The Carpentries](https://carpentries.org/)。\n[固定版教材](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/episodes/12-dplyr.Rmd) · [作者](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/AUTHORS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。DataPilot 中文选编与自编示例，非官方译本；不表示原作者背书。\n\nmutate 通常保留原行数，生成或修改列；不是把每组压缩为一行。\n```r\nupdated <- dplyr::mutate(df, hours10 = hours / 10)\n```\nhours10 表示以10小时为单位的值，单位转换要在解释中写清；这不证明模型合适。未赋回df时原df不因赋值给updated而重新绑定。分组数据框中的聚合表达式会按组计算，先检查是否仍带分组。",
+    "keywords": [
+      "mutate(",
+      "新列",
+      "新增变量",
+      "保留行数",
+      "派生变量",
+      "原对象"
+    ]
+  },
+  {
+    "id": "r4-carp-group",
+    "source_id": "carpentries-r-novice",
+    "title": "DataPilot R 基础学习导读",
+    "section": "12 Using group_by：分组不是汇总",
+    "version": "Carpentries 83d7f60d5205；R4.x 校订 2026-11-14",
+    "domains": [
+      "r"
+    ],
+    "kind": "concept",
+    "body": "源自 The Carpentries 作者的《R for Reproducible Scientific Analysis》。© [The Carpentries](https://carpentries.org/)。\n[固定版教材](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/episodes/12-dplyr.Rmd) · [作者](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/AUTHORS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。DataPilot 中文选编与自编示例，非官方译本；不表示原作者背书。\n\ngroup_by 设置后续计算的分组结构，本身通常不减少行数。\n```r\ng <- dplyr::group_by(df, class)\nu <- dplyr::ungroup(g)\n```\n若每行是一名学生，设置class分组后仍是学生行；只有后续汇总才转为班级行。ungroup 去掉分组属性，不删除明细。原教材用“像列表”帮助理解，不应当成grouped_df实际存储为多份子数据框的保证。",
+    "keywords": [
+      "group_by(",
+      "分组",
+      "grouped_df",
+      "ungroup(",
+      "分组状态",
+      "每组"
+    ]
+  },
+  {
+    "id": "r4-carp-summarise",
+    "source_id": "carpentries-r-novice",
+    "title": "DataPilot R 基础学习导读",
+    "section": "12 Using summarize：汇总口径与解除分组",
+    "version": "Carpentries 83d7f60d5205；R4.x 校订 2026-11-14",
+    "domains": [
+      "r"
+    ],
+    "kind": "example",
+    "body": "源自 The Carpentries 作者的《R for Reproducible Scientific Analysis》。© [The Carpentries](https://carpentries.org/)。\n[固定版教材](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/episodes/12-dplyr.Rmd) · [作者](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/AUTHORS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。DataPilot 中文选编与自编示例，非官方译本；不表示原作者背书。\n\n常用summarise按组给每个统计量一个值，结果每组一行；summarize是同义写法。\n```r\ng <- dplyr::group_by(df, class)\nout <- dplyr::summarise(g, n_all = dplyr::n(),\n  n_known = sum(!is.na(score)),\n  mean_score = mean(score, na.rm = TRUE), .groups = \"drop\")\n```\nn()数行，包括score缺失；n_known只数score已知行。.groups=\"drop\"显式解除分组（dplyr>=1.0）。整组score全缺失时mean得到NaN，应说明有效样本为0。若要保留每名学生并附组均值，考虑分组后的mutate，不能将汇总行当明细。\n每组返回1行时默认.groups=\"drop_last\"，只去掉末层分组；单层group_by(class)汇总后已无分组，多层才可能保留上层。[官方核对](https://dplyr.tidyverse.org/reference/summarise.html)。",
+    "keywords": [
+      "summarise(",
+      "summarize(",
+      "组均值",
+      "组级汇总",
+      "n()",
+      ".groups",
+      "非缺失计数"
+    ]
+  },
+  {
+    "id": "r4-carp-pivot",
+    "source_id": "carpentries-r-novice",
+    "title": "DataPilot R 基础学习导读",
+    "section": "13 pivot_longer：宽表转长表与统计单位",
+    "version": "Carpentries 83d7f60d5205；R4.x 校订 2026-11-14",
+    "domains": [
+      "r"
+    ],
+    "kind": "concept",
+    "body": "源自 The Carpentries 作者的《R for Reproducible Scientific Analysis》。© [The Carpentries](https://carpentries.org/)。\n[固定版教材](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/episodes/13-tidyr.Rmd) · [作者](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/AUTHORS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。DataPilot 中文选编与自编示例，非官方译本；不表示原作者背书。\n\ntidyr::pivot_longer 把选定的多列整理成名称列和值列，常增加行数、减少列数。\n```r\nlong <- tidyr::pivot_longer(df, cols = c(pre, post),\n  names_to = \"time\", values_to = \"score\")\n```\n假设df每行一名学生且有前后测两列，整理后每行变成学生的一次测量，id应保留以便配对。行数增加不等于独立样本量增加。pivot_wider是反向整理，若id与time不能唯一定位一条值，需核查重复记录，不能默认取平均掩盖问题。仅讲已有R整理语法，不增加文件上传或运行功能。",
+    "keywords": [
+      "pivot_longer",
+      "pivot_wider",
+      "宽表",
+      "长表",
+      "重复测量",
+      "names_to",
+      "values_to"
+    ]
+  },
+  {
+    "id": "r4-note-formula",
+    "source_id": "datapilot-r4-notes",
+    "title": "DataPilot R 写法补充笔记",
+    "section": "lm公式：项、交互与算术运算",
+    "version": "R4.x 自编校核 2026-11-14",
+    "domains": [
+      "r"
+    ],
+    "kind": "concept",
+    "body": "DataPilot 自编 R 4.x 学习笔记，2026-11-14。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。\n[官方核对1](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/formula.html)。自编解释与示例，非官方手册摘录或译文。\n\nlm(y ~ x1 + x2, data=df) 中~左侧是响应，右侧是模型项；+添加模型项，不是逐行相加。x1*x2展开为x1+x2+x1:x2，:表示交互项。真正用数值之和作一项写 I(x1+x2)，平方项写 I(x^2)。截距默认存在，0或-1可移除但会改变模型含义。data用于查找列，不会改变公式运算符的含义。这里只解释既定模型的R写法，不因语法例子擅自改变应用统计老师确定的研究目标。",
+    "keywords": [
+      "lm(",
+      "公式",
+      "加号",
+      "交互项",
+      "i(",
+      "~",
+      "formula"
+    ]
+  },
+  {
+    "id": "r4-note-lm-missing",
+    "source_id": "datapilot-r4-notes",
+    "title": "DataPilot R 写法补充笔记",
+    "section": "lm缺失处理与拟合对象阅读",
+    "version": "R4.x 自编校核 2026-11-14",
+    "domains": [
+      "r"
+    ],
+    "kind": "pitfall",
+    "body": "DataPilot 自编 R 4.x 学习笔记，2026-11-14。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。\n[官方核对1](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html)。自编解释与示例，非官方手册摘录或译文。\n\nlm返回模型对象，summary(fit)用于查看摘要，coef(fit)提取系数，nobs(fit)看实际参与观测数；本工具不生成真实拟合结果。lm的缺失处理受na.action与选项控制，通常出厂设置是na.omit；不能承诺始终自动删行，na.fail会报错。删去含模型变量缺失的行会改变分析样本，需与其他模型保持口径并说明原因；na.exclude还影响残差等输出的缺失位置对齐。代码机制不等于统计上删除缺失一定合理。",
+    "keywords": [
+      "na.action",
+      "na.omit",
+      "na.exclude",
+      "summary(fit)",
+      "nobs(",
+      "拟合对象",
+      "完整观测"
+    ]
+  },
+  {
+    "id": "r4-note-factor",
+    "source_id": "datapilot-r4-notes",
+    "title": "DataPilot R 写法补充笔记",
+    "section": "因子levels与数值转换",
+    "version": "R4.x 自编校核 2026-11-14",
+    "domains": [
+      "r"
+    ],
+    "kind": "concept",
+    "body": "DataPilot 自编 R 4.x 学习笔记，2026-11-14。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。\n[官方核对1](https://stat.ethz.ch/R-manual/R-devel/library/base/html/factor.html)。自编解释与示例，非官方手册摘录或译文。\n\nfactor用levels表示类别。\n```r\nf <- factor(c(\"10\", \"20\"), levels = c(\"10\", \"20\"))\nlabels <- as.character(f)\n```\nas.numeric(f)给的是内部水平编码，不是标签10和20；若标签确是数值，先as.character再转换并检查失败值。R4.x读入普通字符不应默认仍自动转因子。建模时无序因子通常采用对比编码；默认treatment对比下首水平为参照，实际仍需查看contrasts与水平顺序，不能固定认定按字母顺序或某一组就是对照。",
+    "keywords": [
+      "factor(",
+      "levels(",
+      "因子",
+      "as.numeric(f",
+      "参照组",
+      "内部编码",
+      "relevel"
+    ]
+  }
+]

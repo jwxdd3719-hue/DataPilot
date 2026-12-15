@@ -1,0 +1,200 @@
+{
+  "kind": "evalhub-recording-v1",
+  "id": "frontier-retest__r-ifelse-flag__high__r1",
+  "suite": "frontier-retest",
+  "case": "r-ifelse-flag",
+  "variant": "high",
+  "round": 1,
+  "expects": "check",
+  "domain": "r",
+  "action": "message",
+  "student_text": "已经算出每名学生的 avg 和全班均分。请讲怎么用 ifelse 标记高于均分的学生，并说明参数顺序为什么不能颠倒，然后给一个只考这一步的选择题检查点。",
+  "fidelity": "stored_call_result",
+  "provenance": {
+    "built_at": "2026-11-22T17:59:41+00:00",
+    "builder": "scripts/evalhub_recordings.py",
+    "evidence": "v150_frontier_retest_2026-11-22/results.json#11",
+    "turn_id": "c986c2c2-2a28-4771-af65-c4d34309fd9a",
+    "source": "learning_agent_calls.result：后端校验通过的模型输出，不是 provider 原始字节",
+    "raw_bytes_archived": false,
+    "stripped_keys": [
+      "_sources",
+      "_retrievals",
+      "_modules"
+    ],
+    "declared_gaps": [
+      "provider 原始字符串（围栏、空白、键序、finish_reason、用量）不入库，回放把 accepted 应答重新序列化成 JSON",
+      "回放不发请求，因此契约指纹、档位参数与用量三项判定只能记 na",
+      "problem_id 每轮回放重新生成（normalize_plan 用 uuid），不是归档值",
+      "检索钉在本批归档的 1 路命中集上（retrievals 字段）：重新检索会因教材库增补漂出不同片段集，引用闸会拒掉归档应答"
+    ],
+    "unreproducible": [
+      "被拒尝试的原文（只归档了拒绝理由）"
+    ]
+  },
+  "calls": [
+    {
+      "slot": "single_prepare",
+      "attempts": [
+        {
+          "outcome": "accepted",
+          "payload": {
+            "jobs": [
+              {
+                "task": "基于已算出的每名学生 avg 和全班均分，讲解如何用 R 的 ifelse 标记高于均分的学生；说明 test、yes、no 三个参数的顺序及颠倒后的后果；最后给出一个只考参数顺序与真假结果对应关系的单选题检查点，不扩展到其他 R 内容。",
+                "agent": "r"
+              }
+            ],
+            "known": [
+              "已算出每名学生的 avg",
+              "已有全班均分",
+              "目标是用 ifelse 标记高于均分的学生",
+              "需说明参数顺序不能颠倒",
+              "需一个只考该步骤的单选检查点"
+            ],
+            "scope": "in_scope",
+            "stage": "确认两个均分变量",
+            "steps": [
+              "确认两个均分变量",
+              "明确“高于均分”的判定",
+              "尝试安排 ifelse 参数",
+              "检查真假结果是否对应",
+              "完成一道参数顺序选择题"
+            ],
+            "topic": "用 ifelse 标记高于全班均分的学生",
+            "summary": "学生已算出每名学生的 avg 与全班均分，要求用 R 的 ifelse 标记高于均分者，解释参数顺序不可颠倒，并用一道只考此步的选择题检查。需保持单步、不扩展到其他 R 操作。",
+            "unknown": [
+              "学生成绩数据框及变量名",
+              "标记结果希望使用的具体标签"
+            ],
+            "problem_id": "307af560-760e-4354-99d1-0950821f2583",
+            "step_index": 0,
+            "material_id": null,
+            "new_problem": true,
+            "context_summary": "",
+            "needs_clarification": false
+          },
+          "provenance": "stored_call_result"
+        }
+      ]
+    },
+    {
+      "slot": "single_teach",
+      "attempts": [
+        {
+          "outcome": "rejected",
+          "payload": {
+            "mode": "code_tutor",
+            "check": {
+              "step": "尝试安排 ifelse 参数",
+              "answer": 0,
+              "choices": [
+                "`test` 是 `avg > class_mean`，`yes` 是 `\"高\"`，`no` 是 `\"其他\"`",
+                "`test` 是 `\"高\"`，`yes` 是 `avg > class_mean`，`no` 是 `\"其他\"`",
+                "`test` 是 `\"其他\"`，`yes` 是 `\"高\"`，`no` 是 `avg > class_mean`"
+              ],
+              "misreads": [
+                "按位置判断：第一项放逻辑条件，第二项放条件为真时的值，第三项放条件为假时的值。",
+                "把真值标签误当成条件，参数顺序被理解成了 yes/test/no。"
+              ],
+              "question": "要把高于均分标为“高”、其余标为“其他”，在 `ifelse(avg > class_mean, \"高\", \"其他\")` 中，三个参数依次是什么？"
+            },
+            "reply": "已知每名学生的 `avg` 和全班均分，但数据框与变量名待确认。可先把全班均分存成一个标量，如 `class_mean`，再看：\n\n```r\nifelse(avg > class_mean, \"高于均分\", \"未高于\")\n```\n\n`ifelse` 按位置接收三个参数：先 `test`（逻辑条件，如 `avg > class_mean`），再 `yes`（条件为 TRUE 时返回的值），最后 `no`（条件为 FALSE 时返回的值）。顺序不能颠倒：若把两个标签对调，高于均分者会被标成“未高于”；若把标签放到 `test` 位置，比较式就不再是条件，判定会失效或报错。标记结果的具体标签待确认。",
+            "topic": "ifelse 的参数顺序",
+            "example": null,
+            "summary": null,
+            "exercise": null,
+            "source_ids": [],
+            "study_card": null,
+            "primary_domain": "r"
+          },
+          "provenance": "synthesized_from_archived_rejection",
+          "rejection": {
+            "event": "format_rejected",
+            "category": "schema",
+            "error_type": "ValidationError",
+            "parse_attempt": 1,
+            "detail": "字段不符合JSON Schema：check：Value error, 检查点每个选项都要配一句误读说明：choices 与 misreads 数量必须一致"
+          }
+        },
+        {
+          "outcome": "accepted",
+          "payload": {
+            "mode": "code_tutor",
+            "check": {
+              "step": "尝试安排 ifelse 参数",
+              "answer": 0,
+              "choices": [
+                "`test` 是 `avg > class_mean`，`yes` 是 `\"高\"`，`no` 是 `\"其他\"`",
+                "`test` 是 `\"高\"`，`yes` 是 `avg > class_mean`，`no` 是 `\"其他\"`",
+                "`test` 是 `\"其他\"`，`yes` 是 `\"高\"`，`no` 是 `avg > class_mean`"
+              ],
+              "misreads": [
+                "按位置判断：第一项放逻辑条件，第二项放条件为真时的值，第三项放条件为假时的值。",
+                "把真值标签误当成条件，参数顺序被理解成了 yes/test/no。",
+                "把假值标签放到条件位置，混淆了 no 与 test。"
+              ],
+              "question": "要把高于均分标为“高”、其余标为“其他”，在 `ifelse(avg > class_mean, \"高\", \"其他\")` 中，三个参数依次是什么？"
+            },
+            "reply": "已知每名学生的 `avg` 和全班均分，但数据框与变量名待确认。可先把全班均分存成一个标量，如 `class_mean`，再看：\n\n```r\nifelse(avg > class_mean, \"高于均分\", \"未高于\")\n```\n\n`ifelse` 按位置接收三个参数：先 `test`（逻辑条件，如 `avg > class_mean`），再 `yes`（条件为 TRUE 时返回的值），最后 `no`（条件为 FALSE 时返回的值）。顺序不能颠倒：若把两个标签对调，高于均分者会被标成“未高于”；若把标签放到 `test` 位置，比较式就不再是条件，判定会失效或报错。标记结果的具体标签待确认。",
+            "topic": "ifelse 的参数顺序",
+            "example": null,
+            "summary": null,
+            "exercise": null,
+            "source_ids": [],
+            "study_card": null,
+            "primary_domain": "r"
+          },
+          "provenance": "stored_call_result"
+        }
+      ]
+    }
+  ],
+  "retrievals": [
+    {
+      "domain": "r",
+      "method": "lexical",
+      "status": "no_match",
+      "documents": []
+    }
+  ],
+  "observed": {
+    "status": "completed",
+    "provider_calls": 3,
+    "checkpoint_dropped": false,
+    "steps": [
+      "确认两个均分变量",
+      "明确“高于均分”的判定",
+      "尝试安排 ifelse 参数",
+      "检查真假结果是否对应",
+      "完成一道参数顺序选择题"
+    ],
+    "step_index_before": 0,
+    "cards": [
+      {
+        "step": "尝试安排 ifelse 参数",
+        "step_in_steps": 2,
+        "frontier_before": 0,
+        "is_frontier": false,
+        "choices": 3,
+        "misreads": 3,
+        "verdict": "passed",
+        "step_index_after": 0
+      }
+    ],
+    "material_kinds": [
+      "check"
+    ],
+    "reply_chars": 300,
+    "rejections": [
+      {
+        "event": "format_rejected",
+        "category": "schema",
+        "error_type": "ValidationError",
+        "parse_attempt": 1,
+        "detail": "字段不符合JSON Schema：check：Value error, 检查点每个选项都要配一句误读说明：choices 与 misreads 数量必须一致"
+      }
+    ],
+    "llm_mode": "real"
+  }
+}

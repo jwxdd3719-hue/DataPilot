@@ -1,0 +1,249 @@
+{
+  "kind": "evalhub-recording-v1",
+  "id": "frontier-retest__sql-group-having__low__r1",
+  "suite": "frontier-retest",
+  "case": "sql-group-having",
+  "variant": "low",
+  "round": 1,
+  "expects": "check",
+  "domain": "sql",
+  "action": "message",
+  "student_text": "MySQL 5.7，订单表 orders(student_id, amount)。请讲清楚 GROUP BY 之后为什么用 HAVING 而不是 WHERE 筛聚合值，讲完给我一个只考这一步的选择题检查点。",
+  "fidelity": "stored_call_result",
+  "provenance": {
+    "built_at": "2026-11-22T17:59:41+00:00",
+    "builder": "scripts/evalhub_recordings.py",
+    "evidence": "v150_frontier_retest_2026-11-22/results.json#17",
+    "turn_id": "3a362dd1-5392-4b1d-b1c7-f6958cf1d78b",
+    "source": "learning_agent_calls.result：后端校验通过的模型输出，不是 provider 原始字节",
+    "raw_bytes_archived": false,
+    "stripped_keys": [
+      "_sources",
+      "_retrievals",
+      "_modules"
+    ],
+    "declared_gaps": [
+      "provider 原始字符串（围栏、空白、键序、finish_reason、用量）不入库，回放把 accepted 应答重新序列化成 JSON",
+      "回放不发请求，因此契约指纹、档位参数与用量三项判定只能记 na",
+      "problem_id 每轮回放重新生成（normalize_plan 用 uuid），不是归档值",
+      "检索钉在本批归档的 1 路命中集上（retrievals 字段）：重新检索会因教材库增补漂出不同片段集，引用闸会拒掉归档应答"
+    ],
+    "unreproducible": [
+      "被拒尝试的原文（只归档了拒绝理由）"
+    ]
+  },
+  "calls": [
+    {
+      "slot": "single_prepare",
+      "attempts": [
+        {
+          "outcome": "accepted",
+          "payload": {
+            "jobs": [
+              {
+                "task": "在 MySQL 5.7 下，用 orders(student_id, amount) 讲清 WHERE 在分组前逐行过滤、HAVING 在分组后过滤聚合结果；说明为何 WHERE 不能直接写 SUM(amount) 条件，并给一个只考此分工的选择题检查点。",
+                "agent": "sql"
+              }
+            ],
+            "known": [
+              "数据库为 MySQL 5.7",
+              "订单表 orders 含 student_id、amount 两列",
+              "学生想理解 HAVING 与 WHERE 筛聚合值的区别",
+              "学生要求一道单选检查点"
+            ],
+            "scope": "in_scope",
+            "stage": "分清查询的逻辑执行顺序",
+            "steps": [
+              "分清查询的逻辑执行顺序",
+              "定位 WHERE 过滤的是行",
+              "定位 HAVING 过滤的是组",
+              "写出按学生汇总金额的查询",
+              "判断聚合条件该放哪一层"
+            ],
+            "topic": "GROUP BY 后 HAVING 与 WHERE 的分工",
+            "summary": "会话首个问题：MySQL 5.7 下 orders(student_id, amount)，要求讲清 GROUP BY 后为何用 HAVING 而非 WHERE 筛聚合值，并给一道只考此分工的选择题。待处理：解释执行顺序与两层过滤，再出单选检查点。",
+            "unknown": [
+              "是否需要实际运行查询",
+              "amount 的数据类型与是否有 NULL"
+            ],
+            "problem_id": "04fa966d-adc6-45ce-9797-573291e027e2",
+            "step_index": 0,
+            "material_id": null,
+            "new_problem": true,
+            "context_summary": "",
+            "sql_environment": {
+              "engine": "MySQL",
+              "version": "5.7"
+            },
+            "needs_clarification": false
+          },
+          "provenance": "stored_call_result"
+        }
+      ]
+    },
+    {
+      "slot": "single_teach",
+      "attempts": [
+        {
+          "outcome": "rejected",
+          "payload": {
+            "mode": "code_tutor",
+            "check": {
+              "step": "分清查询的逻辑执行顺序",
+              "answer": 1,
+              "choices": [
+                "在 `WHERE` 逐行过滤之后、`GROUP BY` 汇总之前",
+                "在 `GROUP BY` 把行归组并算出各组 `SUM(amount)` 之后",
+                "在 `SELECT` 选出列并完成 `ORDER BY` 排序之后"
+              ],
+              "misreads": [
+                "把 `HAVING` 与行过滤混为一层，误以为它在汇总前就能判断组总额",
+                "把 `HAVING` 的执行放到排序之后，混淆了过滤组与结果排序的先后"
+              ],
+              "question": "按逻辑顺序，`HAVING SUM(amount) > 1000` 这一步在哪个阶段之后才可能被判断？"
+            },
+            "reply": "MySQL 5.7 里先按**逻辑顺序**理解一条查询：`FROM` 取表 → `WHERE` 逐行过滤 → `GROUP BY` 把行归成组 → `HAVING` 过滤组 → `SELECT` 取列 → `ORDER BY` 排序。\n\n关键点：`WHERE` 执行时还没有\"组\"，`SUM(amount)` 这类聚合值尚未算出，所以不能把聚合条件写进 `WHERE`。`HAVING` 在分组之后才运行，此时每组已有汇总值，才能比较。\n\n例如先汇总再筛总额：\n```sql\nSELECT student_id, SUM(amount) AS total\nFROM orders\nWHERE amount > 0\nGROUP BY student_id\nHAVING SUM(amount) > 1000;\n```\n`amount > 0` 是单行条件，留在 `WHERE`；`SUM(amount) > 1000` 是组条件，放 `HAVING`。这只是语义顺序，不等于物理执行计划。下面先检查你对顺序的理解。",
+            "topic": "GROUP BY 后 HAVING 与 WHERE 的分工",
+            "example": null,
+            "summary": null,
+            "exercise": null,
+            "source_ids": [
+              "mysql8-wb-having",
+              "mysql8-wb-group"
+            ],
+            "study_card": null,
+            "primary_domain": "sql"
+          },
+          "provenance": "synthesized_from_archived_rejection",
+          "rejection": {
+            "event": "format_rejected",
+            "category": "schema",
+            "error_type": "ValidationError",
+            "parse_attempt": 1,
+            "detail": "字段不符合JSON Schema：check：Value error, 检查点每个选项都要配一句误读说明：choices 与 misreads 数量必须一致"
+          }
+        },
+        {
+          "outcome": "accepted",
+          "payload": {
+            "mode": "code_tutor",
+            "check": {
+              "step": "分清查询的逻辑执行顺序",
+              "answer": 1,
+              "choices": [
+                "在 `WHERE` 逐行过滤之后、`GROUP BY` 汇总之前",
+                "在 `GROUP BY` 把行归组并算出各组 `SUM(amount)` 之后",
+                "在 `SELECT` 选出列并完成 `ORDER BY` 排序之后"
+              ],
+              "misreads": [
+                "把 `HAVING` 与行过滤混为一层，误以为它在汇总前就能判断组总额",
+                "把 `HAVING` 的执行放到排序之后，混淆了过滤组与结果排序的先后",
+                "认为组条件要等排序完成才处理，忽略它发生在输出列之后但排序之前"
+              ],
+              "question": "按逻辑顺序，`HAVING SUM(amount) > 1000` 这一步在哪个阶段之后才可能被判断？"
+            },
+            "reply": "MySQL 5.7 里先按**逻辑顺序**理解一条查询：`FROM` 取表 → `WHERE` 逐行过滤 → `GROUP BY` 把行归成组 → `HAVING` 过滤组 → `SELECT` 取列 → `ORDER BY` 排序。\n\n关键点：`WHERE` 执行时还没有\"组\"，`SUM(amount)` 这类聚合值尚未算出，所以不能把聚合条件写进 `WHERE`。`HAVING` 在分组之后才运行，此时每组已有汇总值，才能比较。\n\n例如先汇总再筛总额：\n```sql\nSELECT student_id, SUM(amount) AS total\nFROM orders\nWHERE amount > 0\nGROUP BY student_id\nHAVING SUM(amount) > 1000;\n```\n`amount > 0` 是单行条件，留在 `WHERE`；`SUM(amount) > 1000` 是组条件，放 `HAVING`。这只是语义顺序，不等于物理执行计划。下面先检查你对顺序的理解。",
+            "topic": "GROUP BY 后 HAVING 与 WHERE 的分工",
+            "example": null,
+            "summary": null,
+            "exercise": null,
+            "source_ids": [
+              "mysql8-wb-having",
+              "mysql8-wb-group"
+            ],
+            "study_card": null,
+            "primary_domain": "sql"
+          },
+          "provenance": "stored_call_result"
+        }
+      ]
+    }
+  ],
+  "retrievals": [
+    {
+      "domain": "sql",
+      "method": "lexical",
+      "status": "hit",
+      "documents": [
+        {
+          "id": "mysql8-wb-having",
+          "body": "Wikibooks contributors，《MySQL》Queries。\n[教材原文](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&oldid=3678607#HAVING) · [作者历史](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&action=history) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。DataPilot 中文改编与校订，非官方译文；适用 MySQL 8.0/8.4。\n\n原文摘录：\n> The new records that match to the HAVING conditions are returned\n\n中文导读与校订示例：\n可用逻辑顺序理解：WHERE 先过滤明细，GROUP BY 汇总这些行，HAVING 再筛选组；这是教学语义顺序，不是数据库物理执行计划。\n```sql\nSELECT customer_id, SUM(amount) AS total_amount\nFROM orders\nWHERE status = 'paid'\nGROUP BY customer_id\nHAVING SUM(amount) > 1000;\n```\n例题要找已付订单总额超过1000的客户。付款状态是行条件，总金额是组条件。原教材“HAVING不能使用索引”的笼统性能断言不纳入本导读；不能把 SUM(amount)>1000 直接放进同层 WHERE。\nMySQL 8.x 默认启用 ONLY_FULL_GROUP_BY，不能默认宽松模式会任取 status。此例仅按 customer_id 分组，若改用 HAVING status='paid'，通常不满足非聚合列约束；状态行筛选留在 WHERE。",
+          "kind": "example",
+          "title": "Wikibooks《MySQL》中文校订导读",
+          "domains": [
+            "sql"
+          ],
+          "section": "WHERE 与 HAVING：行条件和组条件",
+          "version": "Queries oldid=3678607；MySQL 8.0/8.4 校订 2026-11-14",
+          "source_id": "wikibooks-mysql-queries",
+          "content_hash": "34d7d54c3e57139f053a7ea11ea25c9ddc8388f8e5d408bd424141d89adae0d8"
+        },
+        {
+          "id": "mysql8-wb-group",
+          "body": "Wikibooks contributors，《MySQL》Queries。\n[教材原文](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&oldid=3678607#GROUP_BY) · [作者历史](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&action=history) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。DataPilot 中文改编与校订，非官方译文；适用 MySQL 8.0/8.4。\n\n原文摘录：\n> You can group all records by one or more fields.\n\n中文导读与校订示例：\nGROUP BY 将分组键相同的行归为一组；SUM、AVG、COUNT 等聚合函数回答组内问题。\n```sql\nSELECT customer_id, COUNT(*) AS order_count, SUM(amount) AS total_amount\nFROM orders\nGROUP BY customer_id;\n```\n假设每行一笔订单，输出每行变成一名客户，order_count 是订单数。原教材部分示例遗漏 FROM，本导读补齐；不要顺带选择未分组的 order_id。不保证结果排序，需要时另写 ORDER BY。",
+          "kind": "example",
+          "title": "Wikibooks《MySQL》中文校订导读",
+          "domains": [
+            "sql"
+          ],
+          "section": "GROUP BY：从明细到组级汇总",
+          "version": "Queries oldid=3678607；MySQL 8.0/8.4 校订 2026-11-14",
+          "source_id": "wikibooks-mysql-queries",
+          "content_hash": "20e6cc3d8c0e1f4928315cd6f0a7f95c03e0bc605ed5eb87c6407354091144ca"
+        },
+        {
+          "id": "builtin-sql-group",
+          "body": "订单表 orders(region, amount)，如何比较按地区聚合与保留明细的窗口求和？\nGROUP BY region 将每个地区合并为一行；SUM(amount) OVER(PARTITION BY region) 在保留订单行的同时附上地区合计。\nSELECT region, SUM(amount) AS total FROM orders GROUP BY region;\n-- 保留每条订单\nSELECT region, amount, SUM(amount) OVER(PARTITION BY region) AS total FROM orders;",
+          "kind": "example",
+          "title": "DataPilot 内置教学笔记",
+          "domains": [
+            "sql"
+          ],
+          "section": "聚合与行粒度",
+          "version": "1.3",
+          "source_id": "builtin-teaching",
+          "content_hash": "e07aa0b019ffd71d5f764f8afa8aa53c0f02fd9ff5886f2b8afbd74bc2ed2d04"
+        }
+      ]
+    }
+  ],
+  "observed": {
+    "status": "completed",
+    "provider_calls": 3,
+    "checkpoint_dropped": false,
+    "steps": [
+      "分清查询的逻辑执行顺序",
+      "定位 WHERE 过滤的是行",
+      "定位 HAVING 过滤的是组",
+      "写出按学生汇总金额的查询",
+      "判断聚合条件该放哪一层"
+    ],
+    "step_index_before": 0,
+    "cards": [
+      {
+        "step": "分清查询的逻辑执行顺序",
+        "step_in_steps": 0,
+        "frontier_before": 0,
+        "is_frontier": true,
+        "choices": 3,
+        "misreads": 3,
+        "verdict": "passed",
+        "step_index_after": 1
+      }
+    ],
+    "material_kinds": [
+      "check"
+    ],
+    "reply_chars": 456,
+    "rejections": [
+      {
+        "event": "format_rejected",
+        "category": "schema",
+        "error_type": "ValidationError",
+        "parse_attempt": 1,
+        "detail": "字段不符合JSON Schema：check：Value error, 检查点每个选项都要配一句误读说明：choices 与 misreads 数量必须一致"
+      }
+    ],
+    "llm_mode": "real"
+  }
+}

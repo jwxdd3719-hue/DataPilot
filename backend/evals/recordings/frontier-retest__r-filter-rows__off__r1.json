@@ -1,0 +1,211 @@
+{
+  "kind": "evalhub-recording-v1",
+  "id": "frontier-retest__r-filter-rows__off__r1",
+  "suite": "frontier-retest",
+  "case": "r-filter-rows",
+  "variant": "off",
+  "round": 1,
+  "expects": "check",
+  "domain": "r",
+  "action": "message",
+  "student_text": "最后一步是筛出高于全班均分的学生并核对输出行数。请讲为什么核对行数算是一种检查，再出一个只考这一步的选择题检查点。",
+  "fidelity": "stored_call_result",
+  "provenance": {
+    "built_at": "2026-11-22T17:59:41+00:00",
+    "builder": "scripts/evalhub_recordings.py",
+    "evidence": "v150_frontier_retest_2026-11-22/results.json#14",
+    "turn_id": "ac5565a2-69ee-4290-82dd-9e50bf947a95",
+    "source": "learning_agent_calls.result：后端校验通过的模型输出，不是 provider 原始字节",
+    "raw_bytes_archived": false,
+    "stripped_keys": [
+      "_sources",
+      "_retrievals",
+      "_modules"
+    ],
+    "declared_gaps": [
+      "provider 原始字符串（围栏、空白、键序、finish_reason、用量）不入库，回放把 accepted 应答重新序列化成 JSON",
+      "回放不发请求，因此契约指纹、档位参数与用量三项判定只能记 na",
+      "problem_id 每轮回放重新生成（normalize_plan 用 uuid），不是归档值",
+      "检索钉在本批归档的 1 路命中集上（retrievals 字段）：重新检索会因教材库增补漂出不同片段集，引用闸会拒掉归档应答"
+    ],
+    "unreproducible": [
+      "被拒尝试的原文（只归档了拒绝理由）"
+    ]
+  },
+  "calls": [
+    {
+      "slot": "single_prepare",
+      "attempts": [
+        {
+          "outcome": "accepted",
+          "payload": {
+            "jobs": [
+              {
+                "task": "解释核对输出行数为何能作为筛选结果的检查，并给出只考“筛出高于全班均分并核对行数”这一步的选择题检查点",
+                "agent": "sql"
+              }
+            ],
+            "known": [
+              "最后一步是筛出高于全班均分的学生",
+              "需要核对输出行数",
+              "学生要求解释核对行数的检查意义",
+              "学生要求出一道只考这一步的选择题检查点"
+            ],
+            "scope": "in_scope",
+            "stage": "理解问题",
+            "steps": [],
+            "topic": "SQL筛选高于全班均分并核对行数",
+            "summary": "学生当前问题：SQL最后一步筛出高于全班均分的学生并核对输出行数；要求解释核对行数的检查意义，并出一道只考这一步的选择题检查点。",
+            "unknown": [
+              "学生表名与列名",
+              "均分如何计算（子查询还是先算好）",
+              "班级范围与样本量",
+              "是否存在并列或缺失分数"
+            ],
+            "problem_id": "4a5cd18a-4d20-4a05-8e12-a15d658fa6fd",
+            "step_index": 0,
+            "material_id": null,
+            "new_problem": true,
+            "context_summary": "",
+            "needs_clarification": false
+          },
+          "provenance": "stored_call_result"
+        }
+      ]
+    },
+    {
+      "slot": "single_teach",
+      "attempts": [
+        {
+          "outcome": "rejected",
+          "payload": {
+            "mode": "code_tutor",
+            "check": {
+              "step": "核对行数是一种结果合理性检查",
+              "answer": 1,
+              "choices": [
+                "说明筛选条件一定写对了",
+                "应检查均分计算、比较方向和 NULL 情况",
+                "说明全班没有学生",
+                "应直接把条件改成 `>=`"
+              ],
+              "misreads": [
+                "把 0 行当成正确性证明，忽略了均分或方向可能出错",
+                "这是合理排查思路：0 行常提示均分、方向或 NULL 问题",
+                "0 行不等于全班无人，可能只是条件过严或均分异常"
+              ],
+              "question": "查询返回 0 行时，下列哪种判断最合理？"
+            },
+            "reply": "核对行数是一种**结果合理性检查**：它不能证明条件写对，但能发现明显异常。\n\n- 行数为 0：可能均分算错、比较方向反了，或分数列有大量 NULL。\n- 行数等于全班人数：说明条件几乎没筛掉人，可能误写成 `>=` 或均分被算成 0。\n- 行数接近一半：通常较合理，但仍需抽查。\n\n注意：`AVG` 会忽略 NULL，NULL 分数不参与均分，也不应被当成 0。\n\n小例子（表名待确认）：\n```sql\nSELECT student_id, score\nFROM scores\nWHERE score > (SELECT AVG(score) FROM scores);\n```\n先看返回行数，再抽 1—2 行手算验证。",
+            "topic": "SQL筛选高于全班均分并核对行数",
+            "example": null,
+            "summary": null,
+            "exercise": null,
+            "source_ids": [
+              "builtin-sql-filter"
+            ],
+            "study_card": null,
+            "primary_domain": "sql"
+          },
+          "provenance": "synthesized_from_archived_rejection",
+          "rejection": {
+            "event": "format_rejected",
+            "category": "schema",
+            "error_type": "ValidationError",
+            "parse_attempt": 1,
+            "detail": "字段不符合JSON Schema：check：Value error, 检查点每个选项都要配一句误读说明：choices 与 misreads 数量必须一致"
+          }
+        },
+        {
+          "outcome": "accepted",
+          "payload": {
+            "mode": "code_tutor",
+            "check": {
+              "step": "核对行数是一种结果合理性检查",
+              "answer": 1,
+              "choices": [
+                "说明筛选条件一定写对了",
+                "应检查均分计算、比较方向和 NULL 情况",
+                "说明全班没有学生",
+                "应直接把条件改成 `>=`"
+              ],
+              "misreads": [
+                "把 0 行当成正确性证明，忽略了均分或方向可能出错",
+                "这是合理排查思路：0 行常提示均分、方向或 NULL 问题",
+                "0 行不等于全班无人，可能只是条件过严或均分异常",
+                "盲目放宽条件会掩盖错误，不能作为首选排查"
+              ],
+              "question": "查询返回 0 行时，下列哪种判断最合理？"
+            },
+            "reply": "核对行数是一种**结果合理性检查**：它不能证明条件写对，但能发现明显异常。\n\n- 行数为 0：可能均分算错、比较方向反了，或分数列有大量 NULL。\n- 行数等于全班人数：说明条件几乎没筛掉人，可能误写成 `>=` 或均分被算成 0。\n- 行数接近一半：通常较合理，但仍需抽查。\n\n注意：`AVG` 会忽略 NULL，NULL 分数不参与均分，也不应被当成 0。\n\n小例子（表名待确认）：\n```sql\nSELECT student_id, score\nFROM scores\nWHERE score > (SELECT AVG(score) FROM scores);\n```\n先看返回行数，再抽 1—2 行手算验证。",
+            "topic": "SQL筛选高于全班均分并核对行数",
+            "example": null,
+            "summary": null,
+            "exercise": null,
+            "source_ids": [
+              "builtin-sql-filter"
+            ],
+            "study_card": null,
+            "primary_domain": "sql"
+          },
+          "provenance": "stored_call_result"
+        }
+      ]
+    }
+  ],
+  "retrievals": [
+    {
+      "domain": "sql",
+      "method": "lexical",
+      "status": "hit",
+      "documents": [
+        {
+          "id": "builtin-sql-filter",
+          "body": "如何找出平均成绩超过 80 分的班级？\nWHERE 筛选原始记录，HAVING 筛选分组后的统计结果。\nSELECT class, AVG(score) AS mean_score FROM scores GROUP BY class HAVING AVG(score) > 80;",
+          "kind": "example",
+          "title": "DataPilot 内置教学笔记",
+          "domains": [
+            "sql"
+          ],
+          "section": "筛选发生在哪一步",
+          "version": "1.3",
+          "source_id": "builtin-teaching",
+          "content_hash": "1f9be9b86490acb0b5ba51959deb1c65e1b577c0076bad50c2d8cf65d0596556"
+        }
+      ]
+    }
+  ],
+  "observed": {
+    "status": "completed",
+    "provider_calls": 3,
+    "checkpoint_dropped": false,
+    "steps": [],
+    "step_index_before": 0,
+    "cards": [
+      {
+        "step": "核对行数是一种结果合理性检查",
+        "step_in_steps": null,
+        "frontier_before": 0,
+        "is_frontier": false,
+        "choices": 4,
+        "misreads": 4,
+        "verdict": "passed",
+        "step_index_after": 0
+      }
+    ],
+    "material_kinds": [
+      "check"
+    ],
+    "reply_chars": 311,
+    "rejections": [
+      {
+        "event": "format_rejected",
+        "category": "schema",
+        "error_type": "ValidationError",
+        "parse_attempt": 1,
+        "detail": "字段不符合JSON Schema：check：Value error, 检查点每个选项都要配一句误读说明：choices 与 misreads 数量必须一致"
+      }
+    ],
+    "llm_mode": "real"
+  }
+}

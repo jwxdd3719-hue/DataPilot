@@ -1,0 +1,52 @@
+{
+  "response": {
+    "task_understanding": "比较四个地区销售额表现并检验均值差异",
+    "research_question": "不同地区的平均销售额是否存在显著差异？",
+    "data_sources": [
+      {
+        "dataset_id": "stub",
+        "name": "sales_data",
+        "usage": "全量订单数据"
+      }
+    ],
+    "key_variables": [
+      {
+        "name": "total_sales",
+        "role": "dependent",
+        "type": "numeric",
+        "description": "客户总销售额"
+      },
+      {
+        "name": "region",
+        "role": "grouping",
+        "type": "categorical",
+        "description": "地区"
+      }
+    ],
+    "data_processing": "SQL 按 region 聚合得到分析粒度",
+    "tool_routing": {
+      "sql": "聚合与粒度整理",
+      "r": "方差分析与可视化",
+      "reason": "先整理后推断"
+    },
+    "statistical_method": {
+      "name": "单因素方差分析",
+      "why": "多水平分组均值比较",
+      "applicability": [
+        "观测独立",
+        "残差正态",
+        "方差齐性"
+      ],
+      "diagnostics": [
+        "Shapiro-Wilk",
+        "Levene"
+      ],
+      "fallback": "Kruskal-Wallis"
+    },
+    "expected_outputs": [
+      "ANOVA 表",
+      "箱线图"
+    ],
+    "missing_info": []
+  }
+}

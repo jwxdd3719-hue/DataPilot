@@ -1,0 +1,127 @@
+{
+  "stats-oi-unit": {
+    "upstream_path": "ch_intro_to_data/TeX/ch_intro_to_data.tex",
+    "revision": "fee25091fb24e89c36296fd67c48c1fcf7a93b6e",
+    "sha256": "26737f9b6863fbe1516007c3034a6675b62da33e84ce0159c4b099c77bbf393c",
+    "line": 154,
+    "section_marker": "\\subsection{Observations, variables, and data matrices}",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "stats-oi-variables": {
+    "upstream_path": "ch_intro_to_data/TeX/ch_intro_to_data.tex",
+    "revision": "fee25091fb24e89c36296fd67c48c1fcf7a93b6e",
+    "sha256": "26737f9b6863fbe1516007c3034a6675b62da33e84ce0159c4b099c77bbf393c",
+    "line": 393,
+    "section_marker": "\\subsection{Types of variables}",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "stats-oi-design": {
+    "upstream_path": "ch_intro_to_data/TeX/ch_intro_to_data.tex",
+    "revision": "fee25091fb24e89c36296fd67c48c1fcf7a93b6e",
+    "sha256": "26737f9b6863fbe1516007c3034a6675b62da33e84ce0159c4b099c77bbf393c",
+    "line": 746,
+    "section_marker": "\\subsection{Introducing observational studies and experiments}",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "stats-oi-sampling": {
+    "upstream_path": "ch_intro_to_data/TeX/ch_intro_to_data.tex",
+    "revision": "fee25091fb24e89c36296fd67c48c1fcf7a93b6e",
+    "sha256": "26737f9b6863fbe1516007c3034a6675b62da33e84ce0159c4b099c77bbf393c",
+    "line": 815,
+    "section_marker": "\\subsection{Populations and samples}",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "stats-oi-summary": {
+    "upstream_path": "ch_summarizing_data/TeX/ch_summarizing_data.tex",
+    "revision": "fee25091fb24e89c36296fd67c48c1fcf7a93b6e",
+    "sha256": "00fb044707824539b57a27f6e258165c62c4f29769679305641214c6d4552f51",
+    "line": 986,
+    "section_marker": "\\subsection{Robust statistics}",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "stats-oi-ci": {
+    "upstream_path": "ch_foundations_for_inf/TeX/ch_foundations_for_inf.tex",
+    "revision": "fee25091fb24e89c36296fd67c48c1fcf7a93b6e",
+    "sha256": "03f758a772f24f4ba3a96157eba2a4fcf43e70a2cda3c6d788a14b54e577999b",
+    "line": 1424,
+    "section_marker": "\\subsection{Interpreting confidence intervals}",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "stats-oi-pvalue": {
+    "upstream_path": "ch_foundations_for_inf/TeX/ch_foundations_for_inf.tex",
+    "revision": "fee25091fb24e89c36296fd67c48c1fcf7a93b6e",
+    "sha256": "03f758a772f24f4ba3a96157eba2a4fcf43e70a2cda3c6d788a14b54e577999b",
+    "line": 2117,
+    "section_marker": "\\subsection{Formal testing using p-values}",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "stats-oi-paired": {
+    "upstream_path": "ch_inference_for_means/TeX/ch_inference_for_means.tex",
+    "revision": "fee25091fb24e89c36296fd67c48c1fcf7a93b6e",
+    "sha256": "d818b24b8e8d0582f8e603972e87764082d8470d91ddcbeaa794c295a1d37bec",
+    "line": 1059,
+    "section_marker": "\\section{Paired data}",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "stats-oi-linear": {
+    "upstream_path": "ch_regr_simple_linear/TeX/ch_regr_simple_linear.tex",
+    "revision": "fee25091fb24e89c36296fd67c48c1fcf7a93b6e",
+    "sha256": "0007f2802de59ecc9f33a777214f7d44fd61d16fd38cabd7733f099cdeb6852e",
+    "line": 29,
+    "section_marker": "\\section{Fitting a line, residuals, and correlation}",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "stats-oi-r2": {
+    "upstream_path": "ch_regr_simple_linear/TeX/ch_regr_simple_linear.tex",
+    "revision": "fee25091fb24e89c36296fd67c48c1fcf7a93b6e",
+    "sha256": "0007f2802de59ecc9f33a777214f7d44fd61d16fd38cabd7733f099cdeb6852e",
+    "line": 1054,
+    "section_marker": "\\subsection{Using $R^2$ to describe the strength of a fit}",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "stats-oi-diagnostics": {
+    "upstream_path": "ch_regr_mult_and_log/TeX/ch_regr_mult_and_log.tex",
+    "revision": "fee25091fb24e89c36296fd67c48c1fcf7a93b6e",
+    "sha256": "8bb86a9b4a07f80ad0b6cfee204e08348d08c3a83a86a3417dd656ac7a95397a",
+    "line": 1229,
+    "section_marker": "\\section{Checking model conditions using graphs}",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "stats-oi-outlier": {
+    "upstream_path": "ch_regr_simple_linear/TeX/ch_regr_simple_linear.tex",
+    "revision": "fee25091fb24e89c36296fd67c48c1fcf7a93b6e",
+    "sha256": "0007f2802de59ecc9f33a777214f7d44fd61d16fd38cabd7733f099cdeb6852e",
+    "line": 1218,
+    "section_marker": "\\section{Types of outliers in linear regression}",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "stats-oi-multiple": {
+    "upstream_path": "ch_regr_mult_and_log/TeX/ch_regr_mult_and_log.tex",
+    "revision": "fee25091fb24e89c36296fd67c48c1fcf7a93b6e",
+    "sha256": "8bb86a9b4a07f80ad0b6cfee204e08348d08c3a83a86a3417dd656ac7a95397a",
+    "line": 27,
+    "section_marker": "\\section{Introduction to multiple regression}",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "stats-oi-logistic": {
+    "upstream_path": "ch_regr_mult_and_log/TeX/ch_regr_mult_and_log.tex",
+    "revision": "fee25091fb24e89c36296fd67c48c1fcf7a93b6e",
+    "sha256": "8bb86a9b4a07f80ad0b6cfee204e08348d08c3a83a86a3417dd656ac7a95397a",
+    "line": 2278,
+    "section_marker": "\\subsection{Modeling the probability of an event}",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "stats-oi-confounding": {
+    "upstream_path": "ch_intro_to_data/TeX/ch_intro_to_data.tex",
+    "revision": "fee25091fb24e89c36296fd67c48c1fcf7a93b6e",
+    "sha256": "26737f9b6863fbe1516007c3034a6675b62da33e84ce0159c4b099c77bbf393c",
+    "line": 1048,
+    "section_marker": "\\subsection{Observational studies}",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "stats-note-cleaning": {
+    "authored_by": "DataPilot",
+    "verified_at": "2026-11-14",
+    "note": "自编基础教学检查思路，不声称来自外部教材"
+  }
+}

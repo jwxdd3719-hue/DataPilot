@@ -1,0 +1,186 @@
+{
+  "kind": "evalhub-recording-v1",
+  "id": "frontier-retest__r-missing-mean__off__r1",
+  "suite": "frontier-retest",
+  "case": "r-missing-mean",
+  "variant": "off",
+  "round": 1,
+  "expects": "check",
+  "domain": "r",
+  "action": "message",
+  "student_text": "df$score 里有 NA。请讲清楚 mean(df$score, na.rm = TRUE) 和不加 na.rm 的区别，再给一个只考这一步的选择题检查点，先别推进下一步。",
+  "fidelity": "stored_call_result",
+  "provenance": {
+    "built_at": "2026-11-22T17:59:41+00:00",
+    "builder": "scripts/evalhub_recordings.py",
+    "evidence": "v150_frontier_retest_2026-11-22/results.json#5",
+    "turn_id": "20cd3ab8-5aa3-49d5-a675-60f6337cd9e4",
+    "source": "learning_agent_calls.result：后端校验通过的模型输出，不是 provider 原始字节",
+    "raw_bytes_archived": false,
+    "stripped_keys": [
+      "_sources",
+      "_retrievals",
+      "_modules"
+    ],
+    "declared_gaps": [
+      "provider 原始字符串（围栏、空白、键序、finish_reason、用量）不入库，回放把 accepted 应答重新序列化成 JSON",
+      "回放不发请求，因此契约指纹、档位参数与用量三项判定只能记 na",
+      "problem_id 每轮回放重新生成（normalize_plan 用 uuid），不是归档值",
+      "检索钉在本批归档的 1 路命中集上（retrievals 字段）：重新检索会因教材库增补漂出不同片段集，引用闸会拒掉归档应答"
+    ],
+    "unreproducible": [
+      "被拒尝试的原文（只归档了拒绝理由）"
+    ]
+  },
+  "calls": [
+    {
+      "slot": "single_prepare",
+      "attempts": [
+        {
+          "outcome": "accepted",
+          "payload": {
+            "jobs": [
+              {
+                "task": "解释mean(df$score, na.rm=TRUE)与不加na.rm的区别，并给一道只考查该区别的选择题检查点，不推进下一步",
+                "agent": "r"
+              }
+            ],
+            "known": [
+              "df$score中存在NA",
+              "学生要比较mean(df$score, na.rm = TRUE)与不加na.rm的mean(df$score)"
+            ],
+            "scope": "in_scope",
+            "stage": "理解问题",
+            "steps": [],
+            "topic": "R中mean()的na.rm参数",
+            "summary": "学生询问R中mean()的na.rm参数：df$score含NA，需要区分加与不加na.rm的结果，并附一道只考此点的选择题检查点，暂不推进下一步。",
+            "unknown": [
+              "score的变量类型与取值范围",
+              "NA的数量与产生原因",
+              "后续分析目标"
+            ],
+            "problem_id": "6c140595-8e36-4acf-9aa4-63e85c76f332",
+            "step_index": 0,
+            "material_id": null,
+            "new_problem": true,
+            "context_summary": "",
+            "needs_clarification": false
+          },
+          "provenance": "stored_call_result"
+        }
+      ]
+    },
+    {
+      "slot": "single_teach",
+      "attempts": [
+        {
+          "outcome": "accepted",
+          "payload": {
+            "mode": "code_tutor",
+            "check": {
+              "step": "`na.rm = TRUE` 只是**这一次计算**里移除缺失，`df$score` 本身不变，NA 还在。",
+              "answer": 0,
+              "choices": [
+                "仍然保留在 `df$score` 中，只是本次均值计算跳过了它们",
+                "被永久删除，`df$score` 变短了",
+                "被替换成 0，所以均值不受影响"
+              ],
+              "misreads": [
+                "把“本次计算跳过”误当成对原向量做了删除或替换",
+                "把计算时的临时移除误当成对数据框的原地修改",
+                "把缺失值当成真实零值，混淆了 NA 与 0"
+              ],
+              "question": "执行 `mean(df$score, na.rm = TRUE)` 之后，`df$score` 里的 NA 会怎样？"
+            },
+            "reply": "`mean()` 默认 `na.rm = FALSE`：只要 `df$score` 里有 NA，结果就是 `NA`，因为 R 不知道缺失值该按多少算。\n\n```r\nmean(df$score)                 # 有NA → NA\nmean(df$score, na.rm = TRUE)   # 本次计算跳过NA\n```\n\n`na.rm = TRUE` 只是**这一次计算**里移除缺失，`df$score` 本身不变，NA 还在。若 `score` 全是 NA，移除后没有有效观测，均值是 `NaN`，不能当 0。\n\n待确认：`score` 的类型、NA 的数量与原因。",
+            "topic": "R中mean()的na.rm参数",
+            "example": null,
+            "summary": null,
+            "exercise": null,
+            "source_ids": [
+              "builtin-r-na",
+              "r4-carp-missing"
+            ],
+            "study_card": null,
+            "primary_domain": "r"
+          },
+          "provenance": "stored_call_result"
+        }
+      ]
+    }
+  ],
+  "retrievals": [
+    {
+      "domain": "r",
+      "method": "lexical",
+      "status": "hit",
+      "documents": [
+        {
+          "id": "builtin-r-na",
+          "body": "R中NA表示缺失；is.na(x)逐元素返回与x等长的逻辑向量。x == NA不是判断缺失的正确方式。mean(x)默认不移除NA；mean(x, na.rm=TRUE)在这次计算中移除缺失值，不修改原向量。全为NA时移除后没有有效观测，不能把所得NaN当成平均值0。",
+          "kind": "concept",
+          "title": "DataPilot 内置教学笔记",
+          "domains": [
+            "r"
+          ],
+          "section": "NA 与逐元素判断",
+          "version": "1.3",
+          "source_id": "builtin-teaching",
+          "content_hash": "203faca5d7c7780a8f1471428f0b98e735938c662037e15143afe0aa99104b11"
+        },
+        {
+          "id": "r4-carp-missing",
+          "body": "源自 The Carpentries 作者的《R for Reproducible Scientific Analysis》。© [The Carpentries](https://carpentries.org/)。\n[固定版教材](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/episodes/06-data-subsetting.Rmd) · [作者](https://github.com/swcarpentry/r-novice-gapminder/blob/83d7f60d5205228a20edeaada0d9c6c128265a70/AUTHORS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。DataPilot 中文选编与自编示例，非官方译本；不表示原作者背书。\n\nis.na(x) 逐位置返回逻辑判断，也识别 NaN；不是返回缺失位置的数字索引（需要时再用 which）。x == NA 不能判断缺失。\n```r\nx <- c(4, NA, 8)\nmean(x, na.rm = TRUE)\n```\nna.rm=TRUE 只在这次计算中移除缺失，不修改 x；本例有效均值可手算为6，未在工具内运行。全为NA时均值移除后是NaN，不能解释为0。原教材“返回所有位置”的描述在本导读明确为逻辑掩码，实际处理方式仍需结合研究问题。",
+          "kind": "pitfall",
+          "title": "DataPilot R 基础学习导读",
+          "domains": [
+            "r"
+          ],
+          "section": "06 Handling special values：NA 与 na.rm",
+          "version": "Carpentries 83d7f60d5205；R4.x 校订 2026-11-14",
+          "source_id": "carpentries-r-novice",
+          "content_hash": "2dff083de595c40e5bf601ea9cd9ee5ef8f1bceb5a45fb6c89444ab2611c0a4e"
+        },
+        {
+          "id": "builtin-missing",
+          "body": "问卷收入有缺失值，能否全部填 0？\n0 是实际数值，缺失表示未知；先区分未填写、不适用与真实零收入，再评估缺失机制及处理对结论的影响。\n",
+          "kind": "example",
+          "title": "DataPilot 内置教学笔记",
+          "domains": [
+            "r",
+            "statistics"
+          ],
+          "section": "清理决策",
+          "version": "1.3",
+          "source_id": "builtin-teaching",
+          "content_hash": "d2cf4eb66ab8ab4dd8dfc9818cea1a59dac392f892b43ced1913ac677d0c7ebb"
+        }
+      ]
+    }
+  ],
+  "observed": {
+    "status": "completed",
+    "provider_calls": 2,
+    "checkpoint_dropped": false,
+    "steps": [],
+    "step_index_before": 0,
+    "cards": [
+      {
+        "step": "`na.rm = TRUE` 只是**这一次计算**里移除缺失，`df$score` 本身不变，NA 还在。",
+        "step_in_steps": null,
+        "frontier_before": 0,
+        "is_frontier": false,
+        "choices": 3,
+        "misreads": 3,
+        "verdict": "passed",
+        "step_index_after": 0
+      }
+    ],
+    "material_kinds": [
+      "check"
+    ],
+    "reply_chars": 295,
+    "rejections": [],
+    "llm_mode": "real"
+  }
+}

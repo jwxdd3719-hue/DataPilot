@@ -1,0 +1,129 @@
+{
+  "r4-carp-assignment": {
+    "upstream_path": "episodes/01-rstudio-intro.Rmd",
+    "revision": "83d7f60d5205228a20edeaada0d9c6c128265a70",
+    "sha256": "d1118308173d4d422df1554390f55ff15bf6ece3a31bc8429e666a66be28666f",
+    "line": 334,
+    "section_marker": "## Variables and assignment",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "r4-carp-types": {
+    "upstream_path": "episodes/04-data-structures-part1.Rmd",
+    "revision": "83d7f60d5205228a20edeaada0d9c6c128265a70",
+    "sha256": "68f5385e0bdb1a2e71e297c1c3ef184a429a5cd7012d817b610ccc0446efc375",
+    "line": 212,
+    "section_marker": "### Vectors and Type Coercion",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "r4-carp-frame": {
+    "upstream_path": "episodes/04-data-structures-part1.Rmd",
+    "revision": "83d7f60d5205228a20edeaada0d9c6c128265a70",
+    "sha256": "68f5385e0bdb1a2e71e297c1c3ef184a429a5cd7012d817b610ccc0446efc375",
+    "line": 752,
+    "section_marker": "## Data frames",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "r4-carp-index": {
+    "upstream_path": "episodes/06-data-subsetting.Rmd",
+    "revision": "83d7f60d5205228a20edeaada0d9c6c128265a70",
+    "sha256": "ea410267c7f71ad4309133486553763b53cb00f95d2934f04fabc8cc0d8e0de3",
+    "line": 109,
+    "section_marker": "## Vector numbering in R starts at 1",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "r4-carp-logical": {
+    "upstream_path": "episodes/06-data-subsetting.Rmd",
+    "revision": "83d7f60d5205228a20edeaada0d9c6c128265a70",
+    "sha256": "ea410267c7f71ad4309133486553763b53cb00f95d2934f04fabc8cc0d8e0de3",
+    "line": 224,
+    "section_marker": "## Subsetting through other logical operations",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "r4-carp-missing": {
+    "upstream_path": "episodes/06-data-subsetting.Rmd",
+    "revision": "83d7f60d5205228a20edeaada0d9c6c128265a70",
+    "sha256": "ea410267c7f71ad4309133486553763b53cb00f95d2934f04fabc8cc0d8e0de3",
+    "line": 450,
+    "section_marker": "## Handling special values",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "r4-carp-vector": {
+    "upstream_path": "episodes/09-vectorization.Rmd",
+    "revision": "83d7f60d5205228a20edeaada0d9c6c128265a70",
+    "sha256": "bfd96b880483ba850e3e8c415242cb7f5f3942e3ea7d7ce14d6b8b071190e318",
+    "line": 305,
+    "section_marker": "## Tip: Operations on vectors of unequal length",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "r4-carp-select": {
+    "upstream_path": "episodes/12-dplyr.Rmd",
+    "revision": "83d7f60d5205228a20edeaada0d9c6c128265a70",
+    "sha256": "278616eb124ff1b004f39bbbe512d1cb2ce3794b8329889f47ebd6841b2cfe77",
+    "line": 82,
+    "section_marker": "## Using select()",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "r4-carp-filter": {
+    "upstream_path": "episodes/12-dplyr.Rmd",
+    "revision": "83d7f60d5205228a20edeaada0d9c6c128265a70",
+    "sha256": "278616eb124ff1b004f39bbbe512d1cb2ce3794b8329889f47ebd6841b2cfe77",
+    "line": 159,
+    "section_marker": "## Using filter()",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "r4-carp-mutate": {
+    "upstream_path": "episodes/12-dplyr.Rmd",
+    "revision": "83d7f60d5205228a20edeaada0d9c6c128265a70",
+    "sha256": "278616eb124ff1b004f39bbbe512d1cb2ce3794b8329889f47ebd6841b2cfe77",
+    "line": 363,
+    "section_marker": "## Using mutate()",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "r4-carp-group": {
+    "upstream_path": "episodes/12-dplyr.Rmd",
+    "revision": "83d7f60d5205228a20edeaada0d9c6c128265a70",
+    "sha256": "278616eb124ff1b004f39bbbe512d1cb2ce3794b8329889f47ebd6841b2cfe77",
+    "line": 208,
+    "section_marker": "## Using group\\_by()",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "r4-carp-summarise": {
+    "upstream_path": "episodes/12-dplyr.Rmd",
+    "revision": "83d7f60d5205228a20edeaada0d9c6c128265a70",
+    "sha256": "278616eb124ff1b004f39bbbe512d1cb2ce3794b8329889f47ebd6841b2cfe77",
+    "line": 231,
+    "section_marker": "## Using summarize()",
+    "hash_format": "UTF-8 text normalized to LF line endings",
+    "editorial_reference": "https://dplyr.tidyverse.org/reference/summarise.html",
+    "editorial_note": "补明每组返回一行时drop_last与单层分组默认解除，2026-11-14官方文档核对"
+  },
+  "r4-carp-pivot": {
+    "upstream_path": "episodes/13-tidyr.Rmd",
+    "revision": "83d7f60d5205228a20edeaada0d9c6c128265a70",
+    "sha256": "8b8142d7d84fc8c3ce87ea920648db872feada5405edf1321af31a2885eac4bc",
+    "line": 107,
+    "section_marker": "## From wide to long format with pivot\\_longer()",
+    "hash_format": "UTF-8 text normalized to LF line endings"
+  },
+  "r4-note-formula": {
+    "authored_by": "DataPilot",
+    "verified_at": "2026-11-14",
+    "references": [
+      "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/formula.html"
+    ]
+  },
+  "r4-note-lm-missing": {
+    "authored_by": "DataPilot",
+    "verified_at": "2026-11-14",
+    "references": [
+      "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html"
+    ]
+  },
+  "r4-note-factor": {
+    "authored_by": "DataPilot",
+    "verified_at": "2026-11-14",
+    "references": [
+      "https://stat.ethz.ch/R-manual/R-devel/library/base/html/factor.html"
+    ]
+  }
+}

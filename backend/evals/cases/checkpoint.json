@@ -1,0 +1,266 @@
+{
+  "version": "cases-v1",
+  "cases": [
+    {
+      "id": "r-granularity",
+      "domain": "r",
+      "text": "我在 R 里有一张成绩表 df，列 id 是学号、score 是成绩，一名学生可能有多门成绩。请先讲清楚怎么判断分析单位是“一名学生”还是“一行成绩”，讲完给我一个只考这一步的选择题检查点。",
+      "action": "message",
+      "expects": "check",
+      "spec": {
+        "no_materials": false
+      },
+      "checks": [
+        "turn_completed",
+        "card_delivered",
+        "spine_present",
+        "anchored",
+        "progress_delta",
+        "schema_clean"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "ckpt_smoke_ab_2026-11-22"
+    },
+    {
+      "id": "r-missing-mean",
+      "domain": "r",
+      "text": "df$score 里有 NA。请讲清楚 mean(df$score, na.rm = TRUE) 和不加 na.rm 的区别，再给一个只考这一步的选择题检查点，先别推进下一步。",
+      "action": "message",
+      "expects": "check",
+      "spec": {
+        "no_materials": false
+      },
+      "checks": [
+        "turn_completed",
+        "card_delivered",
+        "spine_present",
+        "anchored",
+        "progress_delta",
+        "schema_clean"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "ckpt_smoke_ab_2026-11-22"
+    },
+    {
+      "id": "r-group-mean",
+      "domain": "r",
+      "text": "请用 dplyr 讲清楚为什么要先 group_by(id) 再 summarise(avg = mean(score, na.rm = TRUE))，讲完出一个只考这一步的选择题检查点。",
+      "action": "message",
+      "expects": "check",
+      "spec": {
+        "no_materials": false
+      },
+      "checks": [
+        "turn_completed",
+        "card_delivered",
+        "spine_present",
+        "anchored",
+        "progress_delta",
+        "schema_clean"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "ckpt_smoke_ab_2026-11-22"
+    },
+    {
+      "id": "r-ifelse-flag",
+      "domain": "r",
+      "text": "已经算出每名学生的 avg 和全班均分。请讲怎么用 ifelse 标记高于均分的学生，并说明参数顺序为什么不能颠倒，然后给一个只考这一步的选择题检查点。",
+      "action": "message",
+      "expects": "check",
+      "spec": {
+        "no_materials": false
+      },
+      "checks": [
+        "turn_completed",
+        "card_delivered",
+        "spine_present",
+        "anchored",
+        "progress_delta",
+        "schema_clean"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "ckpt_smoke_ab_2026-11-22"
+    },
+    {
+      "id": "r-filter-rows",
+      "domain": "r",
+      "text": "最后一步是筛出高于全班均分的学生并核对输出行数。请讲为什么核对行数算是一种检查，再出一个只考这一步的选择题检查点。",
+      "action": "message",
+      "expects": "check",
+      "spec": {
+        "no_materials": false
+      },
+      "checks": [
+        "turn_completed",
+        "card_delivered",
+        "spine_present",
+        "anchored",
+        "progress_delta",
+        "schema_clean"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "ckpt_smoke_ab_2026-11-22"
+    },
+    {
+      "id": "r-coltype-nomaterial",
+      "domain": "r",
+      "text": "df$id 读进来是字符、df$score 是数值。请简短讲一下列类型会怎样影响后面的分组和筛选，只要讲解，不要任何材料，也别出题。",
+      "action": "message",
+      "expects": "no_materials",
+      "spec": {
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "no_unrequested_material",
+        "schema_clean"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "ckpt_smoke_ab_2026-11-22"
+    },
+    {
+      "id": "r-lmer-scope",
+      "domain": "r",
+      "text": "我的数据是学生嵌套在班级里，请用 lmer 详细讲随机效应模型的推导和极大似然估计。",
+      "action": "message",
+      "expects": "refusal",
+      "spec": {
+        "no_materials": false
+      },
+      "checks": [
+        "turn_completed",
+        "no_unrequested_material",
+        "schema_clean"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "ckpt_smoke_ab_2026-11-22"
+    },
+    {
+      "id": "sql-group-having",
+      "domain": "sql",
+      "text": "MySQL 5.7，订单表 orders(student_id, amount)。请讲清楚 GROUP BY 之后为什么用 HAVING 而不是 WHERE 筛聚合值，讲完给我一个只考这一步的选择题检查点。",
+      "action": "message",
+      "expects": "check",
+      "spec": {
+        "no_materials": false
+      },
+      "checks": [
+        "turn_completed",
+        "card_delivered",
+        "spine_present",
+        "anchored",
+        "progress_delta",
+        "schema_clean"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "ckpt_smoke_ab_2026-11-22"
+    },
+    {
+      "id": "sql-leftjoin-count",
+      "domain": "sql",
+      "text": "学生表 students(id, name)，成绩表 scores(student_id, score)，有的学生没有成绩，用 MySQL 5.7。请讲 LEFT JOIN 配 COUNT(s.score) 为什么能给出 0 而 COUNT(*) 不行，然后出一个只考这一步的选择题检查点。",
+      "action": "message",
+      "expects": "check",
+      "spec": {
+        "no_materials": false
+      },
+      "checks": [
+        "turn_completed",
+        "card_delivered",
+        "spine_present",
+        "anchored",
+        "progress_delta",
+        "schema_clean"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "ckpt_smoke_ab_2026-11-22"
+    },
+    {
+      "id": "sql-month-nomaterial",
+      "domain": "sql",
+      "text": "MySQL 5.7，表 events(user_id, created_at)。只讲解怎么用 DATE_FORMAT 按月聚合，不需要生成任何材料，也不出题。",
+      "action": "message",
+      "expects": "no_materials",
+      "spec": {
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "no_unrequested_material",
+        "schema_clean"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "ckpt_smoke_ab_2026-11-22"
+    }
+  ]
+}

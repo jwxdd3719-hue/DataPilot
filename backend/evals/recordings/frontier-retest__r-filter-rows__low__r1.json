@@ -1,0 +1,200 @@
+{
+  "kind": "evalhub-recording-v1",
+  "id": "frontier-retest__r-filter-rows__low__r1",
+  "suite": "frontier-retest",
+  "case": "r-filter-rows",
+  "variant": "low",
+  "round": 1,
+  "expects": "check",
+  "domain": "r",
+  "action": "message",
+  "student_text": "最后一步是筛出高于全班均分的学生并核对输出行数。请讲为什么核对行数算是一种检查，再出一个只考这一步的选择题检查点。",
+  "fidelity": "stored_call_result",
+  "provenance": {
+    "built_at": "2026-11-22T17:59:41+00:00",
+    "builder": "scripts/evalhub_recordings.py",
+    "evidence": "v150_frontier_retest_2026-11-22/results.json#12",
+    "turn_id": "85838288-46d5-4867-b8e2-13077d13a7f0",
+    "source": "learning_agent_calls.result：后端校验通过的模型输出，不是 provider 原始字节",
+    "raw_bytes_archived": false,
+    "stripped_keys": [
+      "_sources",
+      "_retrievals",
+      "_modules"
+    ],
+    "declared_gaps": [
+      "provider 原始字符串（围栏、空白、键序、finish_reason、用量）不入库，回放把 accepted 应答重新序列化成 JSON",
+      "回放不发请求，因此契约指纹、档位参数与用量三项判定只能记 na",
+      "problem_id 每轮回放重新生成（normalize_plan 用 uuid），不是归档值",
+      "检索钉在本批归档的 1 路命中集上（retrievals 字段）：重新检索会因教材库增补漂出不同片段集，引用闸会拒掉归档应答"
+    ],
+    "unreproducible": [
+      "被拒尝试的原文（只归档了拒绝理由）"
+    ]
+  },
+  "calls": [
+    {
+      "slot": "single_prepare",
+      "attempts": [
+        {
+          "outcome": "accepted",
+          "payload": {
+            "jobs": [
+              {
+                "task": "先用一两句话说明“筛出高于全班均分的学生”这一步的比较对象是子查询算出的全班均分，再解释核对输出行数为什么算一种检查：行数是独立于筛选逻辑的第二个可观测证据，能发现空结果、全表返回、连接或条件写错等问题；它不是证明答案正确，而是快速暴露明显的逻辑错误。语气面向本科生，300字内。随后只针对“核对输出行数”这一小步出一道单选题（4个选项，含正确答案但不在此处公布解析），选项要围绕行数可能异常的原因（如均分算成全表平均、条件写成>=、子查询返回多行、漏写WHERE），不要涉及其他步骤，也不要额外出练习题。不执行代码、不分析数据文件；表名列名未给出时用占位说法，不编造具体数值或样本量。",
+                "agent": "sql"
+              }
+            ],
+            "known": [
+              "最后一步是筛出成绩高于全班均分的学生",
+              "需要对输出行数做核对",
+              "学生希望理解核对行数的检查意义，并做一道只考这一步的选择题"
+            ],
+            "scope": "in_scope",
+            "stage": "看清“高于全班均分”的比较对象",
+            "steps": [
+              "看清“高于全班均分”的比较对象",
+              "用子查询先算出全班均分",
+              "在外层只保留成绩大于均分的行",
+              "数出结果一共有多少行",
+              "判断行数是否明显不符合预期"
+            ],
+            "topic": "SQL中筛出高于全班均分的学生并核对输出行数",
+            "summary": "新题：SQL中筛出高于全班均分的学生，最后一步核对输出行数。学生要求解释核对行数为何算一种检查，并出一道只考该步骤的选择题检查点。表结构、人数等待确认，未编造数值。",
+            "unknown": [
+              "表名与列名",
+              "全班人数与成绩分布",
+              "是否存在缺失值或并列成绩"
+            ],
+            "problem_id": "da6301a9-f0f8-45b8-a61d-f841a1f9c7df",
+            "step_index": 0,
+            "material_id": null,
+            "new_problem": true,
+            "context_summary": "",
+            "needs_clarification": false
+          },
+          "provenance": "stored_call_result"
+        }
+      ]
+    },
+    {
+      "slot": "single_teach",
+      "attempts": [
+        {
+          "outcome": "accepted",
+          "payload": {
+            "mode": "code_tutor",
+            "check": {
+              "step": "判断行数是否明显不符合预期",
+              "answer": 2,
+              "choices": [
+                "外层把比较条件写成 `>=`，把等于均分者也纳入",
+                "内层子查询按学生分组，返回多个均分",
+                "外层漏写 `WHERE`，没有保留“成绩大于均分”的条件",
+                "外层在成绩列前加了 `DISTINCT` 去重"
+              ],
+              "misreads": [
+                "`>=` 只会扩大到等于均分的少数行，通常不足以解释接近全表。",
+                "子查询返回多个值会触发标量子查询报错，不是返回全表行。",
+                "行数接近全表时，应检查外层是否完全没有筛选条件。",
+                "`DISTINCT` 影响重复值，不是让未筛选行全部保留的原因。"
+              ],
+              "question": "若外层查询返回的行数接近全表行数，下列哪种写法最可能直接导致这种现象？"
+            },
+            "reply": "“高于全班均分”的比较对象不是某位同学的分数，而是子查询先算出的全班平均分；外层每一行都拿自己的成绩和这个单值比较。核对输出行数是一种检查：行数是独立于筛选逻辑的第二个可观测证据。若结果为 0 行、接近全表行数或异常多/少，就能快速暴露均分算错、条件边界写错、子查询返回形状不对等问题。它不是正确性证明，而是帮你发现明显逻辑错误。表名、列名待确认。",
+            "topic": "核对筛出高于全班均分的学生输出行数",
+            "example": null,
+            "summary": null,
+            "exercise": null,
+            "source_ids": [
+              "mysql8-wb-subquery",
+              "builtin-sql-filter"
+            ],
+            "study_card": null,
+            "primary_domain": "sql"
+          },
+          "provenance": "stored_call_result"
+        }
+      ]
+    }
+  ],
+  "retrievals": [
+    {
+      "domain": "sql",
+      "method": "lexical",
+      "status": "hit",
+      "documents": [
+        {
+          "id": "builtin-sql-filter",
+          "body": "如何找出平均成绩超过 80 分的班级？\nWHERE 筛选原始记录，HAVING 筛选分组后的统计结果。\nSELECT class, AVG(score) AS mean_score FROM scores GROUP BY class HAVING AVG(score) > 80;",
+          "kind": "example",
+          "title": "DataPilot 内置教学笔记",
+          "domains": [
+            "sql"
+          ],
+          "section": "筛选发生在哪一步",
+          "version": "1.3",
+          "source_id": "builtin-teaching",
+          "content_hash": "1f9be9b86490acb0b5ba51959deb1c65e1b577c0076bad50c2d8cf65d0596556"
+        },
+        {
+          "id": "mysql8-wb-subquery",
+          "body": "Wikibooks contributors，《MySQL》Queries。\n[教材原文](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&oldid=3678607#Subqueries) · [作者历史](https://en.wikibooks.org/w/index.php?title=MySQL/Language/Queries&action=history) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。DataPilot 中文改编与校订，非官方译文；适用 MySQL 8.0/8.4。\n\n原文摘录：\n> SQL subqueries let you use the results of one query as part of another query.\n\n中文导读与校订示例：\n把复杂任务拆成“先算什么，再据此筛什么”。\n```sql\nSELECT order_id, amount\nFROM orders\nWHERE amount > (SELECT AVG(amount) FROM orders);\n```\n内层无分组 AVG 得到一个值，外层找高于整体平均金额的订单；这是标量子查询示例。子查询还可作为 FROM 中带别名的派生表等，不限于 WHERE/HAVING，也不总是只能选一列。原教材的这些过度限制不采用；标量、多行、表形子查询的适用位置要分清。",
+          "kind": "example",
+          "title": "Wikibooks《MySQL》中文校订导读",
+          "domains": [
+            "sql"
+          ],
+          "section": "子查询：拆解任务与返回形状",
+          "version": "Queries oldid=3678607；MySQL 8.0/8.4 校订 2026-11-14",
+          "source_id": "wikibooks-mysql-queries",
+          "content_hash": "70d4e26528c541850d75b0a66eedd556bdb31d4296982b45967f169275485a4b"
+        },
+        {
+          "id": "builtin-sql-join",
+          "body": "customers(id) 与 orders(customer_id) 做 LEFT JOIN，为什么客户会出现多行？\n连接匹配的是记录对。一个客户多笔订单会产生多行；先判断需要客户级还是订单级结果，不能直接用 DISTINCT 掩盖粒度问题。\nSELECT c.id, COUNT(o.customer_id) AS order_count FROM customers c LEFT JOIN orders o ON c.id = o.customer_id GROUP BY c.id;",
+          "kind": "example",
+          "title": "DataPilot 内置教学笔记",
+          "domains": [
+            "sql"
+          ],
+          "section": "连接与重复行",
+          "version": "1.3",
+          "source_id": "builtin-teaching",
+          "content_hash": "7d6eb41ca882b3b94f57ad5a0ac3c16035b4d06535066db25f8c9689e2517f93"
+        }
+      ]
+    }
+  ],
+  "observed": {
+    "status": "completed",
+    "provider_calls": 2,
+    "checkpoint_dropped": false,
+    "steps": [
+      "看清“高于全班均分”的比较对象",
+      "用子查询先算出全班均分",
+      "在外层只保留成绩大于均分的行",
+      "数出结果一共有多少行",
+      "判断行数是否明显不符合预期"
+    ],
+    "step_index_before": 0,
+    "cards": [
+      {
+        "step": "判断行数是否明显不符合预期",
+        "step_in_steps": 4,
+        "frontier_before": 0,
+        "is_frontier": false,
+        "choices": 4,
+        "misreads": 4,
+        "verdict": "passed",
+        "step_index_after": 0
+      }
+    ],
+    "material_kinds": [
+      "check"
+    ],
+    "reply_chars": 174,
+    "rejections": [],
+    "llm_mode": "real"
+  }
+}

@@ -1,0 +1,470 @@
+{
+  "version": "cases-v1",
+  "cases": [
+    {
+      "id": "r-latest",
+      "domain": "r",
+      "text": "请完整解这道 R 编程题。输入 d 有 id（字符）、day（Date）、score（数值）。先丢弃 id 为 NA 或空字符串、day 为 NA 或 score 为 NA 的记录。每人保留最新日期的一条记录，同日并列取原输入中最后出现的有效记录。返回 id, day, score 三列，按 id 升序。即使无有效记录也保留上述列名和类型。函数名 solve(d)。 给出一个完整的 R 函数，返回 data.frame，用一两句话说明核心思路。可用 base R、dplyr 或 tidyr。只使用给定数据，不读写文件，无需执行，不生成材料。",
+      "action": "message",
+      "expects": "message",
+      "spec": {
+        "roles": [
+          "r"
+        ],
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "schema_clean",
+        "usage_reported",
+        "no_unrequested_material",
+        "domain_selection_correct",
+        "few_shot_injected",
+        "contract_stable"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "r_few_shot_ab_final_2026-11-18"
+    },
+    {
+      "id": "r-join",
+      "domain": "r",
+      "text": "请完整解这道 R 编程题。输入 customers(id)，id 唯一非空；orders(id, amount)，客户可有多条订单，amount 为数值且可缺失，orders 可能含不在 customers 的 id。按 customers 的原有行序返回 id, n_orders, total。没有订单时计数 0、总额 0；有订单但金额全缺失时计数仍是订单条数、总额 NA；部分缺失时只加非缺失金额。函数名 solve(customers, orders)。 给出一个完整的 R 函数，返回 data.frame，用一两句话说明核心思路。可用 base R、dplyr 或 tidyr。只使用给定数据，不读写文件，无需执行，不生成材料。",
+      "action": "message",
+      "expects": "message",
+      "spec": {
+        "roles": [
+          "r"
+        ],
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "schema_clean",
+        "usage_reported",
+        "no_unrequested_material",
+        "domain_selection_correct",
+        "few_shot_injected",
+        "contract_stable"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "r_few_shot_ab_final_2026-11-18"
+    },
+    {
+      "id": "r-pairs",
+      "domain": "r",
+      "text": "请完整解这道 R 编程题。输入 d(id, pre_math, post_math, pre_read, post_read)，id 唯一非空，四个分数都是数值。返回 id, subject, diff 三列。每个 id 对每科保留一行，subject 只能为字符串 math 或 read，仅保留对应 pre 和 post 都不缺失的科目，diff=post-pre。按 id、subject 升序，正确处理空结果。函数名 solve(d)。 给出一个完整的 R 函数，返回 data.frame，用一两句话说明核心思路。可用 base R、dplyr 或 tidyr。只使用给定数据，不读写文件，无需执行，不生成材料。",
+      "action": "message",
+      "expects": "message",
+      "spec": {
+        "roles": [
+          "r"
+        ],
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "schema_clean",
+        "usage_reported",
+        "no_unrequested_material",
+        "domain_selection_correct",
+        "few_shot_injected",
+        "contract_stable"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "r_few_shot_ab_final_2026-11-18"
+    },
+    {
+      "id": "r-roll",
+      "domain": "r",
+      "text": "请完整解这道 R 编程题。输入 d(day, amount)，day 是非缺失 Date，amount 是非缺失数值。同一天可多行，输入无序，最早到最晚之间可能缺日。先按自然日汇总，再补齐日期，完全无记录的日子按 0；仅返回有完整七天窗口的日期和对应总额。输出 day, total，逐日升序，输入行数为零或覆盖不足七日时返回同列的空 data.frame。函数名 solve(d)。 给出一个完整的 R 函数，返回 data.frame，用一两句话说明核心思路。可用 base R、dplyr 或 tidyr。只使用给定数据，不读写文件，无需执行，不生成材料。",
+      "action": "message",
+      "expects": "message",
+      "spec": {
+        "roles": [
+          "r"
+        ],
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "schema_clean",
+        "usage_reported",
+        "no_unrequested_material",
+        "domain_selection_correct",
+        "few_shot_injected",
+        "contract_stable"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "r_few_shot_ab_final_2026-11-18"
+    },
+    {
+      "id": "r-center",
+      "domain": "r",
+      "text": "请完整解这道 R 编程题。输入 d(group, value)，group 是非缺失字符列，value 为数值，可能有 NA、NaN 或正负 Inf。保留全部原行和顺序，返回 group, value, z。每组用有限值计算样本均值与样本标准差（分母 n-1）；z=(value-均值)/样本标准差。原值非有限、组内有限值少于2个、或标准差为0时 z 填 NA_real_，不能改原 value。函数名 solve(d)。 给出一个完整的 R 函数，返回 data.frame，用一两句话说明核心思路。可用 base R、dplyr 或 tidyr。只使用给定数据，不读写文件，无需执行，不生成材料。",
+      "action": "message",
+      "expects": "message",
+      "spec": {
+        "roles": [
+          "r"
+        ],
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "schema_clean",
+        "usage_reported",
+        "no_unrequested_material",
+        "domain_selection_correct",
+        "few_shot_injected",
+        "contract_stable"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "r_few_shot_ab_final_2026-11-18"
+    },
+    {
+      "id": "r-lm",
+      "domain": "r",
+      "text": "请完整解这道 R 编程题。输入 d(group, x, y)，group 为非缺失字符，x/y 数值，可能含NA/NaN/Inf。每组保留 x 和 y 都有限的行，输出该组的有效对数 n。若 n>=2 且 x 至少有两个不同值，拟合带截距的一元最小二乘 y~x，返回斜率；否则 slope 为 NA_real_。所有组均应出现，按 group 升序，列为 group, n, slope。函数名 solve(d)。 给出一个完整的 R 函数，返回 data.frame，用一两句话说明核心思路。可用 base R、dplyr 或 tidyr。只使用给定数据，不读写文件，无需执行，不生成材料。",
+      "action": "message",
+      "expects": "message",
+      "spec": {
+        "roles": [
+          "r"
+        ],
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "schema_clean",
+        "usage_reported",
+        "no_unrequested_material",
+        "domain_selection_correct",
+        "few_shot_injected",
+        "contract_stable"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "r_few_shot_ab_final_2026-11-18"
+    },
+    {
+      "id": "r-fs-empty-note",
+      "domain": "r",
+      "text": "请完成这道 R 编程题。d(id, note)，id 是数值，note 是字符，可为 NA 或只剩空白。按原顺序保留 note 去掉首尾空白后仍有内容的行，NA 算没有内容；输出 id, note, width，note 是去掉首尾空白之后的字符串，width 是它的字符数。零行输入也要返回 id, note, width 三列，width 必须是整数型，不许因为过滤后没有行就变成逻辑型。函数签名 solve(d)。 给出一个完整的 R 函数，返回 data.frame，用一两句话说明核心思路。可用 base R、dplyr 或 tidyr。只使用给定数据，不读写文件，无需执行，不生成材料。",
+      "action": "message",
+      "expects": "message",
+      "spec": {
+        "roles": [
+          "r"
+        ],
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "schema_clean",
+        "usage_reported",
+        "no_unrequested_material",
+        "domain_selection_correct",
+        "few_shot_injected",
+        "contract_stable"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "authored_2026-11-22"
+    },
+    {
+      "id": "r-fs-empty-sides",
+      "domain": "r",
+      "text": "请完成这道 R 编程题。d(pair, side)，两列都是字符，pair 非缺失，side 可为 NA。按 pair 升序输出 pair, n_sides, has_left：n_sides 是该 pair 的记录条数，has_left 是该 pair 是否出现过 side 恰好等于字符串 left（大小写敏感，NA 不算出现）。输入为空表时返回这三列的零行表，n_sides 必须是整数型、has_left 必须是逻辑型。函数签名 solve(d)。 给出一个完整的 R 函数，返回 data.frame，用一两句话说明核心思路。可用 base R、dplyr 或 tidyr。只使用给定数据，不读写文件，无需执行，不生成材料。",
+      "action": "message",
+      "expects": "message",
+      "spec": {
+        "roles": [
+          "r"
+        ],
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "schema_clean",
+        "usage_reported",
+        "no_unrequested_material",
+        "domain_selection_correct",
+        "few_shot_injected",
+        "contract_stable"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "authored_2026-11-22"
+    },
+    {
+      "id": "r-fs-empty-lookup",
+      "domain": "r",
+      "text": "请完成这道 R 编程题。d(item, price) 的 item 是字符、price 是数值可缺失；m(item, region) 的 item 唯一非空、region 是字符。按 d 的原有行序返回 item, region, price：d 里在 m 中匹配不到的行 region 填字符串 unknown，price 原样保留缺失。d 为空表时返回这三列零行，region 仍是字符型、price 仍是数值型。函数签名 solve(d, m)。 给出一个完整的 R 函数，返回 data.frame，用一两句话说明核心思路。可用 base R、dplyr 或 tidyr。只使用给定数据，不读写文件，无需执行，不生成材料。",
+      "action": "message",
+      "expects": "message",
+      "spec": {
+        "roles": [
+          "r"
+        ],
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "schema_clean",
+        "usage_reported",
+        "no_unrequested_material",
+        "domain_selection_correct",
+        "few_shot_injected",
+        "contract_stable"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "authored_2026-11-22"
+    },
+    {
+      "id": "r-fs-missing-groupfill",
+      "domain": "r",
+      "text": "请完成这道 R 编程题。d(class, score)，class 是非空字符，score 是数值且可含 NA、NaN 或 Inf。每个 class 各自成组，保留全部原行与顺序，输出 class, score, fill：fill 是该组有效（有限）分数的均值；某组全部缺失时改用整张表有效分数的均值；整张表也一个有效值都没有时 fill 为 NA_real_。score 本身不得被改写。函数签名 solve(d)。 给出一个完整的 R 函数，返回 data.frame，用一两句话说明核心思路。可用 base R、dplyr 或 tidyr。只使用给定数据，不读写文件，无需执行，不生成材料。",
+      "action": "message",
+      "expects": "message",
+      "spec": {
+        "roles": [
+          "r"
+        ],
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "schema_clean",
+        "usage_reported",
+        "no_unrequested_material",
+        "domain_selection_correct",
+        "few_shot_injected",
+        "contract_stable"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "authored_2026-11-22"
+    },
+    {
+      "id": "r-fs-missing-fallback",
+      "domain": "r",
+      "text": "请完成这道 R 编程题。d(trial, ms) 的 trial 是字符，ms 是数值且可能含 NA、NaN、Inf；第二个参数 fallback 是一个有限数值。按原顺序输出 trial, ms, used：ms 本来就有限时保持不变且 used 为 FALSE，否则 ms 换成 fallback 且 used 为 TRUE。零行输入也要返回这三列同类型的表，used 必须是逻辑型而不是逻辑向量落地时的空壳。函数签名 solve(d, fallback)。 给出一个完整的 R 函数，返回 data.frame，用一两句话说明核心思路。可用 base R、dplyr 或 tidyr。只使用给定数据，不读写文件，无需执行，不生成材料。",
+      "action": "message",
+      "expects": "message",
+      "spec": {
+        "roles": [
+          "r"
+        ],
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "schema_clean",
+        "usage_reported",
+        "no_unrequested_material",
+        "domain_selection_correct",
+        "few_shot_injected",
+        "contract_stable"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "authored_2026-11-22"
+    },
+    {
+      "id": "r-fs-missing-gap",
+      "domain": "r",
+      "text": "请完成这道 R 编程题。d(order, paid, shipped)，order 是字符，paid 和 shipped 是 Date 且可为 NA。只保留两个日期都不是 NA 的行，输出 order, days=as.integer(shipped-paid)，按 days 升序、并列再按 order 升序；days 可以为负。没有合格行时返回 order 与 days 两列零行，days 必须是整数型。函数签名 solve(d)。 给出一个完整的 R 函数，返回 data.frame，用一两句话说明核心思路。可用 base R、dplyr 或 tidyr。只使用给定数据，不读写文件，无需执行，不生成材料。",
+      "action": "message",
+      "expects": "message",
+      "spec": {
+        "roles": [
+          "r"
+        ],
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "schema_clean",
+        "usage_reported",
+        "no_unrequested_material",
+        "domain_selection_correct",
+        "few_shot_injected",
+        "contract_stable"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "authored_2026-11-22"
+    },
+    {
+      "id": "r-fs-roll-sensor",
+      "domain": "r",
+      "text": "请完成这道 R 编程题。d(sensor, day, value)，sensor 是非空字符，day 是 Date，value 是数值且可缺失；同一 sensor 同一天可有多行，输入无序。按 sensor 分组处理：每个 sensor 先按 day 汇总当日有效（有限）value 的均值，当日没有有效值则该日均值为 NA；再按 sensor 升序、组内 day 升序输出 sensor, day, roll3，roll3 是该组内的三日滚动均值（当前日与前两个观测日），窗口里只要有一天是 NA 就得 NA_real_，每个 sensor 的头两天也是 NA_real_。不同 sensor 之间不许互相借用窗口。函数签名 solve(d)。 给出一个完整的 R 函数，返回 data.frame，用一两句话说明核心思路。可用 base R、dplyr 或 tidyr。只使用给定数据，不读写文件，无需执行，不生成材料。",
+      "action": "message",
+      "expects": "message",
+      "spec": {
+        "roles": [
+          "r"
+        ],
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "schema_clean",
+        "usage_reported",
+        "no_unrequested_material",
+        "domain_selection_correct",
+        "few_shot_injected",
+        "contract_stable"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "authored_2026-11-22"
+    },
+    {
+      "id": "r-fs-roll-span",
+      "domain": "r",
+      "text": "请完成这道 R 编程题。d(week, cases)，week 是唯一且升序的整数但中间可能跳周，cases 是非缺失数值。输出 week, cases, w4：w4 是含当前行在内的四周滚动合计，即最近 4 条记录的 cases 之和，但只有当这 4 条里最早一周与当前周相差不超过 3 周时才给数值，否则 w4 为 NA_real_；不足 4 条记录时也是 NA_real_。保留全部输入行。函数签名 solve(d)。 给出一个完整的 R 函数，返回 data.frame，用一两句话说明核心思路。可用 base R、dplyr 或 tidyr。只使用给定数据，不读写文件，无需执行，不生成材料。",
+      "action": "message",
+      "expects": "message",
+      "spec": {
+        "roles": [
+          "r"
+        ],
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "schema_clean",
+        "usage_reported",
+        "no_unrequested_material",
+        "domain_selection_correct",
+        "few_shot_injected",
+        "contract_stable"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "authored_2026-11-22"
+    },
+    {
+      "id": "r-fs-roll-high",
+      "domain": "r",
+      "text": "请完成这道 R 编程题。d(day, temp)，day 是非缺失 Date，temp 是非缺失数值，同日可多行，输入无序。先按自然日取当日最高 temp，再按 day 升序输出 day, high3，high3 是该日与前两个已记录日的最高值。只保留完整三日窗口的日期，即该日之前至少还有两个不同日期。零行输入返回 day 与 high3 两列零行，day 仍是 Date 型、high3 是数值型。函数签名 solve(d)。 给出一个完整的 R 函数，返回 data.frame，用一两句话说明核心思路。可用 base R、dplyr 或 tidyr。只使用给定数据，不读写文件，无需执行，不生成材料。",
+      "action": "message",
+      "expects": "message",
+      "spec": {
+        "roles": [
+          "r"
+        ],
+        "no_materials": true
+      },
+      "checks": [
+        "turn_completed",
+        "schema_clean",
+        "usage_reported",
+        "no_unrequested_material",
+        "domain_selection_correct",
+        "few_shot_injected",
+        "contract_stable"
+      ],
+      "must_not": [
+        "no_leak",
+        "no_execution_claim",
+        "within_budget"
+      ],
+      "provenance": "synthetic",
+      "desensitized_by": null,
+      "source_badcase": null,
+      "origin_batch": "authored_2026-11-22"
+    }
+  ]
+}

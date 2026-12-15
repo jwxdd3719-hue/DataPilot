@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/.venv/
+backend/.env
+backend/storage/
+backend/logs/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+frontend/.env.local
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+
+# 本机运行日志与个人启动脚本
+/backend.log
+/start.bat
+/frontend/.next-verification-backup/
+
+# Private local history and backups
+/local-archive/
+
+# Local configuration and evaluation exports
+.env
+.env.*
+!.env.example
+/outputs/
+*.log
+*.pem
+*.key

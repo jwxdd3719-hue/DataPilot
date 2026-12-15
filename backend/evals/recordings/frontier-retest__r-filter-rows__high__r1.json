@@ -1,0 +1,171 @@
+{
+  "kind": "evalhub-recording-v1",
+  "id": "frontier-retest__r-filter-rows__high__r1",
+  "suite": "frontier-retest",
+  "case": "r-filter-rows",
+  "variant": "high",
+  "round": 1,
+  "expects": "check",
+  "domain": "r",
+  "action": "message",
+  "student_text": "最后一步是筛出高于全班均分的学生并核对输出行数。请讲为什么核对行数算是一种检查，再出一个只考这一步的选择题检查点。",
+  "fidelity": "stored_call_result",
+  "provenance": {
+    "built_at": "2026-11-22T17:59:41+00:00",
+    "builder": "scripts/evalhub_recordings.py",
+    "evidence": "v150_frontier_retest_2026-11-22/results.json#13",
+    "turn_id": "3f84ea4e-e48b-4e36-9128-c4e2b35bb8ea",
+    "source": "learning_agent_calls.result：后端校验通过的模型输出，不是 provider 原始字节",
+    "raw_bytes_archived": false,
+    "stripped_keys": [
+      "_sources",
+      "_retrievals",
+      "_modules"
+    ],
+    "declared_gaps": [
+      "provider 原始字符串（围栏、空白、键序、finish_reason、用量）不入库，回放把 accepted 应答重新序列化成 JSON",
+      "回放不发请求，因此契约指纹、档位参数与用量三项判定只能记 na",
+      "problem_id 每轮回放重新生成（normalize_plan 用 uuid），不是归档值",
+      "检索钉在本批归档的 1 路命中集上（retrievals 字段）：重新检索会因教材库增补漂出不同片段集，引用闸会拒掉归档应答"
+    ],
+    "unreproducible": [
+      "被拒尝试的原文（只归档了拒绝理由）"
+    ]
+  },
+  "calls": [
+    {
+      "slot": "single_prepare",
+      "attempts": [
+        {
+          "outcome": "accepted",
+          "payload": {
+            "jobs": [
+              {
+                "task": "围绕“筛出高于全班均分的学生并核对输出行数”讲解：为什么核对行数是一种结果检查，以及它能发现哪些常见问题；随后只出一道考查该步骤用途的单选题，包含题干和选项但不公布答案。控制在1000字符内，不扩展其他SQL知识。",
+                "agent": "sql"
+              }
+            ],
+            "known": [
+              "最后一步是筛出高于全班均分的学生并核对输出行数",
+              "学生希望解释核对行数为何算一种检查",
+              "学生希望得到一道只考这一步的选择题检查点"
+            ],
+            "scope": "in_scope",
+            "stage": "识别筛选条件与班级均分",
+            "steps": [
+              "识别筛选条件与班级均分",
+              "思考行数能反映哪些错误",
+              "区分行数核对与分数核对",
+              "完成一道单步选择题"
+            ],
+            "topic": "SQL筛选高于全班均分后的行数核对",
+            "summary": "新问题：SQL中筛出高于全班均分的学生，并核对输出行数作为检查；学生要求解释行数核对的意义，并提供一道仅针对该步骤的选择题。尚无表结构、人数和具体数值信息。",
+            "unknown": [
+              "数据表名和分数字段名",
+              "班级总人数与均分具体数值",
+              "选择题的难度或选项数量偏好"
+            ],
+            "problem_id": "e67f57a8-e593-459c-9edc-d822c216a733",
+            "step_index": 0,
+            "material_id": null,
+            "new_problem": true,
+            "context_summary": "",
+            "needs_clarification": false
+          },
+          "provenance": "stored_call_result"
+        }
+      ]
+    },
+    {
+      "slot": "single_teach",
+      "attempts": [
+        {
+          "outcome": "accepted",
+          "payload": {
+            "mode": "code_tutor",
+            "check": {
+              "step": "思考行数能反映哪些错误",
+              "answer": 0,
+              "choices": [
+                "筛选条件没有真正作用到行上（如漏写 `WHERE`、条件恒为真）",
+                "全班每个人的分数都严格高于均分",
+                "均分 m 被算得偏低了",
+                "`SELECT` 里给分数起的别名写错了"
+              ],
+              "misreads": [
+                "均分是组内平均，正常不可能人人都高于它；行数等于总人数，说明筛选条件没有真正作用到行上。",
+                "把数学上不可能的情况当成解释：若每人都高于均分，均分就会低于每人的分数，自相矛盾。",
+                "均分偏低只会让结果变多，但仍不可能让所有行都高于均分，因此解释不了恰好 n 行。",
+                "别名只影响列标题，不改变参与比较的行，无法解释行数与总人数相同。"
+              ],
+              "question": "某查询要“筛出高于全班均分的学生”，返回的行数恰好等于全班总人数 n。按上面的思路，最该先怀疑什么？"
+            },
+            "reply": "行数核对是最便宜的一次“结果体检”：它不判断每行对不对，但能暴露整体形状出错。\n\n先给出预期范围。若全班有 n 人、全班均分为 m，那么高于 m 的人数应满足 `1 ≤ 行数 ≤ n-1`；所有人分数相同时为 0。\n\n行数异常常指向这些问题：\n- 行数 = n：筛选没生效（`WHERE` 漏写，或条件恒为真）；\n- 行数 = 0：比较方向写反成 `<`、`NULL` 分数被 `WHERE` 排除，或子查询中的均分算错；\n- 行数远超预期：多表连接让行重复。\n\n另外要记住：`WHERE` 筛原始行，`HAVING` 筛分组后的统计结果；把“高于均分”写进 `WHERE` 是常见错法。行数核对只保证“数量形状”合理，分数是否算对还得另行核对。",
+            "topic": "用行数核对检查筛选结果",
+            "example": null,
+            "summary": null,
+            "exercise": null,
+            "source_ids": [
+              "builtin-sql-filter"
+            ],
+            "study_card": null,
+            "primary_domain": "sql"
+          },
+          "provenance": "stored_call_result"
+        }
+      ]
+    }
+  ],
+  "retrievals": [
+    {
+      "domain": "sql",
+      "method": "lexical",
+      "status": "hit",
+      "documents": [
+        {
+          "id": "builtin-sql-filter",
+          "body": "如何找出平均成绩超过 80 分的班级？\nWHERE 筛选原始记录，HAVING 筛选分组后的统计结果。\nSELECT class, AVG(score) AS mean_score FROM scores GROUP BY class HAVING AVG(score) > 80;",
+          "kind": "example",
+          "title": "DataPilot 内置教学笔记",
+          "domains": [
+            "sql"
+          ],
+          "section": "筛选发生在哪一步",
+          "version": "1.3",
+          "source_id": "builtin-teaching",
+          "content_hash": "1f9be9b86490acb0b5ba51959deb1c65e1b577c0076bad50c2d8cf65d0596556"
+        }
+      ]
+    }
+  ],
+  "observed": {
+    "status": "completed",
+    "provider_calls": 2,
+    "checkpoint_dropped": false,
+    "steps": [
+      "识别筛选条件与班级均分",
+      "思考行数能反映哪些错误",
+      "区分行数核对与分数核对",
+      "完成一道单步选择题"
+    ],
+    "step_index_before": 0,
+    "cards": [
+      {
+        "step": "思考行数能反映哪些错误",
+        "step_in_steps": 1,
+        "frontier_before": 0,
+        "is_frontier": false,
+        "choices": 4,
+        "misreads": 4,
+        "verdict": "passed",
+        "step_index_after": 0
+      }
+    ],
+    "material_kinds": [
+      "check"
+    ],
+    "reply_chars": 323,
+    "rejections": [],
+    "llm_mode": "real"
+  }
+}

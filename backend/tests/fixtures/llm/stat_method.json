@@ -1,0 +1,21 @@
+{
+  "response": {
+    "method": "单因素方差分析",
+    "why": "1 个 4 水平分组变量 + 1 个连续因变量，比较组间均值",
+    "applicability": [
+      "观测独立",
+      "各组残差近似正态",
+      "方差齐性"
+    ],
+    "diagnostics": [
+      "Shapiro-Wilk 残差正态性检验",
+      "Levene 方差齐性检验"
+    ],
+    "fallback": "若正态性不满足，改用 Kruskal-Wallis 检验",
+    "expected_outputs": [
+      "描述统计表",
+      "ANOVA 结果",
+      "箱线图"
+    ]
+  }
+}

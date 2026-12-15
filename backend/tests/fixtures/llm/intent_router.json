@@ -1,0 +1,11 @@
+{
+  "response": {
+    "task_type": "data_analysis",
+    "selected_tools": [
+      "sql",
+      "statistics",
+      "r"
+    ],
+    "tool_selection_reason": "需要按地区聚合销售额（SQL），再检验组间均值差异（统计+R）"
+  }
+}

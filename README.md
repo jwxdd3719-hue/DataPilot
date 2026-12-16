@@ -11,8 +11,6 @@
   <a href="https://github.com/jwxdd3719-hue/DataPilot/issues">反馈问题</a>
 </p>
 
-**「门店改版后，销售额提高了吗？」** 写出检验代码之前，先要弄清楚一件事。改版前后记录的是同一批门店，还是两批不同的门店？
-
 DataPilot 是面向数据分析初学者的 AI 助教。你可以带着一道题、一段代码或一张报错截图开始。它会结合你已经说过的条件解释方法，接着帮你读懂代码。学完后，换一道题试试，再根据练习记录决定下一次复习什么。
 
 [![DataPilot 对话演示，从配对设计追问到 R 实现](demo/preview.png)](https://jwxdd3719-hue.github.io/DataPilot/)

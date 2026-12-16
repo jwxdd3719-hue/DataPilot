@@ -13,7 +13,7 @@
 
 DataPilot 是面向数据分析初学者的 AI 助教。你可以带着一道题、一段代码或一张报错截图开始。它会结合你已经说过的条件解释方法，接着帮你读懂代码。学完后，换一道题试试，再根据练习记录决定下一次复习什么。
 
-[![DataPilot 对话演示，从配对设计追问到 R 实现](demo/preview.png)](https://jwxdd3719-hue.github.io/DataPilot/)
+[![DataPilot 在线演示，判断 LEFT JOIN 后的行数](demo/preview.png)](https://jwxdd3719-hue.github.io/DataPilot/)
 
 ## 如何学习
 
@@ -52,6 +52,8 @@ t.test(d$after, d$before, paired = TRUE)
 | 回答方式 | 默认匹配示例场景并检索静态教学笔记 | 结合题目、会话历史和本地教学笔记生成讲解 |
 | 学习记录 | 刷新页面后清空 | 按账号保存会话、练习和学习画像 |
 
+在线演示打开后可直接回答 LEFT JOIN 小题，点「学习画像」切换到 R 缺失值或 p 值练习。页面区分独立答对、提示后答对和答错，跳过不计分。练习与诊断由浏览器规则处理，记录仅在当前页面的对话间共享，刷新即清空。
+
 在线演示还可在右上角启用 [WebLLM](https://github.com/mlc-ai/web-llm) 自由问答，无需 API Key。浏览器需支持 WebGPU，首次使用需下载约 1 GB 的模型文件。
 
 本地应用的默认教学模式可以阅读和解释代码，不执行 SQL 或 R，也不接收 CSV、Excel 或 PDF 文件。你可以展开回答中的参考资料核对引用，并在自己的环境中验证代码。
@@ -80,7 +82,7 @@ t.test(d$after, d$before, paired = TRUE)
 
 ### 当前实现
 
-本地后端默认使用 `single` 入口。[问答 Agent](backend/app/agents/single.py) 在准备阶段选择专业模块，讲解前按需调用[学情诊断子 Agent](backend/app/agents/prober.py)。原有 `multi` 专业分工模式和在线演示保持原流程。
+本地后端默认使用 `single` 入口。[问答 Agent](backend/app/agents/single.py) 在准备阶段选择专业模块，讲解前按需调用[学情诊断子 Agent](backend/app/agents/prober.py)。原有 `multi` 专业分工模式保持原流程，在线演示使用[浏览器诊断规则](demo/diagnosis.js)。
 
 | 触发条件 | 处理方式 |
 | --- | --- |

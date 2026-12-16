@@ -55,6 +55,40 @@ dialog::backdrop{background:#14224666}
 dialog h2{margin:0;font-size:19px}
 #status{color:#5146b6;font-size:13px;overflow-wrap:anywhere}
 #menu{display:none}
+#profile{font-size:13px;color:#4338ca;background:#f1efff;white-space:nowrap}
+#mode{margin-left:0}
+header strong{margin-right:auto}
+#skills{width:440px}
+#skills section{border-top:1px solid var(--line);padding:14px 0}
+#skills section button{display:block;width:100%;padding:0;color:#4338ca;font-weight:600}
+#skills section small{display:block;margin-top:5px}
+.choices{display:grid;gap:7px;margin:14px 0;max-width:590px}
+.choices button{border:1px solid #dcdff5;background:#fafaff;padding:9px 14px;line-height:1.5}
+.choices button:hover{border-color:#8a82e8;background:#f1efff}
+.choices b{color:var(--accent);margin-right:12px}
+.dataset{display:flex;gap:16px;align-items:start;margin:16px 0}
+.dataset table{border:1px solid var(--line);border-radius:10px;border-spacing:0;overflow:hidden;flex:1;max-width:287px;font-size:13px}
+.dataset caption{text-align:left;color:#54627e;margin-bottom:5px}
+.dataset th,.dataset td{padding:3px 12px;text-align:left;font-variant-numeric:tabular-nums}
+.dataset th{background:#f5f7fc;font-weight:550}
+.dataset td{border-top:1px solid var(--line)}
+.dataset td:first-child{color:#4338ca;background:#f5f4ff;font-weight:600}
+#records small{white-space:pre-line}
+.signal{color:#12675e;font-size:13px;border-left:3px solid #39a692;padding:5px 12px;background:#f0faf8;margin:12px 0}
+#drill{color:var(--accent);font-weight:600}
+@media(max-width:520px){
+  .dataset{margin:6px 0;gap:8px}
+  .dataset th,.dataset td{padding:1px 6px}
+  .dataset table{font-size:12px}
+  header strong{font-size:0}header strong:before{content:"DataPilot";font-size:15px}
+  header{gap:5px;padding:10px 3%}
+  #profile{padding:5px 7px;font-size:12px}
+  .choices button{font-size:14px}
+  article{font-size:14px}
+  #feed{padding-top:0}
+}
+@media(max-height:680px) and (max-width:520px){.dataset{display:none}}
+@media(max-width:365px){header strong:before{display:none}#example{display:none}}
 @media(max-width:760px){
 aside{display:none;position:fixed;inset:0 auto 0 0;z-index:2;box-shadow:6px 0 30px #19234622}
 aside.open{display:flex}
@@ -74,19 +108,19 @@ form{padding:8px}
 <div class="brand"><svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20v-4m5 4v-7m5 7v-4m5 4v-9M2 11l6-6 5 4 8-7"/></svg>DataPilot <span>AI</span></div>
 <button class="primary" id="new">＋　新建对话</button>
 <small>对话记录 · 仅本页</small><nav aria-label="切换对话"></nav>
-<a href="https://github.com/jwxdd3719-hue/DataPilot#agent-如何回答问题" target="_blank" rel="noopener">了解 Agent 架构 ↗</a>
+<a href="https://github.com/jwxdd3719-hue/DataPilot#教学架构" target="_blank" rel="noopener">了解 Agent 架构 ↗</a>
 <a href="https://github.com/jwxdd3719-hue/DataPilot" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
 </aside>
 <main>
-<header><button id="menu" aria-label="会话菜单">☰</button>数据分析助手<button id="mode">本地知识库 ▾</button></header>
+<header><button id="menu" aria-label="会话菜单">☰</button><strong>数据分析助手</strong><button id="profile">学习画像</button><button id="mode">本地知识库 ▾</button></header>
 <div id="feed"><div class="wrap" id="messages" role="log" aria-label="问答记录"></div></div>
 <div class="wrap">
 <div id="suggest"></div>
 <form>
 <textarea rows="2" aria-label="向 DataPilot 提问" placeholder="输入你的问题，或贴一段 SQL / R 代码…" maxlength="3000"></textarea>
-<div class="row"><button type="button" id="example">举个例子</button><button type="button" id="summary">整理思路</button><button id="send" class="primary">发送 ↑</button></div>
+<div class="row"><button type="button" id="drill">来道练习</button><button type="button" id="example">举个例子</button><button type="button" id="summary">整理思路</button><button id="send" class="primary">发送 ↑</button></div>
 </form>
-<footer>浏览器演示 · 规则检索与上下文匹配，可切换本地模型 · 刷新清空对话</footer>
+<footer>浏览器演示 · 学情诊断使用规则 · 刷新清空对话与画像</footer>
 </div>
 </main>
 <dialog>
@@ -97,8 +131,15 @@ form{padding:8px}
 <button class="primary" id="load">启用 Qwen2.5 1.5B</button><button id="close">返回</button>
 <p id="status" role="status"></p>
 </dialog>
+<dialog id="skills" aria-labelledby="profileTitle">
+<h2 id="profileTitle">学习画像</h2>
+<p>选择一个知识点开始练习。只记录本页的作答，跨对话共享，刷新后清空。</p>
+<div id="records"></div>
+<button class="primary" id="back">返回对话</button>
+</dialog>
 <script src="library.js"></script>
 <script src="notes.js"></script>
-<script src="chat.js"></script>
+<script src="diagnosis.js?v=2"></script>
+<script src="chat.js?v=2"></script>
 </body>
 </html>

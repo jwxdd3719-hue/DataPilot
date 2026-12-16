@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="950" viewBox="0 0 1280 950" role="img" aria-labelledby="title desc">
+  <title id="title">DataPilot 教学架构</title>
+  <desc id="desc">主对话由同一个 Agent 准备和讲解。学业顾问独立问答和规划，可读取学习画像。目标和计划只在顾问对话中使用。</desc>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#64748b"/></marker>
+    <style>
+      text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+      .flow,.data{stroke:#64748b;stroke-width:2.4;fill:none;marker-end:url(#tip)}
+      .data{stroke-dasharray:7 6}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1280" height="950" rx="0" fill="#f1f5fa"/>
+  <text x="36" y="59" fill="#152b42" font-size="42" font-weight="700" text-anchor="start">DataPilot 教学架构</text>
+  <text x="38" y="99" fill="#465f7c" font-size="23" font-weight="400" text-anchor="start">从用户提问到本地记忆</text>
+  <path class="flow" d="M830 88h52"/>
+  <text x="895" y="95" fill="#465f7c" font-size="19" font-weight="400" text-anchor="start">执行流程</text>
+  <path class="data" d="M1014 88h52"/>
+  <text x="1079" y="95" fill="#465f7c" font-size="19" font-weight="400" text-anchor="start">读取或写入记录</text>
+  <rect x="30" y="132" width="570" height="664" rx="24" fill="#fff"/>
+  <text x="60" y="182" fill="#404fc0" font-size="32" font-weight="700" text-anchor="start">主教学对话</text>
+  <text x="60" y="219" fill="#465f7c" font-size="20" font-weight="400" text-anchor="start">默认单 Agent · LangGraph 两阶段工作流</text>
+  <rect x="72" y="246" width="486" height="94" rx="16" fill="#eef1ff"/>
+  <text x="315" y="283" fill="#404fc0" font-size="25" font-weight="700" text-anchor="middle">恢复上下文</text>
+  <text x="315" y="318" fill="#465f7c" font-size="20" font-weight="400" text-anchor="middle">结合问题、截图或练习反馈，找回相关记录</text>
+  <rect x="72" y="386" width="486" height="94" rx="16" fill="#eef1ff"/>
+  <text x="315" y="423" fill="#404fc0" font-size="25" font-weight="700" text-anchor="middle">准备 · prepare</text>
+  <text x="315" y="458" fill="#465f7c" font-size="20" font-weight="400" text-anchor="middle">确认题目条件，选择 SQL、R 或应用统计模块</text>
+  <rect x="72" y="526" width="486" height="94" rx="16" fill="#eef1ff"/>
+  <text x="315" y="563" fill="#404fc0" font-size="25" font-weight="700" text-anchor="middle">讲解 · teach</text>
+  <text x="315" y="598" fill="#465f7c" font-size="20" font-weight="400" text-anchor="middle">缺少条件时先提问，否则检索笔记并讲解</text>
+  <rect x="72" y="666" width="486" height="94" rx="16" fill="#ecf2f7"/>
+  <text x="315" y="703" fill="#152b42" font-size="25" font-weight="700" text-anchor="middle">会话状态与学习画像</text>
+  <text x="315" y="738" fill="#465f7c" font-size="20" font-weight="400" text-anchor="middle">题目进度、学习偏好、练习表现与复习建议</text>
+  <path class="flow" d="M315 340v43"/>
+  <path class="flow" d="M315 480v43"/>
+  <path class="data" d="M315 620v43"/>
+  <path class="data" d="M72 713H50V293H69"/>
+  <rect x="680" y="132" width="570" height="664" rx="24" fill="#fff"/>
+  <text x="710" y="182" fill="#007267" font-size="32" font-weight="700" text-anchor="start">学业顾问</text>
+  <rect x="864" y="151" width="98" height="38" rx="19" fill="#e1f5ee"/>
+  <text x="913" y="177" fill="#007267" font-size="19" font-weight="700" text-anchor="middle">开发中</text>
+  <text x="710" y="219" fill="#465f7c" font-size="20" font-weight="400" text-anchor="start">独立系统提示词与对话历史</text>
+  <rect x="722" y="246" width="486" height="94" rx="16" fill="#e1f5ee"/>
+  <text x="965" y="283" fill="#007267" font-size="25" font-weight="700" text-anchor="middle">选择咨询方式</text>
+  <text x="965" y="318" fill="#465f7c" font-size="20" font-weight="400" text-anchor="middle">直接提问，或点击「帮我生成一个计划」</text>
+  <rect x="722" y="386" width="486" height="94" rx="16" fill="#e1f5ee"/>
+  <text x="965" y="423" fill="#007267" font-size="25" font-weight="700" text-anchor="middle">了解学情</text>
+  <text x="965" y="458" fill="#465f7c" font-size="20" font-weight="400" text-anchor="middle">参考练习概况，规划时追问基础与目标</text>
+  <rect x="722" y="526" width="486" height="94" rx="16" fill="#e1f5ee"/>
+  <text x="965" y="563" fill="#007267" font-size="25" font-weight="700" text-anchor="middle">回答问题或制定计划</text>
+  <text x="965" y="598" fill="#465f7c" font-size="20" font-weight="400" text-anchor="middle">信息不足时继续追问，普通问答保留原计划</text>
+  <rect x="722" y="666" width="486" height="94" rx="16" fill="#ecf2f7"/>
+  <text x="965" y="703" fill="#152b42" font-size="25" font-weight="700" text-anchor="middle">顾问长期记忆</text>
+  <text x="965" y="738" fill="#465f7c" font-size="20" font-weight="400" text-anchor="middle">当前水平、学习目标、分阶段计划</text>
+  <path class="flow" d="M965 340v43"/>
+  <path class="flow" d="M965 480v43"/>
+  <path class="data" d="M965 620v43"/>
+  <path class="data" d="M1208 713H1230V433H1211"/>
+  <path class="data" d="M558 713H640V433H719"/>
+  <rect x="607" y="545" width="66" height="64" rx="4" fill="#f1f5fa"/>
+  <text x="640" y="570" fill="#465f7c" font-size="18" font-weight="700" text-anchor="middle">读取</text>
+  <text x="640" y="596" fill="#465f7c" font-size="18" font-weight="700" text-anchor="middle">画像</text>
+  <rect x="30" y="818" width="1220" height="104" rx="20" fill="#152b42"/>
+  <text x="62" y="861" fill="#fff" font-size="26" font-weight="700" text-anchor="start">本地 PostgreSQL</text>
+  <text x="62" y="897" fill="#dae7f7" font-size="21" font-weight="400" text-anchor="start">两条流程按账号保存记录。主教学对话会参考学习画像，学业顾问保存的计划仅在顾问对话中使用。</text>
+</svg>

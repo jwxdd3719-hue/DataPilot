@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">DataPilot 问答 Agent 与学情诊断子 Agent</title>
+  <desc id="desc">学生只和问答 Agent 对话。问答 Agent 按需调用学情诊断子 Agent，接收诊断、建议追问和画像更新，统一回复学生并提交画像更新。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#475eb7"/></marker>
+    <marker id="green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#08796d"/></marker>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-size:22px;fill:#374f68}
+      .title{font-size:36px;fill:#152b42;font-weight:700}
+      .head{font-size:28px;font-weight:700;fill:#354aba}
+      .teal{fill:#087267}
+      .flow,.branch{fill:none;stroke:#475eb7;stroke-width:3;marker-end:url(#arrow)}
+      .branch{stroke:#08796d;marker-end:url(#green)}
+      .light{fill:#e0edff}
+    </style>
+  </defs>
+  <rect width="1200" height="900" rx="22" fill="#f2f5fa"/>
+  <text x="48" y="60" class="title">DataPilot · 问答与学情诊断</text>
+  <text x="1150" y="58" text-anchor="end">本地后端 · 默认问答流程</text>
+  <rect x="48" y="96" width="1104" height="80" rx="16" fill="#fff"/>
+  <text x="600" y="146" text-anchor="middle" class="head" style="fill:#152b42">学生 · 同一对话窗口</text>
+  <path class="flow" d="M304 176V248"/>
+  <text x="325" y="220">问题、作答与解题理由</text>
+  <path class="flow" d="M896 252V180"/>
+  <text x="875" y="220" text-anchor="end">讲解、追问与练习</text>
+  <rect x="48" y="252" width="1104" height="224" rx="20" fill="#e6ebff" stroke="#bcc9f5"/>
+  <text x="82" y="304" class="head">问答 Agent · 主 Agent</text>
+  <text x="1116" y="302" text-anchor="end">统一管理会话、调用子 Agent 并回复学生</text>
+  <path d="M82 329H1116" stroke="#bcc9f5" stroke-width="2"/>
+  <text x="82" y="377" class="head" style="font-size:24px">理解问题</text>
+  <text x="82" y="423">恢复上下文，澄清题意</text>
+  <text x="414" y="377" class="head" style="font-size:24px">决定是否诊断</text>
+  <text x="414" y="423">普通问题直接检索与讲解</text>
+  <text x="782" y="377" class="head" style="font-size:24px">调整教学</text>
+  <text x="782" y="423">选择追问、补讲或出题</text>
+  <path class="branch" d="M92 476V596"/>
+  <text x="112" y="529" class="teal">按需调用</text>
+  <text x="112" y="564" style="font-size:20px">即时作答与历史错因</text>
+  <path class="branch" d="M370 600V480"/>
+  <text x="390" y="529" class="teal">返回给主 Agent</text>
+  <text x="390" y="564" style="font-size:20px">诊断、追问建议与画像更新</text>
+  <rect x="48" y="600" width="618" height="260" rx="18" fill="#def5ee" stroke="#a3d8ca"/>
+  <text x="82" y="655" class="head teal">学情诊断子 Agent · Prober</text>
+  <text x="82" y="710">结合解题理由和提示记录，定位前置知识缺口</text>
+  <text x="82" y="758">证据不足时，建议下一道追问及其目的</text>
+  <text x="82" y="806">根据新作答更新判断，保留可核对的依据</text>
+  <path class="flow" d="M746 476V596"/>
+  <text x="767" y="545">保存记录</text>
+  <path class="flow" d="M944 600V480"/>
+  <text x="965" y="545">读取历史</text>
+  <rect x="706" y="600" width="446" height="260" rx="18" fill="#152b42"/>
+  <text x="738" y="655" class="head" style="fill:white">会话记忆</text>
+  <text x="738" y="697" class="light">原题、诊断记录、讲解进度</text>
+  <path d="M738 727H1120" stroke="#57718b" stroke-width="2"/>
+  <text x="738" y="776" class="head" style="fill:white">学生画像</text>
+  <text x="738" y="818" class="light">作答表现、提示使用、错因与进步</text>
+</svg>

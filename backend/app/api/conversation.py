@@ -31,6 +31,12 @@ router=APIRouter(prefix="/api/learning",tags=["conversation"])
 @router.get("/profile")
 def get_profile(user=Depends(get_current_user), db: Session=Depends(get_db)):
     data = learner_profile.profile(db, user.id)
+    for domain in data["domains"]:
+        domain["catalog"] = [
+            dict(skill=skill, scenario=scenario, review_prompt=learner_profile.REVIEW_PROMPTS[skill])
+            for skill, scenario in learner_profile.SCENARIOS.items()
+            if learner_profile.domain_of(skill) == domain["name"]
+        ]
     for item in data["skills"] + data["untested"]:
         item["review_prompt"] = learner_profile.REVIEW_PROMPTS[item["skill"]]
     return {**data, "options": learner_profile.OPTIONS}
@@ -52,7 +58,7 @@ def set_preference(body: PreferenceIn, user=Depends(get_current_user), db: Sessi
     return get_profile(user, db)
 
 
-@router.delete("/profile/skills/{skill}")
+@router.delete("/profile/skills/{skill:path}")
 def reset_skill(skill: learner_profile.Skill, user=Depends(get_current_user), db: Session=Depends(get_db)):
     lock_user(db, user.id)
     db.execute(delete(m.LearningEvidence).where(

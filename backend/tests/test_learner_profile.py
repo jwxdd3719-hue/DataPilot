@@ -13,6 +13,48 @@ URL = "/api/learning/profile"
 SKILL = "SQL 分组聚合"
 
 
+def test_product_practice_catalog(client, unified):
+    from typing import get_args
+    from app.services.learner_profile import REVIEW_TARGETS, Skill, domain_of
+    h, _, _, _ = unified
+    data = client.get(URL, headers=h).json()
+    assert data["skills"] == data["untested"] == []
+    labels = []
+    for domain in data["domains"]:
+        for entry in domain["catalog"]:
+            assert domain_of(entry["skill"]) == domain["name"]
+            assert REVIEW_TARGETS[entry["review_prompt"]] == entry["skill"]
+            assert entry["scenario"] in entry["review_prompt"]
+            labels.append(entry["skill"])
+    assert sorted(labels) == sorted(get_args(Skill))
+    assert client.delete(URL + "/skills/A%2FB%20实验设计", headers=h).status_code == 200
+
+
+def test_business_practice_routes_and_records_selected_skill(client, unified, monkeypatch):
+    h, _, _, original = unified
+
+    def grade(self, messages):
+        data = json.loads(original(self, messages))
+        if "primary_domain" in data and "当前动作：feedback" in messages[0]["content"]:
+            data["assessment"] = {"skill": "假设检验", "outcome": "正确"}
+        return json.dumps(data, ensure_ascii=False)
+
+    monkeypatch.setattr(StubClient, "chat", grade)
+    domains = client.get(URL, headers=h).json()["domains"]
+    for domain, label, agent in zip(domains, ["SQL 留存分析", "R 用户分层", "A/B 实验设计"],
+                                    ["sql", "r", "statistics"]):
+        task = next(i for i in domain["catalog"] if i["skill"] == label)
+        send(client, h, task["review_prompt"], "practice", architecture="single")
+        exercise = wait(client, h)["materials"][-1]
+        assert exercise["creator_agent"] == agent
+        send(client, h, "我的解法", "feedback", material_id=exercise["id"], architecture="single")
+        assert wait(client, h)["turns"][-1]["status"] == "completed"
+        skills = client.get(URL, headers=h).json()["skills"]
+        assert any(s["skill"] == label and s["correct"] == 1 for s in skills)
+    after = client.delete(URL + "/skills/A%2FB%20实验设计", headers=h).json()
+    assert {s["skill"] for s in after["skills"]} == {"SQL 留存分析", "R 用户分层"}
+
+
 def test_review_intervals_and_lapses():
     start = datetime(2026, 1, 1, 18, tzinfo=timezone.utc)
     events = []

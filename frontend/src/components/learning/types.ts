@@ -12,4 +12,4 @@ export interface ModelProfile {id:string;label:string;family:string;thinking:boo
 export interface LlmSettings {provider:string;model:string;reasoning_effort:string;llm_mode:string;json_mode:boolean;output_budget_tokens:number;provider_params:Record<string,unknown>;models:ModelProfile[];contract:{v:number;fp:string};scope:string;note:string}
 export interface UsageTotals {agent_calls:number;llm_round_trips:number;calls_reported:number;calls_unreported:number;calls_unpriced:number;tokens:Record<string,number>|null;cost_usd:{off_peak:number;peak:number}|null}
 export interface Usage {conversation_id:string;model:string;reasoning_effort:string;output_budget_tokens:number;context:{used_tokens:number|null;limit_tokens:number;ratio:number|null;turn_id:string|null;reported:boolean};turn:UsageTotals;conversation:UsageTotals;note:string}
-export const agentNames:Record<string,string>={master:"主 Agent",single:"教学老师",sql:"SQL",r:"R",statistics:"应用统计"};
+export const agentNames:Record<string,string>={master:"主 Agent",single:"教学老师",prober:"学情诊断",sql:"SQL",r:"R",statistics:"应用统计"};

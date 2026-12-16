@@ -32,7 +32,47 @@ _PATTERNS = {
 }
 
 
+_BUSINESS = {
+    "sql": {
+        "SQL 活跃用户去重": r"日活|月活|周活|活跃用户去重|(?<![a-z])(?:dau|wau|mau|uv)(?![a-z])",
+        "SQL 留存分析": r"留存(?:率|分析|用户)?|cohort",
+        "SQL 转化漏斗": r"转化漏斗|漏斗转化|漏斗分析|曝光.{0,8}点击.{0,8}(?:下单|支付)",
+        "SQL 复购分析": r"复购|再次购买",
+    },
+    "r": {
+        "R 数据关联": r"数据关联|(?:left|right|inner|full|anti|semi)_join\s*\(|merge\s*\(",
+        "R 长宽表转换": r"长宽表|宽表转长|长表转宽|pivot_(?:longer|wider)",
+        "R 用户分层": r"用户分层|客群划分|RFM",
+        "R 指标异动拆解": r"(?:指标|成交额|GMV|转化率).{0,6}(?:异动|拆解|贡献度)",
+    },
+    "statistics": {
+        "指标口径": r"指标口径|(?:点击率|转化率|CTR|GMV|DAU).{0,8}(?:口径|分子|分母)",
+        "A/B 实验设计": r"A\s*/?\s*B\s*(?:实验|测试|test)|随机分流|护栏指标",
+        "样本量与检验功效": r"样本量(?:估算|计算|与检验功效)|检验功效|统计功效|最小可检测|(?<![a-z])MDE(?![a-z])",
+        "分群与辛普森悖论": r"辛普森(?:悖论|佯谬)|simpson.s paradox",
+    },
+}
+
+
+def business_skill(text, domain):
+    sql = re.search(r"sql|select\s+.+\s+from|count\s*\(\s*distinct", text, re.I)
+    r = re.search(r"(?<![a-z0-9_])r(?![a-z0-9_])|dplyr|tidyr|_join\s*\(|pivot_(longer|wider)|merge\s*\(", text, re.I)
+    if sql and r:
+        return None
+    area = "sql" if sql else "r" if r else domain or "statistics"
+    matches = [label for label, pattern in _BUSINESS.get(area, {}).items() if re.search(pattern, text, re.I)]
+    # 实验是场景时，优先记录明确提出的检验功效等具体问题。
+    if len(matches) > 1 and "A/B 实验设计" in matches:
+        matches.remove("A/B 实验设计")
+    return matches[0] if len(matches) == 1 else None
+
+
 def classify(*texts, domain=None):
+    for text in texts:
+        if isinstance(text, str):
+            skill = business_skill(text[:500], domain)
+            if skill:
+                return skill
     for text in texts:
         if not isinstance(text, str):
             continue

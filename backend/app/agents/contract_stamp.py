@@ -45,6 +45,7 @@ def _collect() -> dict:
     from app.services import turn_memory, learner_profile, forgetting, learning_topics
     from app.agents import orchestrator as orchestrator_module
     from app.agents import single as single_module
+    from app.agents import prober
     from app.agents import sql_context, teaching_policy as policy
     from app.agents.orchestrator import MASTER, Plan, ROLES
     from app.agents.r_few_shot import EXAMPLES
@@ -80,7 +81,7 @@ def _collect() -> dict:
         "learning_topics": inspect.getsource(learning_topics),
         "policy_code": inspect.getsource(policy),
         "sql_context_code": inspect.getsource(sql_context),
-        "single_code": inspect.getsource(single_module),
+        "single_code": inspect.getsource(single_module) + inspect.getsource(prober),
         "orchestrator_code": inspect.getsource(orchestrator_module),
         "schemas": schemas,
         "settings": json.dumps(settings_view(), ensure_ascii=False, sort_keys=True),

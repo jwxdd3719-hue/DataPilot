@@ -14,7 +14,7 @@ from app.services.knowledge import retrieve,source_metadata
 from app.agents.routing_examples import routing_instructions
 from app.config import settings
 from app.services.cache_metrics import call_scope,emit,usage_scope
-from app.services import progress, turn_memory
+from app.services import learner_profile, progress, turn_memory
 from app.agents.json_output import format_reason,parse_object
 from app.agents import sql_context, teaching_policy as policy
 from app.db import models as m
@@ -26,6 +26,7 @@ class Job(BaseModel):
     agent: Domain
     task: str = Field(min_length=1,max_length=2000)
 class Plan(BaseModel):
+    diagnosis: Literal["none","profile_update","deep_probe"] = "none"
     topic: str = Field(max_length=120)
     new_problem: bool = False
     needs_clarification: bool = False
@@ -46,6 +47,7 @@ class Composition(BaseModel):
     reply: str = Field(min_length=1)
     source_ids: list[str] = Field(default_factory=list,max_length=6)
 class State(TypedDict):
+    probe_history: list
     turn_id:str
     messages:list
     text:str
@@ -212,6 +214,12 @@ def routing_context(s):
 def normalize_plan(plan,s):
     if plan.get("scope")=="out_of_scope":
         plan=policy.refusal_plan(s)
+    elif s["action"] == "practice" and s["text"] in learner_profile.REVIEW_TARGETS:
+        # 画像选题有确定的学科，不沿用上一题的路由或材料。
+        skill = learner_profile.REVIEW_TARGETS[s["text"]]
+        agent = next(key for key, label in LABELS.items() if label == learner_profile.domain_of(skill))
+        plan.update(topic=skill, new_problem=True, material_id=None, needs_clarification=False,
+                    jobs=[dict(agent=agent, task=s["text"])], known=[], unknown=[], steps=[])
     if plan["needs_clarification"]:
         plan["new_problem"]=False
         plan["problem_id"]=s["memory"].get("active_problem_id")

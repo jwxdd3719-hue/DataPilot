@@ -88,8 +88,10 @@ class RealClient:
     def chat(self, messages: list[dict]) -> str:
         return self._invoke(messages, self._model_bindings())
 
-    def chat_json(self, messages: list[dict]) -> str:
+    def chat_json(self, messages: list[dict], *, timeout: float | None = None) -> str:
         extra = {"response_format": {"type": "json_object"}} if settings.teaching_json_mode else {}
+        if timeout is not None:
+            extra["timeout"] = timeout
         return self._invoke(messages, self._model_bindings(extra))
 
     def stream_json(self, messages: list[dict], on_preview: Callable[[str], None]) -> str:

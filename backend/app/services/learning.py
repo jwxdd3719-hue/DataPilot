@@ -92,8 +92,12 @@ def drive_turn(turn_id):
                 return
             conversation=db.scalar(select(m.LearningConversation).where(m.LearningConversation.project_id==t.project_id))
             messages=build_context(db,t,private=conversation is None)
+            probe_history = []
             if conversation:
-                messages[:0] = learner_profile.context(db, conversation.user_id, t)
+                data = learner_profile.profile(db, conversation.user_id, t.created_at)
+                messages[:0] = learner_profile.context(db, conversation.user_id, t, data=data)
+                probe_history = [{k: item[k] for k in ("skill", "causes", "outcome", "error_streak")}
+                                 for item in data["skills"]] + data.get("diagnostics", [])
             text,action=t.text,t.action
             memory=dict(conversation.state) if conversation else {}
             selected=db.get(m.LearningMaterial,t.material_id) if t.material_id else None
@@ -110,7 +114,7 @@ def drive_turn(turn_id):
                 graph=single_graph()
             else:graph=orchestration_graph()
             with call_scope(architecture=engine):
-                orchestration=graph.invoke({"turn_id":turn_id,"messages":messages,"text":text,"action":action,"memory":memory,"selected":selected_public})
+                orchestration=graph.invoke({"turn_id":turn_id,"messages":messages,"text":text,"action":action,"memory":memory,"selected":selected_public,"probe_history":probe_history})
             plan=orchestration["plan"]
             out={"reply":orchestration["reply"],"mode":orchestration.get("mode") or ("analysis_coach" if "statistics" in orchestration["results"] else "code_tutor"),"topic":plan["topic"]}
         else:
@@ -150,6 +154,10 @@ def drive_turn(turn_id):
                 problem.setdefault("covered",[])
                 problem["image_ids"]=list(db.scalars(select(m.LearningImage.id).where(m.LearningImage.turn_id==t.id)).all()) or problem.get("image_ids",[])
                 if not backfill:
+                    state.pop("pending_probe", None)
+                    for result in orchestration["results"].values():
+                        if result.get("_pending_probe"):
+                            state["pending_probe"] = result["_pending_probe"]
                     if state.get("active_problem_id")!=plan["problem_id"]:state.pop("active_material_id",None)
                     state["active_problem_id"]=plan["problem_id"]
                     if plan.get("material_id"):state["active_material_id"]=plan["material_id"]
@@ -225,6 +233,13 @@ def grade_check(db,a,choice=None,dismiss=False):
         return {"material":public_material(a),"verdict":content.get("status"),
                 "step_index":progress.frontier(problem.get("steps",[]),progress.covered(problem)) if problem is not None else None}
     correct=not dismiss and choice==private.get("answer")
+    if conversation and not dismiss and not content.get("attempts"):
+        source = db.get(m.LearningTurn, a.turn_id) if a.turn_id else None
+        skill = learner_profile.classify(content.get("step"), content.get("question"),
+                                         source.topic if source else "", domain=private.get("creator_agent"))
+        if skill:
+            db.add(m.LearningEvidence(user_id=conversation.user_id, exercise_id=a.id,
+                                      skill=skill, outcome="正确" if correct else "错误"))
     if not dismiss:content["attempts"]=[*content.get("attempts",[]),{"choice":choice,"correct":correct}]
     if correct or dismiss:content["status"]="passed" if correct else "dismissed"
     else:content["last_misread"]=private.get("misreads",[])[choice]
